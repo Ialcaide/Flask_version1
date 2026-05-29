@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menú Principal — POO Python</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+</head>
+<body>
+
+    <!-- canvas particulas -->
+    <canvas id="particles-canvas" style="position:fixed; top:0; left:0;
+        width:100%; height:100%; pointer-events:none; z-index:0;"></canvas>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <button id="btn-tema" onclick="toggleTema()"
+                style="background:transparent; border:1px solid rgba(148,0,211,0.3);
+                color:var(--text-gray); padding:6px 14px; border-radius:20px;
+                 cursor:pointer; font-size:0.85rem; transition:all 0.2s;">
+                🌙 Modo claro
+            </button>
+            <span class="nav-logo">Plataforma <span class="text-fucsia">de Aprendizaje</span></span>
+            <div class="nav-user">
+                Estudiante: <strong class="text-morado">{{ session.get('estudiante_nombre', 'Invitado') }}</strong>
+            </div>
+        </div>
+    </nav>
+
+    <main style="min-height:90vh; display:flex; flex-direction:column;
+                 align-items:center; justify-content:center; padding:40px 20px;
+                 position:relative; z-index:1;">
+
+        <div style="text-align:center; margin-bottom:50px;">
+            <div style="display:inline-block; background:linear-gradient(135deg, rgba(255,0,127,0.15), rgba(148,0,211,0.15));
+                        border:1px solid rgba(255,0,127,0.3); border-radius:50px;
+                        padding:6px 18px; font-size:0.8rem; color:var(--fucsia);
+                        font-weight:bold; letter-spacing:0.1em; margin-bottom:20px;">
+                MÓDULO BASICO — PYTHON ORIENTADO A OBJETOS
+            </div>
+            <h1 style="font-size:2.5rem; margin:0 0 12px 0; letter-spacing:0.02em;">
+                ¿Qué quieres hacer <span class="text-fucsia">hoy</span>?
+            </h1>
+            <p style="color:var(--text-gray); font-size:1rem; margin:0;">
+                Selecciona una opción para continuar tu aprendizaje
+            </p>
+        </div>
+
+        <div style="display:flex; gap:25px; flex-wrap:wrap; justify-content:center; max-width:900px; width:100%;">
+
+            <!-- Aprendizaje -->
+            <a href="/blocks" style="text-decoration:none; flex:1; min-width:240px; max-width:280px;">
+                <div class="menu-opcion" style="border-color:rgba(255,0,127,0.2);">
+                    <div class="menu-opcion-icono" style="background:rgba(255,0,127,0.1);
+                        border:1px solid rgba(255,0,127,0.3);">
+                        📚
+                    </div>
+                    <div class="block-badge" style="margin:12px 0 8px 0;">
+                        Módulo 1
+                    </div>
+                    <h2 style="color:var(--fucsia);">Aprendizaje</h2>
+                    <p>Estudia los 18 bloques de POO con ejercicios guiados, procesos paso a paso y minijuegos interactivos.</p>
+                    <div style="margin-top:20px; padding:8px; background:rgba(255,0,127,0.08);
+                                border-radius:6px; font-size:0.78rem; color:var(--fucsia);">
+                        18 bloques · ejercicios · minijuegos
+                    </div>
+                </div>
+            </a>
+
+            <!-- Simulador -->
+            <a href="/simulador" style="text-decoration:none; flex:1; min-width:240px; max-width:280px;">
+                <div class="menu-opcion" style="border-color:rgba(148,0,211,0.2);">
+                    <div class="menu-opcion-icono" style="background:rgba(148,0,211,0.1);
+                        border:1px solid rgba(148,0,211,0.3);">
+                        💻
+                    </div>
+                    <div class="block-badge" style="margin:12px 0 8px 0;
+                        background:linear-gradient(135deg, rgba(148,0,211,0.8), rgba(100,0,180,0.8));">
+                        Módulo 2
+                    </div>
+                    <h2 style="color:var(--morado);">Simulador de Código</h2>
+                    <p>Escribe y ejecuta código Python directamente en el navegador sin instalar nada.</p>
+                    <div style="margin-top:20px; padding:8px; background:rgba(148,0,211,0.08);
+                                border-radius:6px; font-size:0.78rem; color:var(--morado);">
+                        editor · ejecución en vivo · Python
+                    </div>
+                </div>
+            </a>
+
+            <!-- Tips -->
+            <a href="/tips" style="text-decoration:none; flex:1; min-width:240px; max-width:280px;">
+                <div class="menu-opcion" style="border-color:rgba(0,255,204,0.2);">
+                    <div class="menu-opcion-icono" style="background:rgba(0,255,204,0.08);
+                        border:1px solid rgba(0,255,204,0.2);">
+                        💡
+                    </div>
+                    <div class="block-badge" style="margin:12px 0 8px 0;
+                        background:linear-gradient(135deg, rgba(0,200,160,0.8), rgba(0,180,140,0.8));">
+                        Módulo 3
+                    </div>
+                    <h2 style="color:#00ffcc;">Tips de Python</h2>
+                    <p>Consejos, trucos y buenas prácticas para escribir código Python más limpio y eficiente.</p>
+                    <div style="margin-top:20px; padding:8px; background:rgba(0,255,204,0.06);
+                                border-radius:6px; font-size:0.78rem; color:#00ffcc;">
+                        tips · buenas prácticas · trucos
+                    </div>
+                </div>
+            </a>
+
+        </div>
+    </main>
+
+    <script>
+    const canvas  = document.getElementById('particles-canvas');
+    const ctx     = canvas.getContext('2d');
+    canvas.width  = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    window.addEventListener('resize', () => {
+        canvas.width  = window.innerWidth;
+        canvas.height = window.innerHeight;
+    });
+
+    const chars = ['def', 'class', 'self', 'if', 'for', 'while',
+                    'return', '{}', '[]', '()', '__init__', 'print',
+                    'True', 'False', 'None', '=>', '==', '!=',
+                    'try', 'except', 'import'];
+
+    class Particle {
+        constructor() { this.reset(); }
+        reset() {
+            this.x       = Math.random() * canvas.width;
+            this.y       = Math.random() * canvas.height;
+            this.text    = chars[Math.floor(Math.random() * chars.length)];
+            this.size    = Math.random() * 18 + 14;
+            this.speedY  = Math.random() * 0.25 + 0.05;
+            this.speedX  = (Math.random() - 0.5) * 0.3;
+            this.opacity = Math.random() * 0.25 + 0.08;
+            this.color   = Math.random() > 0.5
+                ? `rgba(255, 0, 127, ${this.opacity})`
+                : `rgba(148, 0, 211, ${this.opacity})`;
+        }
+        update() {
+            this.y += this.speedY;
+            this.x += this.speedX;
+            if (this.y > canvas.height + 20) {
+                this.y = -20;
+                this.x = Math.random() * canvas.width;
+            }
+            if (this.x < -50 || this.x > canvas.width + 50) this.reset();
+        }
+        draw() {
+            ctx.font      = `${this.size}px monospace`;
+            ctx.fillStyle = this.color;
+            ctx.fillText(this.text, this.x, this.y);
+        }
+    }
+
+    const particles = Array.from({length: 90}, () => new Particle());
+    function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => { p.update(); p.draw(); });
+        requestAnimationFrame(animate);
+    }
+    animate();
+    
+    function toggleTema() {
+    const btn = document.getElementById('btn-tema');
+    const estaClaro = document.body.classList.toggle('modo-claro');
+    btn.textContent = estaClaro ? '☀️ Modo oscuro' : '🌙 Modo claro';
+    localStorage.setItem('tema', estaClaro ? 'claro' : 'oscuro');
+}
+
+// al cargar recordar preferencia
+if (localStorage.getItem('tema') === 'claro') {
+    document.body.classList.add('modo-claro');
+    document.getElementById('btn-tema').textContent = '☀️ Modo oscuro';
+}
+    </script>
+
+</body>
+</html>

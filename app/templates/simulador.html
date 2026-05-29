@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Código — POO Python</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+</head>
+<body>
+
+    <!-- canvas particulas -->
+    <canvas id="particles-canvas" style="position:fixed; top:0; left:0;
+        width:100%; height:100%; pointer-events:none; z-index:0;"></canvas>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <span class="nav-logo">Plataforma <span class="text-fucsia">de Aprendizaje</span></span>
+            <div style="display:flex; align-items:center; gap:15px;">
+                <a href="/menu" style="color:var(--text-gray); text-decoration:none;
+                    font-size:0.85rem; border:1px solid rgba(148,0,211,0.3);
+                    padding:6px 14px; border-radius:20px; transition:all 0.2s;">
+                    ← Volver al menú
+                </a>
+                <div class="nav-user">
+                    Estudiante: <strong class="text-morado">{{ session.get('estudiante_nombre', 'Invitado') }}</strong>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main style="max-width:1200px; margin:30px auto; padding:0 20px; position:relative; z-index:1;">
+
+        <!-- header -->
+        <div style="text-align:center; margin-bottom:30px;">
+            <div style="display:inline-block; background:linear-gradient(135deg, rgba(148,0,211,0.15), rgba(255,0,127,0.15));
+                        border:1px solid rgba(148,0,211,0.3); border-radius:50px;
+                        padding:6px 18px; font-size:0.8rem; color:var(--morado);
+                        font-weight:bold; letter-spacing:0.1em; margin-bottom:15px;">
+                SIMULADOR DE CÓDIGO PYTHON
+            </div>
+            <h1 style="font-size:2rem; margin:0 0 8px 0;">
+                Editor <span class="text-fucsia">en Vivo</span>
+            </h1>
+            <p style="color:var(--text-gray); font-size:0.9rem; margin:0;">
+                Escribe código Python y ejecútalo directamente en el navegador
+            </p>
+        </div>
+
+        <!-- ejemplos precargados -->
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:15px;" class="btn-ejemplos-container">
+    <span style="color:var(--text-gray); font-size:0.85rem; align-self:center; margin-right:5px;">
+        Ejemplos:
+    </span>
+            <button onclick="cargarEjemplo('hola')" class="btn-ejemplo" style="border-color:rgba(255,255,255,0.2); color:var(--text-gray);">Hola Mundo</button>
+            <button onclick="cargarEjemplo('clase')" class="btn-ejemplo" style="border-color:rgba(255,0,127,0.3); color:var(--fucsia);">B0 — POO</button>
+            <button onclick="cargarEjemplo('constructor')" class="btn-ejemplo" style="border-color:rgba(255,0,127,0.3); color:var(--fucsia);">B1 — Constructor</button>
+            <button onclick="cargarEjemplo('variables')" class="btn-ejemplo" style="border-color:rgba(148,0,211,0.3); color:var(--morado);">B2 — Variables</button>
+            <button onclick="cargarEjemplo('operadores')" class="btn-ejemplo" style="border-color:rgba(148,0,211,0.3); color:var(--morado);">B3 — Operadores</button>
+            <button onclick="cargarEjemplo('input_output')" class="btn-ejemplo" style="border-color:rgba(148,0,211,0.3); color:var(--morado);">B4 — Input/Output</button>
+            <button onclick="cargarEjemplo('condicionales')" class="btn-ejemplo" style="border-color:rgba(148,0,211,0.3); color:var(--morado);">B5 — Condicionales</button>
+            <button onclick="cargarEjemplo('bucles')" class="btn-ejemplo" style="border-color:rgba(148,0,211,0.3); color:var(--morado);">B6 — Bucles</button>
+            <button onclick="cargarEjemplo('funciones')" class="btn-ejemplo" style="border-color:rgba(148,0,211,0.3); color:var(--morado);">B7 — Funciones</button>
+            <button onclick="cargarEjemplo('listas')" class="btn-ejemplo" style="border-color:rgba(0,255,204,0.3); color:#00ffcc;">B8 — Listas</button>
+            <button onclick="cargarEjemplo('tuplas')" class="btn-ejemplo" style="border-color:rgba(0,255,204,0.3); color:#00ffcc;">B9 — Tuplas</button>
+            <button onclick="cargarEjemplo('diccionarios')" class="btn-ejemplo" style="border-color:rgba(0,255,204,0.3); color:#00ffcc;">B10 — Diccionarios</button>
+            <button onclick="cargarEjemplo('conjuntos')" class="btn-ejemplo" style="border-color:rgba(0,255,204,0.3); color:#00ffcc;">B11 — Conjuntos</button>
+            <button onclick="cargarEjemplo('excepciones')" class="btn-ejemplo" style="border-color:rgba(0,255,204,0.3); color:#00ffcc;">B12 — Excepciones</button>
+            <button onclick="cargarEjemplo('decoradores')" class="btn-ejemplo" style="border-color:rgba(255,200,0,0.3); color:#ffcc00;">B13 — Decoradores</button>
+            <button onclick="cargarEjemplo('unpacking')" class="btn-ejemplo" style="border-color:rgba(255,200,0,0.3); color:#ffcc00;">B14 — Unpacking</button>
+            <button onclick="cargarEjemplo('orden_superior')" class="btn-ejemplo" style="border-color:rgba(255,200,0,0.3); color:#ffcc00;">B15 — Orden Superior</button>
+            <button onclick="cargarEjemplo('json_demo')" class="btn-ejemplo" style="border-color:rgba(255,200,0,0.3); color:#ffcc00;">B16 — JSON</button>
+            <button onclick="cargarEjemplo('mixins')" class="btn-ejemplo" style="border-color:rgba(255,200,0,0.3); color:#ffcc00;">B17 — Mixins</button>
+            
+        </div>
+
+        <!-- editor y resultado -->
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;" id="grid-editor">
+
+            <!-- editor -->
+            <!-- editor -->
+<div style="background:#0d0d1a; backdrop-filter:blur(16px);
+            border:1px solid rgba(148,0,211,0.3); border-radius:16px;
+            overflow:hidden;">
+
+    <!-- barra tipo macOS -->
+    <div style="background:#1a1a2e; padding:8px 14px;
+                display:flex; align-items:center; gap:8px;
+                border-bottom:1px solid rgba(148,0,211,0.2);">
+        <div style="width:12px; height:12px; border-radius:50%; background:#ff5f57;"></div>
+        <div style="width:12px; height:12px; border-radius:50%; background:#febc2e;"></div>
+        <div style="width:12px; height:12px; border-radius:50%; background:#28c840;"></div>
+        <span style="color:rgba(255,255,255,0.3); font-size:0.78rem;
+                     font-family:monospace; margin-left:8px;">
+            editor — script.py
+        </span>
+        <button onclick="limpiarEditor()"
+            style="margin-left:auto; padding:3px 10px; background:transparent;
+                   border:1px solid rgba(255,0,127,0.3); color:var(--fucsia);
+                   border-radius:6px; cursor:pointer; font-size:0.72rem;
+                   font-family:monospace;">
+            limpiar
+        </button>
+    </div>
+
+    <!-- número de líneas + textarea -->
+    <div style="display:flex; height:380px; overflow:hidden;">
+
+        <!-- números de línea -->
+        <div id="line-numbers"
+            style="background:#111128; padding:18px 10px 18px 14px;
+                   color:rgba(100,100,140,0.5); font-family:'JetBrains Mono',monospace;
+                   font-size:0.83rem; line-height:1.6; text-align:right;
+                   user-select:none; min-width:40px; overflow:hidden;
+                   border-right:1px solid rgba(148,0,211,0.15);">
+            1
+        </div>
+
+        <textarea id="editor"
+            spellcheck="false"
+            placeholder="# Escribe tu código Python aquí...
+print('Hola mundo')"
+            oninput="actualizarLineas(this)"
+            onscroll="sincronizarScroll(this)"
+            style="flex:1; height:100%; background:#0d0d1a;
+                   border:none; color:#00ffcc; font-family:'JetBrains Mono',monospace;
+                   font-size:0.83rem; padding:18px; box-sizing:border-box;
+                   resize:none; outline:none; line-height:1.6; tab-size:4;">
+        </textarea>
+    </div>
+</div>
+
+            <!-- resultado -->
+           <div style="background:#0d0d1a; backdrop-filter:blur(16px);
+            border:1px solid rgba(148,0,211,0.3); border-radius:16px;
+            overflow:hidden;">
+
+    <!-- barra tipo macOS -->
+    <div style="background:#1a1a2e; padding:8px 14px;
+                display:flex; align-items:center; gap:8px;
+                border-bottom:1px solid rgba(148,0,211,0.2);">
+        <div style="width:12px; height:12px; border-radius:50%; background:#ff5f57;"></div>
+        <div style="width:12px; height:12px; border-radius:50%; background:#febc2e;"></div>
+        <div style="width:12px; height:12px; border-radius:50%; background:#28c840;"></div>
+        <span style="color:rgba(255,255,255,0.3); font-size:0.78rem;
+                     font-family:monospace; margin-left:8px;">
+            output — simulador.py
+        </span>
+        <span id="estado-ejecucion"
+            style="margin-left:auto; font-size:0.72rem; color:rgba(255,255,255,0.3);">
+            En espera...
+        </span>
+    </div>
+
+    <!-- cuerpo -->
+    <pre id="resultado"
+        style="margin:0; padding:18px; color:#d4d4d4;
+               font-family:'JetBrains Mono',monospace; font-size:0.83rem;
+               line-height:1.6; height:380px; overflow-y:auto;
+               white-space:pre-wrap; word-wrap:break-word; background:#0d0d1a;">
+Aquí aparecerá el resultado de tu código...</pre>
+
+</div>
+
+        </div>
+
+        <!-- botones de accion -->
+        <div style="display:flex; gap:12px; justify-content:center; margin-top:20px;" id="seccion-botones">
+            <button onclick="ejecutarCodigo()"
+                style="padding:12px 35px; background:linear-gradient(45deg, var(--fucsia), var(--morado));
+                       border:none; color:white; font-weight:bold; font-size:1rem;
+                       border-radius:25px; cursor:pointer; transition:all 0.2s;
+                       box-shadow:0 4px 15px rgba(255,0,127,0.3);">
+                ▶ Ejecutar
+            </button>
+            <button onclick="limpiarResultado()"
+                style="padding:12px 25px; background:transparent;
+                       border:1px solid rgba(148,0,211,0.4); color:var(--morado);
+                       font-weight:bold; font-size:0.9rem; border-radius:25px;
+                       cursor:pointer; transition:all 0.2s;">
+                 Limpiar resultado
+            </button>
+        </div>
+
+        <!-- EJERCICIOS PARA PRACTICAR -->
+<div style="margin-top:40px;"data-seccion="ejercicios">
+    <div style="text-align:center; margin-bottom:20px;">
+        <div style="display:inline-block;
+                    background:linear-gradient(135deg,rgba(0,255,204,0.1),rgba(148,0,211,0.1));
+                    border:1px solid rgba(0,255,204,0.3); border-radius:50px;
+                    padding:6px 18px; font-size:0.8rem; color:#00ffcc;
+                    font-weight:bold; letter-spacing:0.1em; margin-bottom:12px;">
+            EJERCICIOS PARA PRACTICAR
+        </div>
+        <h2 style="font-size:1.4rem; margin:0 0 8px 0;">
+            Pon a prueba tu <span class="text-fucsia">conocimiento</span>
+        </h2>
+        <p style="color:var(--text-gray); font-size:0.88rem; margin:0;">
+            Intenta resolverlos en el editor de arriba. No hay respuestas — el aprendizaje es tuyo.
+        </p>
+    </div>
+
+    <!-- filtros por bloque -->
+    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:20px; justify-content:center;">
+        <button onclick="filtrarEjercicios('todos')" class="filtro-btn activo" data-filtro="todos">Todos</button>
+        <button onclick="filtrarEjercicios('basico')" class="filtro-btn" data-filtro="basico">🟢 Básico</button>
+        <button onclick="filtrarEjercicios('intermedio')" class="filtro-btn" data-filtro="intermedio">🟡 Intermedio</button>
+        <button onclick="filtrarEjercicios('avanzado')" class="filtro-btn" data-filtro="avanzado">🔴 Avanzado</button>
+    </div>
+
+    <!-- grid de ejercicios -->
+    <div id="ejercicios-grid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(320px,1fr)); gap:16px;">
+    </div>
+</div>
+
+        <!-- advertencia -->
+        <p style="text-align:center; color:rgba(255,255,255,0.25);
+                  font-size:0.75rem; margin-top:15px;">
+            ⚠️ Por seguridad algunos módulos están restringidos (os, sys, open)
+        </p>
+
+    </main>
+
+    <script>
+        function actualizarLineas(textarea) {
+    const lineas  = textarea.value.split('\n').length;
+    const nums    = document.getElementById('line-numbers');
+    if (!nums) return;
+    nums.innerHTML = Array.from({length: lineas}, (_, i) => i + 1).join('<br>');
+}
+
+function sincronizarScroll(textarea) {
+    const nums = document.getElementById('line-numbers');
+    if (nums) nums.scrollTop = textarea.scrollTop;
+}
+    function colorearLinea(linea) {
+    if (/^[=\-─]+$/.test(linea.trim())) {
+        return `<span style="color:rgba(148,0,211,0.5);">${linea}</span>`;
+    }
+    if (linea.trim().startsWith('#')) {
+        return `<span style="color:#6a9955;">${linea}</span>`;
+    }
+    if (/Error:|Exception:|Traceback|ValueError|TypeError|IndexError|KeyError/i.test(linea)) {
+        return `<span style="color:#f44747;">${linea}</span>`;
+    }
+    if (/\b(True|False|None)\b/.test(linea)) {
+        return linea.replace(/\b(True|False|None)\b/g,
+            '<span style="color:#569cd6;">$1</span>');
+    }
+    if (/['"][^'"]*['"]/.test(linea)) {
+        return linea.replace(/(['"][^'"]*['"])/g,
+            '<span style="color:#ce9178;">$1</span>');
+    }
+    if (/\b(class|def|return|import|from|if|else|elif|for|while|try|except|with|as|in|not|and|or|is|lambda|pass|raise|self|super)\b/.test(linea)) {
+        return linea.replace(/\b(class|def|return|import|from|if|else|elif|for|while|try|except|with|as|in|not|and|or|is|lambda|pass|raise|self|super)\b/g,
+            '<span style="color:#c586c0;">$1</span>');
+    }
+    if (/\b\d+\.?\d*\b/.test(linea)) {
+        return linea.replace(/\b(\d+\.?\d*)\b/g,
+            '<span style="color:#b5cea8;">$1</span>');
+    }
+    if (/^\s*\w+.*=/.test(linea) && !linea.includes('==')) {
+        return `<span style="color:#9cdcfe;">${linea}</span>`;
+    }
+    if (linea.includes('=')) {
+        return `<span style="color:#dcdcaa;">${linea}</span>`;
+    }
+    return `<span style="color:#d4d4d4;">${linea}</span>`;
+}
+
+        const nivelActual = "{{ nivel }}";
+        const soloEjercicios = "{{ request.args.get('solo_ejercicios', 'True') }}" === "true";
+
+        
+        if (soloEjercicios) {
+    document.getElementById('grid-editor').style.display          = 'none';
+    document.getElementById('seccion-botones').style.display      = 'none';
+    document.querySelector('.btn-ejemplos-container').style.display = 'none';
+}
+        
+
+        if (localStorage.getItem('tema') === 'claro') {
+    document.body.classList.add('modo-claro');
+}
+    // ================================================================
+    // EJEMPLOS PRECARGADOS
+    // ================================================================
+    const ejemplos = {
+    // BLOQUE 0 — Introducción a la POO
+    hola: `# Hola Mundo en Python
+print("Hola, mundo!")
+print("Bienvenido al simulador de POO")`,
+
+    clase: `# Bloque 0 — Introducción a la POO
+# Identifica 5 clases para un sistema de biblioteca
+class Book:
+    def __init__(self, title, isbn):
+        self.title = title
+        self.isbn  = isbn
+
+class Author:
+    def __init__(self, name, nationality):
+        self.name        = name
+        self.nationality = nationality
+
+class Category:
+    def __init__(self, name):
+        self.name = name
+
+class User:
+    def __init__(self, name, user_id):
+        self.name    = name
+        self.user_id = user_id
+
+class Loan:
+    def __init__(self, book, user):
+        self.book = book
+        self.user = user
+
+book   = Book("Divergente", "978-0132350884")
+author = Author("Veronica Roth", "Americano")
+user   = User("Daniel", 1)
+loan   = Loan(book, user)
+
+print(f"Book   : {book.title}")
+print(f"Author : {author.name}")
+print(f"User   : {user.name}")
+print(f"Loan   : {loan.book.title} -> {loan.user.name}")`,
+
+    // BLOQUE 1 — Constructor __init__
+    constructor: `# Bloque 1 — El Constructor __init__
+class Product:
+    def __init__(self, code, name, price):
+        if price < 0:
+            raise ValueError("Precio no puede ser negativo")
+        self.code  = code
+        self.name  = name
+        self.price = price
+
+    def __str__(self):
+        return f"{self.code} | {self.name} | ${self.price}"
+
+p1 = Product("P001", "Laptop", 900.0)
+p2 = Product("P002", "Mouse",  25.0)
+
+print(p1)
+print(p2)
+
+try:
+    p3 = Product("P003", "Error", -10)
+except ValueError as e:
+    print(f"Validacion: {e}")`,
+
+    // BLOQUE 2 — Variables y Tipos
+    variables: `# Bloque 2 — Variables y Tipos de Datos
+# Tipos simples
+edad   : int   = 25
+altura : float = 1.75
+nombre : str   = "Juan"
+activo : bool  = True
+nulo          = None
+
+print("=== TIPOS SIMPLES ===")
+print(f"int   : {edad}   -> {type(edad)}")
+print(f"float : {altura} -> {type(altura)}")
+print(f"str   : {nombre} -> {type(nombre)}")
+print(f"bool  : {activo} -> {type(activo)}")
+print(f"None  : {nulo}   -> {type(nulo)}")
+
+# Tipos complejos
+lista  = [1, 2, 3, "python", True]
+tupla  = (1, "hello", 3.14)
+dicto  = {"nombre": "Juan", "edad": 25}
+conj   = {1, 2, 3, 2, 1}
+
+print("\\n=== TIPOS COMPLEJOS ===")
+print(f"list  : {lista}")
+print(f"tuple : {tupla}")
+print(f"dict  : {dicto}")
+print(f"set   : {conj}  (sin duplicados)")`,
+
+    // BLOQUE 3 — Operadores
+    operadores: `# Bloque 3 — Operadores
+a, b = 20, 4
+
+print("=== ARITMÉTICOS ===")
+print(f"{a} + {b}  = {a + b}")
+print(f"{a} - {b}  = {a - b}")
+print(f"{a} * {b}  = {a * b}")
+print(f"{a} / {b}  = {a / b}")
+print(f"{a} // {b} = {a // b}  (division entera)")
+print(f"{a} % {b}  = {a % b}   (modulo)")
+print(f"{a} ** {b} = {a ** b} (potencia)")
+
+print("\\n=== COMPARACIÓN ===")
+x = [1, 2]
+y = [1, 2]
+z = x
+print(f"x == y : {x == y}  (mismo contenido)")
+print(f"x is y : {x is y}  (diferente objeto)")
+print(f"x is z : {x is z}  (mismo objeto)")
+
+print("\\n=== PRECEDENCIA ===")
+resultado = 2 + 1 * 2 % 2 + (2**1)//2
+print(f"2 + 1 * 2 % 2 + (2**1)//2 = {resultado}")`,
+
+    // BLOQUE 4 — Input y Output
+    input_output: `# Bloque 4 — Input y Output
+# En el simulador usamos valores fijos en vez de input()
+nombre = "Ileana"
+edad   = 21
+
+# f-strings
+print(f"Hola {nombre}, tienes {edad} años.")
+print(f"En 10 años tendrás {edad + 10} años.")
+
+# Concatenación sin convertir
+number = "10"
+print(f"\\n'10' + '5' = {number + '5'}  (concatenación!)")
+print(f"int('10') + 5 = {int(number) + 5}  (suma real)")
+
+# Formateo avanzado
+pi = 3.14159
+print(f"\\nPi con 2 decimales: {pi:.2f}")
+print(f"Nombre en mayúsculas: {nombre.upper()}")
+print(f"Longitud del nombre: {len(nombre)}")`,
+
+    // BLOQUE 5 — Condicionales
+    condicionales: `# Bloque 5 — Condicionales
+def clasificar_nota(score):
+    if score >= 90:   return "A — Excelente"
+    elif score >= 80: return "B — Muy bien"
+    elif score >= 70: return "C — Bien"
+    elif score >= 60: return "D — Suficiente"
+    else:             return "F — Reprobado"
+
+notas = [95, 85, 75, 65, 50]
+print("=== CALIFICACIONES ===")
+for nota in notas:
+    print(f"  {nota} -> {clasificar_nota(nota)}")
+
+# Par o impar
+print("\\n=== PAR O IMPAR ===")
+for n in [4, 7, 10, 13]:
+    resultado = "PAR" if n % 2 == 0 else "IMPAR"
+    print(f"  {n} es {resultado}")
+
+# Login simulado
+print("\\n=== LOGIN ===")
+user, password = "admin", "123"
+if user == "admin" and password == "123":
+    print("  ✅ Bienvenido!")
+else:
+    print("  ❌ Credenciales incorrectas")`,
+
+    // BLOQUE 6 — Bucles
+    bucles: `# Bloque 6 — Bucles
+print("=== WHILE ===")
+counter = 1
+while counter <= 5:
+    print(f"  Contador: {counter}")
+    counter += 1
+
+print("\\n=== FOR CON ENUMERATE ===")
+frutas = ["manzana", "pera", "uva", "kiwi", "mango"]
+for i, fruta in enumerate(frutas):
+    print(f"  [{i}] {fruta}")
+
+print("\\n=== LIST COMPREHENSION ===")
+pares    = [x for x in range(1, 11) if x % 2 == 0]
+cuadrados = [x**2 for x in range(1, 6)]
+print(f"  Pares del 1-10: {pares}")
+print(f"  Cuadrados 1-5 : {cuadrados}")
+
+print("\\n=== NESTED LOOP ===")
+for i in range(1, 4):
+    for j in range(1, 4):
+        print(f"  {i} x {j} = {i*j}")`,
+
+    // BLOQUE 7 — Funciones
+    funciones: `# Bloque 7 — Funciones
+# Función básica
+def double(x):
+    return x * 2
+
+# *args
+def sum_all(*numbers):
+    return sum(numbers)
+
+# Parámetros con default
+def saludar(nombre, saludo="Hola"):
+    return f"{saludo}, {nombre}!"
+
+# Recursividad
+def factorial(n):
+    if n == 0: return 1
+    return n * factorial(n - 1)
+
+# Lambda
+cuadrado = lambda x: x ** 2
+
+print(f"double(5)        = {double(5)}")
+print(f"sum_all(1,2,3,4) = {sum_all(1, 2, 3, 4)}")
+print(f"saludar('Ana')   = {saludar('Ana')}")
+print(f"factorial(5)     = {factorial(5)}")
+print(f"cuadrado(7)      = {cuadrado(7)}")`,
+
+    // BLOQUE 8 — Listas
+    listas: `# Bloque 8 — Listas
+lista = ["banana", "manzana", "uva"]
+print(f"Original     : {lista}")
+
+lista.append("pera")
+lista.append("kiwi")
+print(f"Tras append  : {lista}")
+
+lista.sort()
+print(f"Tras sort    : {lista}")
+
+copia = lista.copy()
+copia.append("mango")
+print(f"\\nlista        : {lista}  (no cambió)")
+print(f"copia        : {copia} (independiente)")
+
+numeros = [5, 3, 8, 1, 9, 3]
+print(f"\\nLista nums   : {numeros}")
+print(f"sum()        : {sum(numeros)}")
+print(f"max()        : {max(numeros)}")
+print(f"min()        : {min(numeros)}")
+print(f"sorted()     : {sorted(numeros)}")`,
+
+    // BLOQUE 9 — Tuplas
+    tuplas: `# Bloque 9 — Tuplas
+tupla = (10, 20, 30, 40, 50)
+print(f"Tupla        : {tupla}")
+print(f"tupla[0]     : {tupla[0]}")
+print(f"tupla[-1]    : {tupla[-1]}")
+
+# Unpacking
+a, b, *resto = tupla
+print(f"\\na            : {a}")
+print(f"b            : {b}")
+print(f"resto        : {resto}")
+
+# Inmutabilidad
+try:
+    tupla[0] = 99
+except TypeError as e:
+    print(f"\\nError: {e}")
+
+# Coordenadas
+coords = [(40.71, -74.00, "New York"),
+          (-0.18, -78.46, "Quito"),
+          (51.50, -0.12,  "Londres")]
+
+print("\\n=== COORDENADAS ===")
+for lat, lon, ciudad in coords:
+    print(f"  {ciudad}: {lat}, {lon}")`,
+
+    // BLOQUE 10 — Diccionarios
+    diccionarios: `# Bloque 10 — Diccionarios
+person = {"name": "Ileana", "age": 21, "city": "Baba"}
+
+print("=== ACCESO ===")
+print(f"  []: {person['name']}")
+print(f"  get(): {person.get('phone', 'N/A')}")
+
+print("\\n=== ITERACIÓN ===")
+for key, value in person.items():
+    print(f"  {key}: {value}")
+
+print("\\n=== REFERENCIA VS COPIA ===")
+ref  = person
+copy = person.copy()
+ref["email"] = "test@test.com"
+print(f"  person : {person}")
+print(f"  ref    : {ref}    (mismo objeto)")
+print(f"  copy   : {copy}  (independiente)")`,
+
+    // BLOQUE 11 — Conjuntos
+    conjuntos: `# Bloque 11 — Conjuntos
+A = {1, 2, 3, 4}
+B = {3, 4, 5, 6}
+
+print(f"A = {sorted(A)}")
+print(f"B = {sorted(B)}")
+print(f"\\nA | B = {sorted(A | B)}  (union)")
+print(f"A & B = {sorted(A & B)}  (interseccion)")
+print(f"A - B = {sorted(A - B)}  (diferencia)")
+print(f"A ^ B = {sorted(A ^ B)}  (simetrica)")
+
+# Eliminar duplicados
+lista = [1, 2, 2, 3, 3, 3, 4, 4]
+sin_dup = sorted(list(set(lista)))
+print(f"\\nLista con dup : {lista}")
+print(f"Sin duplicados: {sin_dup}")`,
+
+    // BLOQUE 12 — Excepciones
+    excepciones: `# Bloque 12 — Excepciones
+# ValueError
+try:
+    number = int("abc")
+except ValueError as e:
+    print(f"ValueError: {e}")
+
+# IndexError
+try:
+    lista = [10, 20, 30]
+    print(lista[5])
+except IndexError as e:
+    print(f"IndexError: {e}")
+
+# ZeroDivisionError
+try:
+    result = 10 / 0
+except ZeroDivisionError as e:
+    print(f"ZeroDivisionError: {e}")
+
+# Múltiples except
+def dividir(a, b):
+    try:
+        return f"{a} / {b} = {a / b}"
+    except ZeroDivisionError:
+        return "No se divide entre cero"
+    except TypeError:
+        return "Los valores deben ser números"
+
+print(dividir(10, 2))
+print(dividir(10, 0))`,
+
+    // BLOQUE 13 — Decoradores
+    decoradores: `# Bloque 13 — Decoradores
+def log_simple(func):
+    def wrapper(*args, **kwargs):
+        print(f"[LOG] Llamando a '{func.__name__}'")
+        result = func(*args, **kwargs)
+        print(f"[LOG] Resultado: {result}")
+        return result
+    return wrapper
+
+def validate_positive(func):
+    def wrapper(x):
+        if x < 0:
+            print(f"[VALIDACION] {x} no es positivo")
+            return None
+        return func(x)
+    return wrapper
+
+@log_simple
+def suma(a, b):
+    return a + b
+
+@validate_positive
+def square(x):
+    return x ** 2
+
+print("=== @log_simple ===")
+suma(3, 4)
+
+print("\\n=== @validate_positive ===")
+print(f"square(5)  = {square(5)}")
+print(f"square(-3) = {square(-3)}")`,
+
+    // BLOQUE 14 — Unpacking
+    unpacking: `# Bloque 14 — Unpacking
+# Tupla
+tupla = (10, 20, 30, 40)
+a, b, c, d = tupla
+print(f"a={a}, b={b}, c={c}, d={d}")
+
+# Con *
+primera, *mitad, ultima = tupla
+print(f"primera={primera}, mitad={mitad}, ultima={ultima}")
+
+# En función
+def multiply(a, b, c):
+    return a * b * c
+
+lista = [2, 3, 4]
+print(f"\\nmultiply(*{lista}) = {multiply(*lista)}")
+
+# ** con diccionarios
+dict1 = {"a": 1, "b": 2}
+dict2 = {"c": 3, "d": 4}
+combinado = {**dict1, **dict2}
+print(f"\\ndict1     : {dict1}")
+print(f"dict2     : {dict2}")
+print(f"combinado : {combinado}")`,
+
+    // BLOQUE 15 — Funciones de Orden Superior
+    orden_superior: `# Bloque 15 — Funciones de Orden Superior
+from functools import reduce
+
+numeros = [1, 2, 3, 4, 5, 6]
+
+# map
+dobles = list(map(lambda x: x * 2, numeros))
+print(f"map(x*2)     : {dobles}")
+
+# filter
+pares = list(filter(lambda x: x % 2 == 0, numeros))
+print(f"filter(pares): {pares}")
+
+# reduce
+producto = reduce(lambda x, y: x * y, numeros)
+print(f"reduce(x*y)  : {producto}")
+
+# combinados
+resultado = list(map(
+    lambda x: x**2,
+    filter(lambda x: x % 2 == 0, numeros)
+))
+print(f"\\nCuadrados de pares: {resultado}")`,
+
+    // BLOQUE 16 — Archivos y JSON
+    json_demo: `# Bloque 16 — JSON (sin archivos en simulador)
+import json
+
+# Serializar a JSON
+data = {
+    "nombre": "Ileana",
+    "edad"  : 21,
+    "notas" : [8.5, 9.0, 10.0],
+    "activo": True
+}
+
+json_str = json.dumps(data, indent=2)
+print("=== json.dumps() ===")
+print(json_str)
+
+# Deserializar
+cargado = json.loads(json_str)
+print("\\n=== json.loads() ===")
+print(f"Nombre : {cargado['nombre']}")
+print(f"Notas  : {cargado['notas']}")
+print(f"Activo : {cargado['activo']}")
+
+# Lista de objetos
+usuarios = [
+    {"name": "Ana",  "age": 22},
+    {"name": "Luis", "age": 19}
+]
+print("\\n=== Lista de usuarios ===")
+for u in usuarios:
+    print(f"  {u['name']} | {u['age']} años")`,
+
+    // BLOQUE 17 — Mixins
+    mixins: `# Bloque 17 — Mixins
+class PromedioMixin:
+    def calculate_average(self, grades):
+        if not grades: return 0.0
+        return round(sum(grades) / len(grades), 2)
+
+class ValidacionMixin:
+    def validate_email(self, email):
+        if "@" not in email:
+            raise ValueError("Email invalido")
+
+    def validate_age(self, age):
+        if age < 18:
+            raise ValueError("Debe ser mayor de edad")
+
+class ExportarMixin:
+    def export_csv(self, data):
+        keys   = ",".join(data.keys())
+        values = ",".join(str(v) for v in data.values())
+        return f"{keys}\\n{values}"
+
+class Student(PromedioMixin, ValidacionMixin):
+    def __init__(self, name, email, age, grades):
+        self.validate_email(email)
+        self.validate_age(age)
+        self.name   = name
+        self.grades = grades
+
+class Reporte(ExportarMixin):
+    def __init__(self, data):
+        self.data = data
+
+s = Student("Ileana", "ileana@correo.com", 21, [8.5, 9.0, 10.0])
+print(f"Estudiante: {s.name}")
+print(f"Promedio  : {s.calculate_average(s.grades)}")
+
+r = Reporte({"producto": "Laptop", "precio": 900})
+print(f"\\nCSV:\\n{r.export_csv(r.data)}")`
+
+
+};
+
+    function cargarEjemplo(tipo) {
+        document.getElementById('editor').value = ejemplos[tipo];
+        document.getElementById('resultado').textContent = 'Ejemplo cargado. Click en ▶ Ejecutar';
+        document.getElementById('resultado').style.color = '#00ffcc';
+        document.getElementById('estado-ejecucion').textContent = 'Listo para ejecutar';
+    }
+
+    // ================================================================
+    // EJECUTAR CÓDIGO
+    // ================================================================
+function ejecutarCodigo() {
+    const codigo    = document.getElementById('editor').value.trim();
+    const resultado = document.getElementById('resultado');
+    const estado    = document.getElementById('estado-ejecucion');
+
+    if (!codigo) {
+        resultado.textContent = '⚠️ Escribe código antes de ejecutar.';
+        resultado.style.color = '#ffaa00';
+        return;
+    }
+
+    resultado.innerHTML = `
+        <div style="display:flex; align-items:center; gap:8px;
+                    color:#28c840; font-family:monospace; font-size:0.85rem;">
+            <span>⏳</span> Ejecutando Python...
+        </div>`;
+    estado.textContent = 'Ejecutando...';
+
+    fetch('/api/ejecutar-codigo', {
+        method : 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body   : JSON.stringify({ codigo: codigo })
+    })
+    .then(r => r.json())
+    .then(data => {
+        const lineas = data.resultado.split('\n');
+
+        const filas = lineas.map((l, i) => `
+            <div style="display:flex; gap:10px; padding:2px 0;
+                        border-bottom:1px solid rgba(255,255,255,0.03);">
+                <span style="color:rgba(100,100,120,0.5); font-size:0.75rem;
+                             min-width:24px; text-align:right; user-select:none;
+                             padding-top:1px; font-family:monospace;">${i + 1}</span>
+                <span style="font-family:'JetBrains Mono',monospace; font-size:0.83rem;
+                             line-height:1.6; white-space:pre-wrap; word-break:break-word;">
+                    ${colorearLinea(l)}
+                </span>
+            </div>
+        `).join('');
+
+        resultado.innerHTML = `
+            <div style="display:flex; align-items:center; gap:8px;
+                        margin-bottom:10px; padding-bottom:8px;
+                        border-bottom:1px solid rgba(148,0,211,0.15);">
+                <span style="color:#28c840; font-family:monospace; font-size:0.8rem;">python</span>
+                <span style="color:rgba(255,255,255,0.3); font-size:0.8rem;">~$</span>
+                <span style="color:#569cd6; font-family:monospace; font-size:0.8rem;">run script.py</span>
+            </div>
+            ${filas}
+            <div style="display:flex; align-items:center; gap:6px; margin-top:8px;">
+                <span style="color:#28c840; font-size:0.8rem; font-family:monospace;">▮</span>
+                <span style="color:rgba(255,255,255,0.2); font-size:0.75rem;">proceso finalizado</span>
+            </div>
+        `;
+
+        if (data.status === 'success') {
+            resultado.style.color = '#d4d4d4';
+            estado.textContent    = '✅ Ejecutado correctamente';
+            estado.style.color    = '#28a745';
+        } else {
+            estado.textContent = '❌ Error en el código';
+            estado.style.color = '#f44747';
+        }
+    })
+    .catch(err => {
+        resultado.innerHTML = `<p style="color:#f44747;">Error de conexión: ${err.message}</p>`;
+        estado.textContent  = '❌ Error de conexión';
+        estado.style.color  = '#f44747';
+    });
+}
+
+    function limpiarEditor() {
+        document.getElementById('editor').value = '';
+        document.getElementById('editor').focus();
+    }
+
+    function limpiarResultado() {
+        document.getElementById('resultado').textContent = 'Resultado limpiado.';
+        document.getElementById('resultado').style.color = '#a0a0b8';
+        document.getElementById('estado-ejecucion').textContent = 'En espera...';
+        document.getElementById('estado-ejecucion').style.color = 'var(--text-gray)';
+    }
+
+    // ejecutar con Ctrl+Enter
+    document.addEventListener('keydown', function(e) {
+        if (e.ctrlKey && e.key === 'Enter') {
+            ejecutarCodigo();
+        }
+    });
+
+    // ================================================================
+    // PARTICULAS
+    // ================================================================
+    const canvas  = document.getElementById('particles-canvas');
+    const ctx     = canvas.getContext('2d');
+    canvas.width  = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    window.addEventListener('resize', () => {
+        canvas.width  = window.innerWidth;
+        canvas.height = window.innerHeight;
+    });
+
+    const chars = ['def', 'class', 'self', 'if', 'for', 'while',
+                    'return', '{}', '[]', '()', '__init__', 'print',
+                    'True', 'False', 'None', '=>', '==', '!='];
+
+    class Particle {
+        constructor() { this.reset(); }
+        reset() {
+            this.x       = Math.random() * canvas.width;
+            this.y       = Math.random() * canvas.height;
+            this.text    = chars[Math.floor(Math.random() * chars.length)];
+            this.size    = Math.random() * 18 + 14;
+            this.speedY  = Math.random() * 0.25 + 0.05;
+            this.speedX  = (Math.random() - 0.5) * 0.3;
+            this.opacity = Math.random() * 0.25 + 0.08;
+            this.color   = Math.random() > 0.5
+                ? `rgba(255, 0, 127, ${this.opacity})`
+                : `rgba(148, 0, 211, ${this.opacity})`;
+        }
+        update() {
+            this.y += this.speedY;
+            this.x += this.speedX;
+            if (this.y > canvas.height + 20) {
+                this.y = -20;
+                this.x = Math.random() * canvas.width;
+            }
+            if (this.x < -50 || this.x > canvas.width + 50) this.reset();
+        }
+        draw() {
+            ctx.font      = `${this.size}px monospace`;
+            ctx.fillStyle = this.color;
+            ctx.fillText(this.text, this.x, this.y);
+        }
+    }
+
+    const particles = Array.from({length: 90}, () => new Particle());
+    function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => { p.update(); p.draw(); });
+        requestAnimationFrame(animate);
+    }
+    animate();
+    // ================================================================
+// EJERCICIOS PARA PRACTICAR
+// ================================================================
+const ejerciciosPropuestos = [
+    // BÁSICO
+    {
+        nivel: "basico",
+        bloque: "Bloque 0 — POO",
+        titulo: "Crea tu primera clase",
+        descripcion: "Crea una clase llamada 'Estudiante' con los atributos nombre, edad y carrera. Luego instancia 3 objetos diferentes y muestra sus datos.",
+        pista: "Usa __init__ con self para definir los atributos."
+    },
+    {
+        nivel: "basico",
+        bloque: "Bloque 2 — Variables",
+        titulo: "Tipos de datos mixtos",
+        descripcion: "Declara una variable de cada tipo: int, float, str, bool, list, dict y set. Imprime el tipo de cada una usando type().",
+        pista: "Usa print(type(variable)) para verificar cada tipo."
+    },
+    {
+        nivel: "basico",
+        bloque: "Bloque 3 — Operadores",
+        titulo: "Calculadora básica",
+        descripcion: "Crea una función calculadora(a, b, operacion) que reciba dos números y una operación como string ('suma', 'resta', 'multiplicacion', 'division') y retorne el resultado.",
+        pista: "Usa if/elif para cada operación. Valida división entre cero."
+    },
+    {
+        nivel: "basico",
+        bloque: "Bloque 4 — Input/Output",
+        titulo: "Perfil de usuario",
+        descripcion: "Crea variables para nombre, edad y ciudad. Usa f-strings para mostrar: 'Hola [nombre]! Tienes [edad] años y vives en [ciudad]. En [10] años tendrás [edad+10] años.'",
+        pista: "Las operaciones matemáticas funcionan dentro de las llaves del f-string."
+    },
+    {
+        nivel: "basico",
+        bloque: "Bloque 5 — Condicionales",
+        titulo: "Clasificador de temperaturas",
+        descripcion: "Escribe una función que reciba una temperatura y retorne: 'Frío' si es menor a 15, 'Templado' si está entre 15 y 25, 'Caliente' si es mayor a 25.",
+        pista: "Usa if/elif/else. Recuerda el operador and para rangos."
+    },
+    {
+        nivel: "basico",
+        bloque: "Bloque 6 — Bucles",
+        titulo: "Tabla de multiplicar",
+        descripcion: "Crea una función tabla(n) que imprima la tabla de multiplicar del número n del 1 al 10. Ejemplo: tabla(5) → '5 x 1 = 5', '5 x 2 = 10'...",
+        pista: "Usa for con range(1, 11) y f-strings."
+    },
+    {
+        nivel: "basico",
+        bloque: "Bloque 7 — Funciones",
+        titulo: "Conversor de temperatura",
+        descripcion: "Crea dos funciones: celsius_a_fahrenheit(c) y fahrenheit_a_celsius(f). Fórmulas: F = C * 9/5 + 32 y C = (F - 32) * 5/9.",
+        pista: "Retorna el resultado redondeado a 2 decimales con round()."
+    },
+    {
+        nivel: "basico",
+        bloque: "Bloque 8 — Listas",
+        titulo: "Gestor de lista de compras",
+        descripcion: "Crea una lista de compras con 5 productos. Agrega 2 más con append(), elimina uno con remove(), ordénala con sort() y muestra el total de items.",
+        pista: "Usa len() para contar los items. str.remove() elimina por valor."
+    },
+
+    // INTERMEDIO
+    {
+        nivel: "intermedio",
+        bloque: "Bloque 1 — Constructor",
+        titulo: "Clase Cuenta Bancaria",
+        descripcion: "Crea una clase CuentaBancaria con atributos titular y saldo. Agrega métodos depositar(monto) y retirar(monto) que validen que el monto sea positivo y que no se pueda retirar más de lo disponible.",
+        pista: "Lanza ValueError si el monto es inválido o si no hay saldo suficiente."
+    },
+    {
+        nivel: "intermedio",
+        bloque: "Bloque 9 — Tuplas",
+        titulo: "Coordenadas GPS",
+        descripcion: "Crea una lista de al menos 4 ciudades donde cada una es una tupla (nombre, latitud, longitud). Usa unpacking para mostrar cada ciudad con sus coordenadas. Luego ordena por latitud.",
+        pista: "Usa sorted() con key=lambda x: x[1] para ordenar por latitud."
+    },
+    {
+        nivel: "intermedio",
+        bloque: "Bloque 10 — Diccionarios",
+        titulo: "Inventario de productos",
+        descripcion: "Crea un diccionario de inventario donde las claves sean nombres de productos y los valores sean diccionarios con 'precio' y 'cantidad'. Calcula el valor total del inventario (precio * cantidad de cada producto).",
+        pista: "Itera con .items() y acumula el total en una variable."
+    },
+    {
+        nivel: "intermedio",
+        bloque: "Bloque 11 — Conjuntos",
+        titulo: "Análisis de asistencia",
+        descripcion: "Tienes dos sets: estudiantes_lunes y estudiantes_miercoles. Encuentra quiénes asistieron ambos días, quiénes solo un día, y quiénes nunca faltaron usando operaciones de conjuntos.",
+        pista: "Unión |, intersección &, diferencia -. La diferencia simétrica ^ da los que asistieron solo un día."
+    },
+    {
+        nivel: "intermedio",
+        bloque: "Bloque 12 — Excepciones",
+        titulo: "Validador de datos",
+        descripcion: "Crea una función validar_usuario(nombre, edad, email) que lance TypeError si nombre no es str, ValueError si edad < 0 o > 120, y ValueError si '@' no está en email. Prueba con datos válidos e inválidos.",
+        pista: "Usa isinstance() para verificar tipos. Maneja cada error con try/except."
+    },
+    {
+        nivel: "intermedio",
+        bloque: "Bloque 14 — Unpacking",
+        titulo: "Procesador de registros",
+        descripcion: "Tienes una lista de tuplas (nombre, *notas, promedio_esperado). Usa unpacking para separar el nombre, las notas intermedias y el promedio esperado. Verifica si el promedio real coincide con el esperado.",
+        pista: "first, *middle, last = tupla. Usa sum(middle)/len(middle) para el promedio real."
+    },
+    {
+        nivel: "intermedio",
+        bloque: "Bloque 15 — Orden Superior",
+        titulo: "Pipeline de datos",
+        descripcion: "Tienes una lista de precios: [15.5, 8.2, 42.0, 3.1, 28.7, 9.9]. Usando map(), filter() y reduce() en cadena: filtra los mayores a 10, aplica un descuento del 15% a cada uno y calcula el total.",
+        pista: "Encadena: reduce(suma, map(descuento, filter(mayor10, precios)))"
+    },
+
+    // AVANZADO
+    {
+        nivel: "avanzado",
+        bloque: "Bloque 13 — Decoradores",
+        titulo: "Decorador de caché",
+        descripcion: "Crea un decorador @cache que almacene en un diccionario los resultados de funciones ya ejecutadas. Si la función se llama con los mismos argumentos, retorna el resultado guardado en vez de recalcular.",
+        pista: "Usa un dict dentro del wrapper. La clave puede ser str(args). Compara con la función fibonacci para ver la mejora."
+    },
+    {
+        nivel: "avanzado",
+        bloque: "Bloque 17 — Mixins",
+        titulo: "Sistema de reportes con Mixins",
+        descripcion: "Crea tres mixins: SerializableMixin (métodos to_json y from_json), ValidacionMixin (valida email y teléfono) y AuditoriaMixin (registra fecha de creación y última modificación). Combínalos en una clase Empleado.",
+        pista: "Usa import json y import datetime. @classmethod para from_json."
+    },
+    {
+        nivel: "avanzado",
+        bloque: "Bloque 7 — Funciones",
+        titulo: "Generador de contraseñas",
+        descripcion: "Crea una función generar_password(longitud, mayusculas=True, numeros=True, simbolos=False) que genere una contraseña aleatoria. Luego crea una función evaluar_seguridad(password) que retorne 'Débil', 'Media' o 'Fuerte'.",
+        pista: "Usa import random y string. string.ascii_letters, string.digits, string.punctuation."
+    },
+    {
+        nivel: "avanzado",
+        bloque: "Bloque 16 — JSON",
+        titulo: "Mini base de datos JSON",
+        descripcion: "Crea un sistema CRUD (Crear, Leer, Actualizar, Eliminar) para estudiantes usando un archivo JSON. Funciones: agregar_estudiante(), buscar_por_nombre(), actualizar_nota(), eliminar_estudiante(). Persiste los cambios en el archivo.",
+        pista: "Lee el JSON al inicio, modifica la lista en memoria y guarda al final de cada operación."
+    },
+    {
+        nivel: "avanzado",
+        bloque: "Bloque 0+1 — POO Completa",
+        titulo: "Sistema de gestión escolar",
+        descripcion: "Diseña un sistema con clases: Persona (base), Estudiante y Profesor (heredan de Persona), Materia y Calificacion. El sistema debe poder registrar materias, asignar profesores, matricular estudiantes y registrar calificaciones.",
+        pista: "Usa herencia, composición y validaciones en los constructores. Cada clase en su propio bloque lógico."
+    }
+];
+
+function renderEjercicios(filtro = 'todos') {
+    const grid = document.getElementById('ejercicios-grid');
+    const lista = filtro === 'todos'
+        ? ejerciciosPropuestos
+        : ejerciciosPropuestos.filter(e => e.nivel === filtro);
+
+    grid.innerHTML = lista.map((ej, i) => `
+        <div class="ejercicio-card" data-nivel="${ej.nivel}">
+            <span class="ejercicio-nivel nivel-${ej.nivel}">
+                ${ ej.nivel === 'basico' ? '🟢 Básico' :
+                   ej.nivel === 'intermedio' ? '🟡 Intermedio' : '🔴 Avanzado' }
+            </span>
+            <div style="font-size:0.72rem; color:var(--morado);
+                        margin-bottom:6px; font-weight:bold;">
+                ${ej.bloque}
+            </div>
+            <h3>${ej.titulo}</h3>
+            <p>${ej.descripcion}</p>
+            <div class="ejercicio-pista">
+                💡 Pista: ${ej.pista}
+            </div>
+            <button class="btn-cargar-ejercicio"
+                onclick="cargarPlantilla(${i})">
+                ✏️ Abrir en editor
+            </button>
+        </div>
+    `).join('');
+}
+
+function filtrarEjercicios(filtro) {
+    document.querySelectorAll('.filtro-btn').forEach(b => {
+        b.classList.toggle('activo', b.getAttribute('data-filtro') === filtro);
+    });
+    renderEjercicios(filtro);
+}
+
+function cargarPlantilla(index) {
+    const ej = ejerciciosPropuestos[index];
+    const plantilla = `# ${ej.titulo}
+# Bloque: ${ej.bloque}
+# Nivel: ${ej.nivel}
+#
+# Enunciado:
+# ${ej.descripcion.split('. ').join('\n# ')}
+#
+# Pista: ${ej.pista}
+#
+# ── Escribe tu solución aquí ──────────────────────
+
+`;
+    // mostrar editor si estaba oculto
+    const gridEditor     = document.getElementById('grid-editor');
+    const seccionBotones = document.getElementById('seccion-botones');
+    const ejemplosDiv    = document.querySelector('.btn-ejemplos-container');
+
+    if (gridEditor)     gridEditor.style.display     = 'grid';
+    if (seccionBotones) seccionBotones.style.display = 'flex';
+    if (ejemplosDiv)    ejemplosDiv.style.display    = 'flex';
+
+    document.getElementById('editor').value = plantilla;
+    document.getElementById('resultado').textContent = '✏️ Ejercicio cargado. Escribe tu solución y presiona ▶ Ejecutar';
+    document.getElementById('resultado').style.color = '#a0a0b8';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// renderizar al cargar
+if (nivelActual === 'libre') {
+    // ocultar seccion de ejercicios
+    document.querySelector('[data-seccion="ejercicios"]').style.display = 'none';
+} else if (nivelActual && nivelActual !== 'todos') {
+    renderEjercicios(nivelActual);
+    // marcar el filtro activo
+    document.querySelectorAll('.filtro-btn').forEach(b => {
+        b.classList.toggle('activo', b.getAttribute('data-filtro') === nivelActual);
+    });
+} else {
+    renderEjercicios();
+}
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador — Selecciona nivel</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+</head>
+<body>
+
+    <canvas id="particles-canvas" style="position:fixed; top:0; left:0;
+        width:100%; height:100%; pointer-events:none; z-index:0;"></canvas>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <span class="nav-logo">Plataforma <span class="text-fucsia">de Aprendizaje</span></span>
+            <div style="display:flex; align-items:center; gap:15px;">
+                <a href="/menu" style="color:var(--text-gray); text-decoration:none;
+                    font-size:0.82rem; border:1px solid rgba(148,0,211,0.3);
+                    padding:6px 14px; border-radius:20px;">
+                    ← Volver al menú
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <main style="min-height:90vh; display:flex; flex-direction:column;
+                 align-items:center; justify-content:center; padding:40px 20px;
+                 position:relative; z-index:1;">
+
+        <div style="text-align:center; margin-bottom:50px;">
+            <div style="display:inline-block;
+                        background:linear-gradient(135deg,rgba(148,0,211,0.15),rgba(255,0,127,0.15));
+                        border:1px solid rgba(148,0,211,0.3); border-radius:50px;
+                        padding:6px 18px; font-size:0.8rem; color:var(--morado);
+                        font-weight:bold; letter-spacing:0.1em; margin-bottom:15px;">
+                MÓDULO 2 — SIMULADOR DE CÓDIGO
+            </div>
+            <h1 style="font-size:2rem; margin:0 0 10px 0;">
+                Selecciona tu <span class="text-fucsia">nivel</span>
+            </h1>
+            <p style="color:var(--text-gray); font-size:0.9rem; margin:0;">
+                Escoge el nivel de dificultad para ver los ejercicios propuestos
+            </p>
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(2,1fr);
+                    gap:20px; max-width:700px; width:100%;">
+
+            <!-- Básico -->
+            <a href="/simulador?nivel=basico&solo_ejercicios=true" style="text-decoration:none;">
+                <div class="menu-opcion"
+                    style="border-color:rgba(40,167,69,0.3); text-align:center;">
+                    <div style="font-size:2.5rem; margin-bottom:12px;">🟢</div>
+                    <div class="block-badge"
+                        style="background:linear-gradient(135deg,rgba(40,167,69,0.7),rgba(20,140,50,0.7));
+                               margin-bottom:10px;">
+                        Nivel 1
+                    </div>
+                    <h2 style="color:#28a745; margin:0 0 8px 0;">Básico</h2>
+                    <p>Variables, condicionales, bucles y funciones simples.</p>
+                    <div style="margin-top:15px; padding:6px; background:rgba(40,167,69,0.08);
+                                border-radius:6px; font-size:0.75rem; color:#28a745;">
+                        8 ejercicios · Bloques 0 al 8
+                    </div>
+                </div>
+            </a>
+
+            <!-- Intermedio -->
+            <a href="/simulador?nivel=intermedio&solo_ejercicios=true" style="text-decoration:none;">
+                <div class="menu-opcion"
+                    style="border-color:rgba(255,193,7,0.3); text-align:center;">
+                    <div style="font-size:2.5rem; margin-bottom:12px;">🟡</div>
+                    <div class="block-badge"
+                        style="background:linear-gradient(135deg,rgba(200,150,0,0.7),rgba(180,130,0,0.7));
+                               margin-bottom:10px;">
+                        Nivel 2
+                    </div>
+                    <h2 style="color:#ffc107; margin:0 0 8px 0;">Intermedio</h2>
+                    <p>Clases, excepciones, diccionarios y funciones de orden superior.</p>
+                    <div style="margin-top:15px; padding:6px; background:rgba(255,193,7,0.08);
+                                border-radius:6px; font-size:0.75rem; color:#ffc107;">
+                        7 ejercicios · Bloques 9 al 15
+                    </div>
+                </div>
+            </a>
+
+            <!-- Avanzado -->
+            <a href="/simulador?nivel=avanzado&solo_ejercicios=true" style="text-decoration:none;">
+                <div class="menu-opcion"
+                    style="border-color:rgba(220,53,69,0.3); text-align:center;">
+                    <div style="font-size:2.5rem; margin-bottom:12px;">🔴</div>
+                    <div class="block-badge"
+                        style="background:linear-gradient(135deg,rgba(180,0,30,0.7),rgba(150,0,20,0.7));
+                               margin-bottom:10px;">
+                        Nivel 3
+                    </div>
+                    <h2 style="color:#ff6b6b; margin:0 0 8px 0;">Avanzado</h2>
+                    <p>Decoradores, Mixins, JSON y sistemas completos con POO.</p>
+                    <div style="margin-top:15px; padding:6px; background:rgba(220,53,69,0.08);
+                                border-radius:6px; font-size:0.75rem; color:#ff6b6b;">
+                        5 ejercicios · Bloques 13 al 19
+                    </div>
+                </div>
+            </a>
+
+            <!-- Práctica libre -->
+            <a href="/simulador?nivel=libre" style="text-decoration:none;">
+                <div class="menu-opcion"
+                    style="border-color:rgba(0,255,204,0.3); text-align:center;">
+                    <div style="font-size:2.5rem; margin-bottom:12px;">✨</div>
+                    <div class="block-badge"
+                        style="background:linear-gradient(135deg,rgba(0,200,160,0.7),rgba(0,180,140,0.7));
+                               margin-bottom:10px;">
+                        Libre
+                    </div>
+                    <h2 style="color:#00ffcc; margin:0 0 8px 0;">Práctica Libre</h2>
+                    <p>Editor libre sin ejercicios guiados. Escribe lo que quieras.</p>
+                    <div style="margin-top:15px; padding:6px; background:rgba(0,255,204,0.06);
+                                border-radius:6px; font-size:0.75rem; color:#00ffcc;">
+                        Sin límites · Todos los ejemplos
+                    </div>
+                </div>
+            </a>
+
+        </div>
+    </main>
+
+    <script>
+    if (localStorage.getItem('tema') === 'claro') {
+        document.body.classList.add('modo-claro');
+    }
+
+    const canvas = document.getElementById('particles-canvas');
+    const ctx    = canvas.getContext('2d');
+    canvas.width  = window.innerWidth;
+    canvas.height = window.innerHeight;
+    window.addEventListener('resize', () => {
+        canvas.width  = window.innerWidth;
+        canvas.height = window.innerHeight;
+    });
+    const chars = ['def','class','self','if','for','while','return','{}','[]',
+                   '()','__init__','print','True','False','None','=>','==','!='];
+    class Particle {
+        constructor() { this.reset(); }
+        reset() {
+            this.x       = Math.random() * canvas.width;
+            this.y       = Math.random() * canvas.height;
+            this.text    = chars[Math.floor(Math.random() * chars.length)];
+            this.size    = Math.random() * 18 + 14;
+            this.speedY  = Math.random() * 0.25 + 0.05;
+            this.speedX  = (Math.random() - 0.5) * 0.3;
+            this.opacity = Math.random() * 0.25 + 0.08;
+            this.color   = Math.random() > 0.5
+                ? `rgba(255,0,127,${this.opacity})`
+                : `rgba(148,0,211,${this.opacity})`;
+        }
+        update() {
+            this.y += this.speedY;
+            this.x += this.speedX;
+            if (this.y > canvas.height + 20) { this.y = -20; this.x = Math.random() * canvas.width; }
+            if (this.x < -50 || this.x > canvas.width + 50) this.reset();
+        }
+        draw() {
+            if (document.body.classList.contains('modo-claro')) return;
+            ctx.font      = `${this.size}px monospace`;
+            ctx.fillStyle = this.color;
+            ctx.fillText(this.text, this.x, this.y);
+        }
+    }
+    const particles = Array.from({length: 60}, () => new Particle());
+    function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => { p.update(); p.draw(); });
+        requestAnimationFrame(animate);
+    }
+    animate();
+    </script>
+</body>
+</html>

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plataforma de Aprendizaje POO Python</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Urbanist:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="/static/css/index.css">
+    <script>
+        // Detectar y aplicar el tema guardado ANTES de renderizar el body para evitar parpadeos
+        if (localStorage.getItem('tema') === 'claro') {
+            document.documentElement.classList.add('modo-claro');
+        }
+    </script>
+</head>
+<body>
+
+    <span id="correo-estudiante" style="display:none;">
+        {{ session.get('estudiante_correo', 'invitado') }}
+    </span>
+
+    <canvas id="particles-canvas" style="position:fixed; top:0; left:0;
+        width:100%; height:100%; z-index:-1; background:#020208; transition: background 0.3s ease;"></canvas>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <span class="nav-logo">
+                <i class="fa-brands fa-python" style="color:var(--fucsia);"></i>
+                Plataforma <span class="text-fucsia">POO Python</span>
+            </span>
+            <div style="display:flex; align-items:center; gap:12px;">
+                <a href="/menu"
+                    style="color:var(--text-gray); text-decoration:none;
+                           font-size:0.82rem; border:1px solid rgba(148,0,211,0.3);
+                           padding:6px 14px; border-radius:20px; transition:all 0.2s;
+                           display:flex; align-items:center; gap:6px;">
+                    <i class="fa-solid fa-arrow-left" style="font-size:0.75rem;"></i>
+                    Volver al menú
+                </a>
+                
+                <button id="btn-tema" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(148,0,211,0.3); color: var(--text-gray); border-radius: 50%; width: 32px; height: 32px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s;">
+                    <i class="fa-solid fa-sun" id="icono-tema"></i>
+                </button>
+
+                <div class="nav-user" style="display:flex; align-items:center; gap:8px;">
+                    <i class="fa-solid fa-user-code" style="color:var(--morado);"></i>
+                    <strong id="nombre-usuario-display" class="text-morado">
+                        {{ estudiante_nombre }}
+                    </strong>
+                </div>
+                
+            </div>
+        </div>
+    </nav>
+
+    <main class="menu-container">
+        <header class="menu-header">
+
+            <div style="display:inline-block;
+                        background:linear-gradient(135deg,rgba(255,0,127,0.15),rgba(148,0,211,0.15));
+                        border:1px solid rgba(255,0,127,0.3); border-radius:50px;
+                        padding:6px 18px; font-size:0.8rem; color:var(--fucsia);
+                        font-weight:bold; letter-spacing:0.1em; margin-bottom:15px;">
+                MÓDULO DE APRENDIZAJE — 19 BLOQUES
+            </div>
+
+            <h1>Panel de Control de <span class="text-fucsia">Aprendizaje</span></h1>
+            <p style="color:var(--text-gray); margin-bottom:25px;">
+                Selecciona cualquiera de los 19 bloques temáticos para interactuar
+                con el motor lógico de Python.
+            </p>
+
+            <div class="contenedor-progreso-global"
+                style="background:rgba(148,0,211,0.08);
+                       border:1px solid rgba(148,0,211,0.25);
+                       border-radius:16px; padding:20px; max-width:700px; margin:0 auto;">
+
+                <div style="display:flex; justify-content:space-between;
+                            align-items:center; margin-bottom:10px;">
+                    <span style="color:var(--fucsia); font-weight:bold; font-size:0.9rem;">
+                        <i class="fa-solid fa-chart-line" style="margin-right:6px;"></i>
+                        Progreso General
+                    </span>
+                    <span id="label-progreso-global"
+                        style="color:#00ffcc; font-size:0.85rem; font-family:monospace;">
+                        0 / 19 bloques
+                    </span>
+                </div>
+
+                <div style="background:#060610; height:12px; border-radius:6px; overflow:hidden;">
+                    <div id="barra-progreso-global"
+                        style="height:100%; width:0%;
+                               background:linear-gradient(90deg, var(--fucsia), var(--morado));
+                               border-radius:6px; transition:width 0.8s ease;">
+                    </div>
+                </div>
+
+                <div style="display:flex; justify-content:space-between; margin-top:8px;">
+                    <span style="color:rgba(255,255,255,0.4); font-size:0.75rem;">Inicio</span>
+                    <span id="label-porcentaje-global"
+                        style="color:rgba(255,255,255,0.6); font-size:0.75rem;">0%</span>
+                    <span style="color:rgba(255,255,255,0.4); font-size:0.75rem;">Bloque 19</span>
+                </div>
+
+                <div style="text-align:center; margin-top:16px;">
+                    <a id="btn-certificado"
+                        href="{{ url_for('blocks.generar_certificado', correo=session.get('estudiante_correo', '')) }}"
+                        style="display:none; padding:10px 28px;
+                               background:linear-gradient(45deg, var(--fucsia), var(--morado));
+                               color:white; text-decoration:none; font-weight:bold;
+                               font-size:0.85rem; border-radius:25px;
+                               box-shadow:0 4px 15px rgba(255,0,127,0.35);
+                               transition:transform 0.2s; letter-spacing:0.05em;">
+                        <i class="fa-solid fa-certificate" style="margin-right:6px;"></i>
+                        DESCARGAR CERTIFICADO DIGITAL (PDF)
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <section class="blocks-grid">
+            {% for bloque in bloques %}
+            <div class="block-card" id="card-{{ bloque.id }}">
+                <div class="block-badge">Bloque {{ bloque.id }}</div>
+                <h3>{{ bloque.titulo }}</h3>
+                <p class="block-short-desc">{{ bloque.descripcion_corta }}</p>
+
+                <div class="card-buttons">
+                    <button class="btn-ver-mas" data-id="{{ bloque.id }}">
+                        <i class="fa-solid fa-book-open"
+                           style="font-size:0.75rem; margin-right:4px;"></i>
+                        Ver ejercicios
+                    </button>
+                    <button class="btn-minijuego" data-id="{{ bloque.id }}">
+                         Minijuego
+                    </button>
+                </div>
+
+                <div class="barra-progreso-container">
+                    <div class="barra-progreso">
+                        <div class="barra-fill" id="fill-{{ bloque.id }}"
+                            style="width:0%;"></div>
+                    </div>
+                    <span id="puntaje-{{ bloque.id }}"
+                        style="font-size:0.7rem; color:rgba(255,0,127,0.6);
+                               margin-top:4px; display:block;">
+                    </span>
+                </div>
+            </div>
+            {% endfor %}
+        </section>
+    </main>
+
+    <div id="modal-detalle" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-modal" onclick="cerrarModal()">&times;</span>
+            <div id="modal-dinamico-body"></div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/menu_interactivo.js') }}"></script>
+
+    <script>
+    /////////////////////////////////////////////////////////////////////////////////////////////////////////
+    // CONTROL DE MODO CLARO / OSCURO
+    const btnTema = document.getElementById('btn-tema');
+    const iconoTema = document.getElementById('icono-tema');
+    const canvas = document.getElementById('particles-canvas');
+
+    function actualizarDetallesTema() {
+        if (document.documentElement.classList.contains('modo-claro')) {
+            document.body.classList.add('modo-claro');
+            if (canvas) canvas.style.background = '#f4f5f9';
+            if (iconoTema) {
+                iconoTema.className = 'fa-solid fa-moon';
+                iconoTema.style.color = '#5b21b6';
+            }
+        } else {
+            document.body.classList.remove('modo-claro');
+            if (canvas) canvas.style.background = '#020208';
+            if (iconoTema) {
+                iconoTema.className = 'fa-solid fa-sun';
+                iconoTema.style.color = '#e2e8f0';
+            }
+        }
+    }
+
+    actualizarDetallesTema();
+
+    if (btnTema) {
+        btnTema.addEventListener('click', () => {
+            document.documentElement.classList.toggle('modo-claro');
+            if (document.documentElement.classList.contains('modo-claro')) {
+                localStorage.setItem('tema', 'claro');
+            } else {
+                localStorage.setItem('tema', 'oscuro');
+            }
+            actualizarDetallesTema();
+        });
+    }
+
+    /////////////////////////////////////////////////////////////////////////////////////////////////////////
+    // CANVAS DE PARTICULAS (CÓDIGO PYTHON)
+    const ctx = canvas.getContext('2d');
+    canvas.width  = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    window.addEventListener('resize', () => {
+        canvas.width  = window.innerWidth;
+        canvas.height = window.innerHeight;
+    });
+
+    const chars = ['def','class','self','if','for','while','return','{}','[]',
+                   '()','__init__','print','True','False','None','=>','==','!=',
+                   'try','except','import','0','1'];
+
+    class Particle {
+        constructor() { this.reset(); }
+        reset() {
+            this.x       = Math.random() * canvas.width;
+            this.y       = Math.random() * canvas.height;
+            this.text    = chars[Math.floor(Math.random() * chars.length)];
+            this.size    = Math.random() * 18 + 14;
+            this.speedY  = Math.random() * 0.25 + 0.05;
+            this.speedX  = (Math.random() - 0.5) * 0.3;
+            this.opacity = Math.random() * 0.25 + 0.08;
+            this.color   = Math.random() > 0.5
+                ? `rgba(255,0,127,${this.opacity})`
+                : `rgba(148,0,211,${this.opacity})`;
+        }
+        update() {
+            this.y += this.speedY;
+            this.x += this.speedX;
+            if (this.y > canvas.height + 20) {
+                this.y = -20;
+                this.x = Math.random() * canvas.width;
+            }
+            if (this.x < -50 || this.x > canvas.width + 50) this.reset();
+        }
+        draw() {
+            if (document.documentElement.classList.contains('modo-claro')) return;
+            ctx.font      = `${this.size}px monospace`;
+            ctx.fillStyle = this.color;
+            ctx.fillText(this.text, this.x, this.y);
+        }
+    }
+
+    const particles = Array.from({length: 90}, () => new Particle());
+    function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => { p.update(); p.draw(); });
+        requestAnimationFrame(animate);
+    }
+    animate();
+    </script>
+</body>
+</html>

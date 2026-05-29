@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tips de Python — POO Platform</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+    <style>
+        .tips-container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+        .tips-nav {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+            position: sticky;
+            top: 0;
+            background: rgba(15,15,26,0.9);
+            backdrop-filter: blur(20px);
+            padding: 12px 0;
+            z-index: 10;
+        }
+        .tips-nav-btn {
+            padding: 6px 14px;
+            background: transparent;
+            border: 1px solid rgba(148,0,211,0.3);
+            color: var(--text-gray);
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.2s;
+        }
+        .tips-nav-btn:hover, .tips-nav-btn.activo {
+            background: rgba(148,0,211,0.2);
+            border-color: var(--morado);
+            color: white;
+        }
+        .tip-seccion {
+            margin-bottom: 40px;
+            scroll-margin-top: 80px;
+        }
+        .tip-seccion-titulo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255,0,127,0.2);
+        }
+        .tip-seccion-titulo h2 {
+            font-size: 1.3rem;
+            margin: 0;
+            color: var(--fucsia);
+        }
+        .tip-card {
+            background: rgba(22,22,42,0.5);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(148,0,211,0.2);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            transition: border-color 0.2s;
+        }
+        .tip-card:hover { border-color: rgba(255,0,127,0.3); }
+        .tip-card h3 { color: #00ffcc; font-size: 0.95rem; margin: 0 0 8px 0; }
+        .tip-card p { color: var(--text-gray); font-size: 0.88rem; line-height: 1.6; margin: 0 0 12px 0; }
+        .tip-code {
+            background: #060610;
+            border: 1px dashed rgba(148,0,211,0.3);
+            border-radius: 8px;
+            padding: 14px;
+            font-family: monospace;
+            font-size: 0.82rem;
+            color: #00ffcc;
+            overflow-x: auto;
+            white-space: pre;
+            line-height: 1.6;
+        }
+        .tip-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.72rem;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        .badge-error   { background: rgba(220,53,69,0.2);  color: #ff6b6b; border: 1px solid rgba(220,53,69,0.3); }
+        .badge-tip     { background: rgba(0,255,204,0.1);  color: #00ffcc; border: 1px solid rgba(0,255,204,0.2); }
+        .badge-buena   { background: rgba(40,167,69,0.15); color: #28a745; border: 1px solid rgba(40,167,69,0.2); }
+        .badge-bloque  { background: rgba(148,0,211,0.15); color: var(--morado); border: 1px solid rgba(148,0,211,0.3); }
+        .badge-archivo { background: rgba(255,165,0,0.15); color: #ffaa00; border: 1px solid rgba(255,165,0,0.3); }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .comparativa { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 10px; }
+        .comparativa-lado { background: #060610; border-radius: 8px; padding: 14px; border: 1px solid rgba(255,255,255,0.05); }
+        .comparativa-lado.malo  { border-top: 3px solid #dc3545; }
+        .comparativa-lado.bueno { border-top: 3px solid #28a745; }
+        .comparativa-label { font-size: 0.75rem; font-weight: bold; margin-bottom: 8px; }
+        .comparativa-label.malo  { color: #dc3545; }
+        .comparativa-label.bueno { color: #28a745; }
+        @media (max-width: 768px) { .grid-2, .comparativa { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+    <canvas id="particles-canvas" style="position:fixed; top:0; left:0;
+        width:100%; height:100%; pointer-events:none; z-index:0;"></canvas>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <span class="nav-logo">Plataforma <span class="text-fucsia">de Aprendizaje</span></span>
+            <div style="display:flex; align-items:center; gap:15px;">
+                <a href="/menu" style="color:var(--text-gray); text-decoration:none;
+                    font-size:0.85rem; border:1px solid rgba(148,0,211,0.3);
+                    padding:6px 14px; border-radius:20px;">
+                    ← Volver al menú
+                </a>
+                <div class="nav-user">
+                    Estudiante: <strong class="text-morado">{{ session.get('estudiante_nombre', 'Invitado') }}</strong>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="tips-container">
+
+        <div style="text-align:center; margin-bottom:30px;">
+            <div style="display:inline-block; background:linear-gradient(135deg,rgba(0,255,204,0.1),rgba(148,0,211,0.1));
+                        border:1px solid rgba(0,255,204,0.3); border-radius:50px;
+                        padding:6px 18px; font-size:0.8rem; color:#00ffcc;
+                        font-weight:bold; letter-spacing:0.1em; margin-bottom:15px;">
+                GUÍA DE REFERENCIA RÁPIDA
+            </div>
+            <h1 style="font-size:2rem; margin:0 0 8px 0;">
+                Tips de <span class="text-fucsia">Python</span>
+            </h1>
+            <p style="color:var(--text-gray); font-size:0.9rem; margin:0;">
+                Errores comunes, buenas prácticas, archivos y entornos virtuales
+            </p>
+        </div>
+
+        <div class="tips-nav">
+            <span style="color:var(--text-gray); font-size:0.8rem; align-self:center;">Ir a:</span>
+            <button class="tips-nav-btn" onclick="irA('errores')">🔴 Errores comunes</button>
+            <button class="tips-nav-btn" onclick="irA('buenas-practicas')">✅ Buenas prácticas</button>
+            <button class="tips-nav-btn" onclick="irA('comparativas')">⚖️ Comparativas</button>
+            <button class="tips-nav-btn" onclick="irA('por-bloque')">📚 Tips por bloque</button>
+            <button class="tips-nav-btn" onclick="irA('archivos')">📁 JSON / TXT / CSV</button>
+            <button class="tips-nav-btn" onclick="irA('json-flask')">🔗 Vincular JSON</button>
+            <button class="tips-nav-btn" onclick="irA('entorno')">🐍 Entorno virtual</button>
+        </div>
+
+        <!-- SECCIÓN 1 — ERRORES -->
+        <div class="tip-seccion" id="errores">
+            <div class="tip-seccion-titulo">
+                <span style="font-size:1.5rem;">🔴</span>
+                <h2>Cómo leer errores de la consola</h2>
+            </div>
+
+            <div class="tip-card">
+                <span class="tip-badge badge-error">SyntaxError</span>
+                <h3>Error de sintaxis — el código está mal escrito</h3>
+                <p>Aparece cuando Python no puede interpretar el código. Generalmente es una coma, paréntesis o dos puntos faltante.</p>
+                <div class="tip-code">❌ Error en consola:
+SyntaxError: invalid syntax
+  File "main.py", line 3
+    def saludar()
+                 ^
+Como leerlo:
+  → File "main.py", line 3   = archivo y linea del error
+  → El ^ senala exactamente donde esta el problema
+  → Falta el : al final del def
+
+✅ Corrección:
+def saludar():
+    print("Hola")</div>
+            </div>
+
+            <div class="tip-card">
+                <span class="tip-badge badge-error">IndentationError</span>
+                <h3>Error de indentación — espacios incorrectos</h3>
+                <p>Python usa espacios para definir bloques. Si mezclas tabs y espacios obtienes este error.</p>
+                <div class="tip-code">❌ Error:
+IndentationError: expected an indented block
+
+class Persona:
+def saludar(self):   ← falta indentacion
+    print("Hola")
+
+✅ Corrección:
+class Persona:
+    def saludar(self):   ← 4 espacios
+        print("Hola")    ← 8 espacios</div>
+            </div>
+
+            <div class="tip-card">
+                <span class="tip-badge badge-error">NameError</span>
+                <h3>Variable no definida</h3>
+                <p>Intentas usar una variable que no existe o está mal escrita.</p>
+                <div class="tip-code">❌ Error:
+NameError: name 'nombre' is not defined
+print(nombre)   ← 'nombre' no fue declarada
+
+✅ Corrección:
+nombre = "Ileana"
+print(nombre)</div>
+            </div>
+
+            <div class="tip-card">
+                <span class="tip-badge badge-error">TypeError</span>
+                <h3>Tipo de dato incorrecto</h3>
+                <p>Ocurre cuando operas con tipos incompatibles, como sumar un string con un número.</p>
+                <div class="tip-code">❌ Error:
+TypeError: can only concatenate str (not "int") to str
+edad = 25
+print("Tengo " + edad + " anos")
+
+✅ Corrección:
+print("Tengo " + str(edad) + " anos")
+# O mejor con f-string:
+print(f"Tengo {edad} anos")</div>
+            </div>
+
+            <div class="tip-card">
+                <span class="tip-badge badge-error">AttributeError</span>
+                <h3>Atributo o método no existe</h3>
+                <p>Intentas acceder a un atributo que no existe en el objeto.</p>
+                <div class="tip-code">❌ Error:
+AttributeError: 'Persona' object has no attribute 'apellido'
+
+class Persona:
+    def __init__(self, nombre):
+        self.nombre = nombre
+
+p = Persona("Ana")
+print(p.apellido)   ← 'apellido' no fue definido
+
+✅ Corrección:
+class Persona:
+    def __init__(self, nombre, apellido):
+        self.nombre   = nombre
+        self.apellido = apellido</div>
+            </div>
+
+            <div class="tip-card">
+                <span class="tip-badge badge-error">ModuleNotFoundError</span>
+                <h3>Módulo no instalado</h3>
+                <p>El paquete que intentas importar no está instalado en tu entorno virtual.</p>
+                <div class="tip-code">❌ Error:
+ModuleNotFoundError: No module named 'flask'
+
+✅ Solución:
+1. Activa tu entorno virtual:
+   ent_t\Scripts\activate.bat   (Windows)
+   source ent_t/bin/activate    (Mac/Linux)
+
+2. Instala el modulo:
+   pip install flask
+
+3. Verifica que estes en el entorno correcto:
+   pip list</div>
+            </div>
+
+            <div class="tip-card">
+                <span class="tip-badge badge-error">KeyError</span>
+                <h3>Clave no existe en el diccionario</h3>
+                <p>Intentas acceder a una clave que no existe en el diccionario con [].</p>
+                <div class="tip-code">❌ Error:
+KeyError: 'telefono'
+persona = {"nombre": "Ana", "edad": 22}
+print(persona["telefono"])   ← clave inexistente
+
+✅ Corrección — usa .get() con valor por defecto:
+print(persona.get("telefono", "Sin telefono"))</div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 2 — BUENAS PRÁCTICAS -->
+        <div class="tip-seccion" id="buenas-practicas">
+            <div class="tip-seccion-titulo">
+                <span style="font-size:1.5rem;">✅</span>
+                <h2>Buenas prácticas para escribir mejor código</h2>
+            </div>
+            <div class="grid-2">
+                <div class="tip-card">
+                    <span class="tip-badge badge-buena">Nombres descriptivos</span>
+                    <h3>Usa nombres que expliquen lo que hacen</h3>
+                    <div class="tip-code"># ❌ Malo
+x = 25
+def f(a, b):
+    return a + b
+
+# ✅ Bueno
+edad_estudiante = 25
+def calcular_promedio(nota1, nota2):
+    return (nota1 + nota2) / 2</div>
+                </div>
+                <div class="tip-card">
+                    <span class="tip-badge badge-buena">Validar en el constructor</span>
+                    <h3>Nunca crees objetos con datos incorrectos</h3>
+                    <div class="tip-code"># ❌ Malo
+class Producto:
+    def __init__(self, precio):
+        self.precio = precio
+
+# ✅ Bueno
+class Producto:
+    def __init__(self, precio):
+        if precio < 0:
+            raise ValueError("Precio negativo")
+        self.precio = precio</div>
+                </div>
+                <div class="tip-card">
+                    <span class="tip-badge badge-buena">f-strings</span>
+                    <h3>Usa f-strings en vez de concatenación</h3>
+                    <div class="tip-code"># ❌ Malo
+print("Hola " + nombre + ", tienes " + str(edad))
+
+# ✅ Bueno
+print(f"Hola {nombre}, tienes {edad} anos")
+
+# Operar dentro:
+print(f"En 10 anos tendras {edad + 10}")</div>
+                </div>
+                <div class="tip-card">
+                    <span class="tip-badge badge-buena">with open()</span>
+                    <h3>Siempre usa with para abrir archivos</h3>
+                    <div class="tip-code"># ❌ Malo
+f = open("datos.json", "r")
+data = json.load(f)
+f.close()
+
+# ✅ Bueno — se cierra automaticamente
+with open("datos.json", "r") as f:
+    data = json.load(f)</div>
+                </div>
+                <div class="tip-card">
+                    <span class="tip-badge badge-buena">List comprehension</span>
+                    <h3>Usa comprehensions para código más limpio</h3>
+                    <div class="tip-code"># ❌ Malo
+cuadrados = []
+for x in range(10):
+    if x % 2 == 0:
+        cuadrados.append(x**2)
+
+# ✅ Bueno
+cuadrados = [x**2 for x in range(10) if x % 2 == 0]</div>
+                </div>
+                <div class="tip-card">
+                    <span class="tip-badge badge-buena">Type hints</span>
+                    <h3>Anota los tipos de tus funciones</h3>
+                    <div class="tip-code"># ❌ Sin anotaciones
+def calcular(precio, cantidad):
+    return precio * cantidad
+
+# ✅ Con type hints
+def calcular(precio: float, cantidad: int) -> float:
+    return precio * cantidad</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 3 — COMPARATIVAS -->
+        <div class="tip-seccion" id="comparativas">
+            <div class="tip-seccion-titulo">
+                <span style="font-size:1.5rem;">⚖️</span>
+                <h2>Comparativas — ¿Por qué usar esto en vez de aquello?</h2>
+            </div>
+            <div class="tip-card">
+                <h3>[] vs .get() en diccionarios</h3>
+                <div class="comparativa">
+                    <div class="comparativa-lado malo">
+                        <div class="comparativa-label malo">❌ [] — riesgoso</div>
+                        <div class="tip-code" style="background:transparent; border:none; padding:0;">persona["telefono"]
+# KeyError si no existe
+# El programa se detiene</div>
+                    </div>
+                    <div class="comparativa-lado bueno">
+                        <div class="comparativa-label bueno">✅ .get() — seguro</div>
+                        <div class="tip-code" style="background:transparent; border:none; padding:0;">persona.get("telefono", "N/A")
+# Retorna "N/A" si no existe
+# El programa continua</div>
+                    </div>
+                </div>
+            </div>
+            <div class="tip-card">
+                <h3>list vs tuple</h3>
+                <div class="comparativa">
+                    <div class="comparativa-lado malo">
+                        <div class="comparativa-label" style="color:#ffaa00;">📋 list — mutable</div>
+                        <div class="tip-code" style="background:transparent; border:none; padding:0;">frutas = ["pera", "uva"]
+frutas.append("kiwi")  # ok
+frutas[0] = "mango"    # ok
+# Usalo cuando los datos cambian</div>
+                    </div>
+                    <div class="comparativa-lado bueno">
+                        <div class="comparativa-label" style="color:#00ffcc;">📌 tuple — inmutable</div>
+                        <div class="tip-code" style="background:transparent; border:none; padding:0;">coords = (40.71, -74.00)
+coords[0] = 0  # TypeError
+# Usalo para datos fijos:
+# coordenadas, colores, fechas</div>
+                    </div>
+                </div>
+            </div>
+            <div class="tip-card">
+                <h3>for vs while</h3>
+                <div class="comparativa">
+                    <div class="comparativa-lado malo">
+                        <div class="comparativa-label" style="color:var(--morado);">🔁 while — condición</div>
+                        <div class="tip-code" style="background:transparent; border:none; padding:0;">contador = 0
+while contador < 10:
+    contador += 1
+# cuando no sabes cuantas
+# veces va a repetir</div>
+                    </div>
+                    <div class="comparativa-lado bueno">
+                        <div class="comparativa-label" style="color:var(--fucsia);">🔂 for — colección</div>
+                        <div class="tip-code" style="background:transparent; border:none; padding:0;">for fruta in frutas:
+    print(fruta)
+# cuando recorres una
+# coleccion conocida</div>
+                    </div>
+                </div>
+            </div>
+            <div class="tip-card">
+                <h3>Herencia vs Mixin</h3>
+                <div class="comparativa">
+                    <div class="comparativa-lado malo">
+                        <div class="comparativa-label" style="color:#ffaa00;">🧬 Herencia — "es un"</div>
+                        <div class="tip-code" style="background:transparent; border:none; padding:0;">class Perro(Animal):
+    def ladrar(self): ...
+
+# Perro ES UN Animal
+# Relacion real entre entidades</div>
+                    </div>
+                    <div class="comparativa-lado bueno">
+                        <div class="comparativa-label" style="color:#00ffcc;">🧩 Mixin — "puede hacer"</div>
+                        <div class="tip-code" style="background:transparent; border:none; padding:0;">class Student(PromedioMixin):
+    ...
+# Student PUEDE calcular promedio
+# No es "un PromedioMixin"</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 4 — TIPS POR BLOQUE -->
+        <div class="tip-seccion" id="por-bloque">
+            <div class="tip-seccion-titulo">
+                <span style="font-size:1.5rem;">📚</span>
+                <h2>Tips por bloque temático</h2>
+            </div>
+            <div class="grid-2">
+                <div class="tip-card">
+                    <span class="tip-badge badge-bloque">Bloque 0 — POO</span>
+                    <h3>Piensa en entidades del mundo real</h3>
+                    <p>Antes de escribir código identifica los sustantivos. Cada sustantivo es una posible clase.</p>
+                    <div class="tip-code"># "Sistema de biblioteca"
+# Sustantivos → clases:
+# Libro, Usuario, Prestamo, Autor
+
+class Libro:
+    pass  # luego agregas atributos</div>
+                </div>
+                <div class="tip-card">
+                    <span class="tip-badge badge-bloque">Bloque 1 — __init__</span>
+                    <h3>Valida siempre en el constructor</h3>
+                    <div class="tip-code">def __init__(self, precio: float):
+    if not isinstance(precio, (int, float)):
+        raise TypeError("Debe ser numero")
+    if precio < 0:
+        raise ValueError("Debe ser positivo")
+    self.precio = precio</div>
+                </div>
+                <div class="tip-card">
+                    <span class="tip-badge badge-bloque">Bloque 2 — Variables</span>
+                    <h3>Usa anotaciones de tipo</h3>
+                    <div class="tip-code">nombre : str   = "Juan"
+edad   : int   = 25
+notas  : list  = [8.5, 9.0]
+activo : bool  = True</div>
+                </div>
+                <div class="tip-card">
+                    <span class="tip-badge badge-bloque">Bloque 3 — Operadores</span>
+                    <h3>Recuerda PEMDAS</h3>
+                    <div class="tip-code"># Usa parentesis para dejar claro el orden
+resultado = (2 + 3) * 4    # 20
+resultado =  2 + 3  * 4    # 14 diferente!</div>
+                </div>
+                <div class="tip-card">
+                    <span class="tip-badge badge-bloque">Bloque 5 — Condicionales</span>
+                    <h3>Evita el else innecesario</h3>
+                    <div class="tip-code"># ❌ Verbose
+def es_par(n):
+    if n % 2 == 0:
+        return True
+    else:
+        return False
+
+# ✅ Limpio
+def es_par(n):
+    return n % 2 == 0</div>
+                </div>
+                <div class="tip-card">
+                    <span class="tip-badge badge-bloque">Bloque 7 — Funciones</span>
+                    <h3>Una función = una responsabilidad</h3>
+                    <div class="tip-code"># ❌ Hace demasiado
+def procesar(data):
+    # valida, calcula y guarda
+
+# ✅ Separado
+def validar(data): ...
+def calcular(data): ...
+def guardar(data): ...</div>
+                </div>
+                <div class="tip-card">
+                    <span class="tip-badge badge-bloque">Bloque 12 — Excepciones</span>
+                    <h3>Captura excepciones específicas</h3>
+                    <div class="tip-code"># ❌ Malo — oculta todo
+try:
+    ...
+except:
+    pass
+
+# ✅ Bueno
+try:
+    ...
+except ValueError as e:
+    print(f"Valor incorrecto: {e}")</div>
+                </div>
+                <div class="tip-card">
+                    <span class="tip-badge badge-bloque">Bloque 13 — Decoradores</span>
+                    <h3>Usa @functools.wraps</h3>
+                    <div class="tip-code">from functools import wraps
+
+def mi_decorador(func):
+    @wraps(func)
+    def wrapper(*args, **kwargs):
+        return func(*args, **kwargs)
+    return wrapper</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 5 — ARCHIVOS -->
+        <div class="tip-seccion" id="archivos">
+            <div class="tip-seccion-titulo">
+                <span style="font-size:1.5rem;">📁</span>
+                <h2>Crear y leer archivos JSON, TXT y CSV</h2>
+            </div>
+            <div class="tip-card">
+                <span class="tip-badge badge-archivo">JSON</span>
+                <h3>Guardar y leer datos estructurados</h3>
+                <div class="tip-code">import json
+
+# GUARDAR
+data = {"nombre": "Ileana", "notas": [8.5, 9.0], "activo": True}
+
+with open("datos.json", "w", encoding="utf-8") as f:
+    json.dump(data, f, indent=2, ensure_ascii=False)
+# indent=2 → formato legible
+# ensure_ascii=False → soporta tildes y ñ
+
+# LEER
+with open("datos.json", "r", encoding="utf-8") as f:
+    cargado = json.load(f)
+
+print(cargado["nombre"])   # Ileana
+
+# LISTA DE OBJETOS
+usuarios = [{"name": "Ana", "age": 22}, {"name": "Luis", "age": 19}]
+with open("usuarios.json", "w", encoding="utf-8") as f:
+    json.dump(usuarios, f, indent=2)
+
+with open("usuarios.json", "r", encoding="utf-8") as f:
+    lista = json.load(f)
+
+for u in lista:
+    print(f"{u['name']} | {u['age']} anos")</div>
+            </div>
+            <div class="tip-card">
+                <span class="tip-badge badge-archivo">TXT</span>
+                <h3>Leer y escribir texto plano</h3>
+                <div class="tip-code"># ESCRIBIR
+with open("notas.txt", "w", encoding="utf-8") as f:
+    f.write("Linea 1\n")
+    f.write("Linea 2\n")
+
+# LEER COMPLETO
+with open("notas.txt", "r", encoding="utf-8") as f:
+    contenido = f.read()
+print(contenido)
+
+# LEER LINEA POR LINEA
+with open("notas.txt", "r", encoding="utf-8") as f:
+    for linea in f:
+        print(linea.strip())  # strip() elimina \n
+
+# AGREGAR AL FINAL
+with open("notas.txt", "a", encoding="utf-8") as f:
+    f.write("Nueva linea\n")</div>
+            </div>
+            <div class="tip-card">
+                <span class="tip-badge badge-archivo">CSV</span>
+                <h3>Tablas de datos separados por comas</h3>
+                <div class="tip-code">import csv
+
+# ESCRIBIR
+datos = [
+    ["nombre",  "edad", "nota"],
+    ["Ileana",  "21",   "9.5"],
+    ["Caridad", "18",   "8.0"],
+]
+with open("estudiantes.csv", "w", newline="", encoding="utf-8") as f:
+    writer = csv.writer(f)
+    writer.writerows(datos)
+
+# LEER
+with open("estudiantes.csv", "r", encoding="utf-8") as f:
+    reader = csv.DictReader(f)
+    for fila in reader:
+        print(f"{fila['nombre']} | {fila['nota']}")
+
+# MODO RAPIDO SIN MODULO csv
+with open("datos.csv", "w") as f:
+    f.write("nombre,edad,nota\n")
+    f.write("Ileana,21,9.5\n")</div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 6 — VINCULAR JSON EN FLASK -->
+        <div class="tip-seccion" id="json-flask">
+            <div class="tip-seccion-titulo">
+                <span style="font-size:1.5rem;">🔗</span>
+                <h2>Cómo vincular JSON, carpetas y archivos en Flask</h2>
+            </div>
+            <div class="tip-card">
+                <h3>Estructura de carpetas recomendada</h3>
+                <div class="tip-code">mi_proyecto/
+├── run.py                 ← punto de entrada
+├── app/
+│   ├── __init__.py        ← crea la app Flask
+│   ├── routes.py          ← rutas principales
+│   ├── data/
+│   │   ├── blocks.json    ← datos de bloques
+│   │   └── progress.json  ← progreso de usuarios
+│   ├── static/
+│   │   ├── css/style.css
+│   │   └── js/app.js
+│   ├── templates/
+│   │   └── index.html
+│   └── blueprints/
+│       └── blocks/routes.py
+└── ent_t/                 ← entorno virtual</div>
+            </div>
+            <div class="tip-card">
+                <h3>Leer un JSON desde cualquier blueprint</h3>
+                <div class="tip-code">import os, json
+
+@mi_bp.route('/datos')
+def obtener_datos():
+    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+    ruta = os.path.join(BASE_DIR, '..', '..', 'data', 'blocks.json')
+    ruta = os.path.abspath(ruta)
+
+    with open(ruta, 'r', encoding='utf-8') as f:
+        data = json.load(f)
+    return data
+
+# Alternativa con current_app:
+from flask import current_app
+ruta = os.path.join(current_app.root_path, 'data', 'blocks.json')
+# current_app.root_path apunta a /app</div>
+            </div>
+            <div class="tip-card">
+                <h3>Pasar datos JSON al HTML con Jinja2</h3>
+                <div class="tip-code"># En routes.py:
+@bp.route('/bloques')
+def lista_bloques():
+    with open(ruta_json) as f:
+        bloques = json.load(f)
+    return render_template('bloques.html', bloques=bloques)
+
+# En bloques.html — sintaxis Jinja2:
+# {&#37; for bloque in bloques &#37;}
+#     &lt;h2&gt;&#123;&#123; bloque.titulo &#125;&#125;&lt;/h2&gt;
+#     &lt;p&gt;&#123;&#123; bloque.descripcion_corta &#125;&#125;&lt;/p&gt;
+# {&#37; endfor &#37;}
+
+# Acceder a propiedades anidadas:
+# &#123;&#123; bloque.ejercicios[0].titulo &#125;&#125;
+# &#123;&#123; bloque.minijuegos.quiz | length &#125;&#125; preguntas</div>
+            </div>
+            <div class="tip-card">
+                <h3>Servir archivos estáticos (CSS, JS, imágenes)</h3>
+                <div class="tip-code"># En el HTML usa url_for:
+# &lt;link rel="stylesheet"
+#   href="&#123;&#123; url_for('static', filename='css/style.css') &#125;&#125;"&gt;
+# &lt;script
+#   src="&#123;&#123; url_for('static', filename='js/app.js') &#125;&#125;"&gt;
+# &lt;img
+#   src="&#123;&#123; url_for('static', filename='img/logo.png') &#125;&#125;"&gt;
+
+# Flask sirve todo lo que está en app/static/
+# Para subdirectorios:
+# url_for('static', filename='img/iconos/python.png')</div>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 7 — ENTORNO VIRTUAL -->
+        <div class="tip-seccion" id="entorno">
+            <div class="tip-seccion-titulo">
+                <span style="font-size:1.5rem;">🐍</span>
+                <h2>Cómo funciona un entorno virtual en Python</h2>
+            </div>
+            <div class="tip-card">
+                <h3>¿Qué es un entorno virtual?</h3>
+                <p>Una carpeta con una instalación independiente de Python y sus paquetes. Cada proyecto tiene sus propias dependencias sin afectar otros.</p>
+                <div class="tip-code">Sin entorno virtual:
+  Sistema → Python 3.11 → Flask 2.0, Django 4.0 (todo mezclado)
+
+Con entorno virtual:
+  proyecto_A/ → ent_t/ → Flask 3.0
+  proyecto_B/ → ent_t/ → Flask 2.0, Django 4.0
+  # Cada proyecto tiene sus propias versiones</div>
+            </div>
+            <div class="tip-card">
+                <h3>Crear y activar</h3>
+                <div class="tip-code"># CREAR
+python -m venv ent_t
+
+# ACTIVAR — Windows CMD:
+ent_t\Scripts\activate.bat
+
+# ACTIVAR — Windows PowerShell:
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+ent_t\Scripts\activate
+
+# ACTIVAR — Mac/Linux:
+source ent_t/bin/activate
+
+# Sabrás que está activo:
+(ent_t) C:\tu\proyecto>
+
+# DESACTIVAR:
+deactivate</div>
+            </div>
+            <div class="tip-card">
+                <h3>Instalar y gestionar paquetes</h3>
+                <div class="tip-code"># Instalar:
+pip install flask
+pip install reportlab
+
+# Version especifica:
+pip install flask==3.0.0
+
+# Ver instalados:
+pip list
+
+# Guardar dependencias:
+pip freeze > requirements.txt
+
+# Instalar desde requirements.txt:
+pip install -r requirements.txt</div>
+            </div>
+            <div class="tip-card">
+                <h3>¿Por qué NO subir ent_t/ a Git?</h3>
+                <div class="tip-code"># .gitignore en la raiz:
+ent_t/
+__pycache__/
+*.pyc
+.env
+
+# Flujo para compartir el proyecto:
+# 1. pip freeze > requirements.txt
+# 2. Subir a Git (sin ent_t/)
+# 3. El otro desarrollador clona el repo
+# 4. python -m venv ent_t
+# 5. pip install -r requirements.txt</div>
+            </div>
+            <div class="tip-card">
+                <h3>Variables de entorno con .env</h3>
+                <div class="tip-code"># Instalar:
+pip install python-dotenv
+
+# Archivo .env:
+SECRET_KEY=mi_clave_super_secreta
+DATABASE_URL=sqlite:///datos.db
+
+# En app/__init__.py:
+from dotenv import load_dotenv
+import os
+
+load_dotenv()
+app.secret_key = os.getenv("SECRET_KEY")
+
+# .env va en .gitignore — NUNCA lo subas a Git</div>
+            </div>
+            <div class="tip-card">
+                <h3>Arrancar Flask desde cero</h3>
+                <div class="tip-code"># 1. Crear carpeta
+mkdir mi_proyecto && cd mi_proyecto
+
+# 2. Crear entorno virtual
+python -m venv ent_t
+
+# 3. Activar
+ent_t\Scripts\activate.bat
+
+# 4. Instalar Flask
+pip install flask
+
+# 5. run.py:
+# from app import create_app
+# app = create_app()
+# if __name__ == '__main__':
+#     app.run(debug=True)
+
+# 6. Ejecutar
+python run.py
+
+# 7. Abrir: http://127.0.0.1:5000</div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        if (localStorage.getItem('tema') === 'claro') {
+    document.body.classList.add('modo-claro');
+}
+    function irA(id) {
+        document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+    }
+    const canvas = document.getElementById('particles-canvas');
+    const ctx    = canvas.getContext('2d');
+    canvas.width  = window.innerWidth;
+    canvas.height = window.innerHeight;
+    window.addEventListener('resize', () => {
+        canvas.width  = window.innerWidth;
+        canvas.height = window.innerHeight;
+    });
+    const chars = ['def','class','self','if','for','while','return','{}','[]',
+                   '()','__init__','print','True','False','None','=>','==','!='];
+    class Particle {
+        constructor() { this.reset(); }
+        reset() {
+            this.x       = Math.random() * canvas.width;
+            this.y       = Math.random() * canvas.height;
+            this.text    = chars[Math.floor(Math.random() * chars.length)];
+            this.size    = Math.random() * 18 + 14;
+            this.speedY  = Math.random() * 0.25 + 0.05;
+            this.speedX  = (Math.random() - 0.5) * 0.3;
+            this.opacity = Math.random() * 0.25 + 0.08;
+            this.color   = Math.random() > 0.5
+                ? `rgba(255,0,127,${this.opacity})`
+                : `rgba(148,0,211,${this.opacity})`;
+        }
+        update() {
+            this.y += this.speedY;
+            this.x += this.speedX;
+            if (this.y > canvas.height + 20) { this.y = -20; this.x = Math.random() * canvas.width; }
+            if (this.x < -50 || this.x > canvas.width + 50) this.reset();
+        }
+        draw() {
+            ctx.font      = `${this.size}px monospace`;
+            ctx.fillStyle = this.color;
+            ctx.fillText(this.text, this.x, this.y);
+        }
+    }
+    const particles = Array.from({length: 90}, () => new Particle());
+    function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => { p.update(); p.draw(); });
+        requestAnimationFrame(animate);
+    }
+    animate();
+    </script>
+</body>
+</html>

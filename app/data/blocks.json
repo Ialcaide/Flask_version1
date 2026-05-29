@@ -1,0 +1,2250 @@
+[
+  {
+    "id": 0,
+    "titulo": "Introducción a la POO",
+    "descripcion_corta": "Paradigma que organiza el software alrededor de objetos.",
+    "teoria_completa": "La POO organiza el software alrededor de objetos que representan entidades del mundo real.",
+    "ejercicios": [
+        {
+            "id": 1,
+            "titulo": "Sistema de Biblioteca",
+            "descripcion": "Identifica 5 clases para modelar un sistema real",
+            "proceso": [
+                {
+                    "paso": 1,
+                    "titulo": "¿Qué es una clase?",
+                    "explicacion": "Una clase es como un molde o plano. Define qué atributos tiene un objeto y qué puede hacer.",
+                    "codigo": "class Book:\n    pass"
+                },
+                {
+                    "paso": 2,
+                    "titulo": "Agregamos atributos con __init__",
+                    "explicacion": "El constructor __init__ se ejecuta automáticamente al crear el objeto. Definimos qué datos necesita.",
+                    "codigo": "class Book:\n    def __init__(self, title: str, isbn: str):\n        self.title = title\n        self.isbn  = isbn"
+                },
+                {
+                    "paso": 3,
+                    "titulo": "Agregamos validaciones",
+                    "explicacion": "Antes de guardar los datos verificamos que sean válidos. Si no lo son, lanzamos ValueError.",
+                    "codigo": "class Book:\n    def __init__(self, title: str, isbn: str):\n        if not title:\n            raise ValueError('Title cannot be empty')\n        self.title = title\n        self.isbn  = isbn"
+                },
+                {
+                    "paso": 4,
+                    "titulo": "Creamos las 5 clases relacionadas",
+                    "explicacion": "Un sistema de biblioteca necesita: Book, User, Loan, Author y Category. Cada una representa una entidad real.",
+                    "codigo": "book     = Book('Divergente', '978-0132350884')\nauthor   = Author('Veronica Roth', 'Americano')\ncategory = Category('Ficcion')\nuser     = User('Daniel', 1)\nloan     = Loan(book, user)"
+                },
+                {
+                    "paso": 5,
+                    "titulo": "Resultado final",
+                    "explicacion": "Al ejecutar el código Python crea los objetos en memoria y podemos acceder a sus atributos.",
+                    "codigo": "print(book.title)    # Divergente\nprint(author.name)   # Veronica Roth\nprint(loan.book.title)  # Divergente"
+                }
+            ]
+        },
+        {
+    "id": 2,
+    "titulo": "Clase Persona",
+    "descripcion": "Crea tu primera clase con atributos",
+    "proceso": [
+        {
+            "paso": 1,
+            "titulo": "¿Qué necesita una Persona?",
+            "explicacion": "Antes de programar pensamos: ¿qué datos tiene una persona? Nombre y edad son los más básicos. Esos serán los atributos de nuestra clase.",
+            "codigo": "# Atributos que necesitamos:\n# - name  (str)  -> el nombre de la persona\n# - age   (int)  -> la edad de la persona"
+        },
+        {
+            "paso": 2,
+            "titulo": "Creamos la clase con __init__",
+            "explicacion": "Definimos la clase Person con el constructor __init__. self representa al objeto actual. name y age son los parámetros que recibe.",
+            "codigo": "class Person:\n    def __init__(self, name: str, age: int):\n        self.name = name\n        self.age  = age"
+        },
+        {
+            "paso": 3,
+            "titulo": "Agregamos validaciones",
+            "explicacion": "Validamos que el nombre no esté vacío y que la edad no sea negativa. Si los datos son incorrectos lanzamos ValueError.",
+            "codigo": "class Person:\n    def __init__(self, name: str, age: int):\n        if not name:\n            raise ValueError('Name cannot be empty')\n        if age < 0:\n            raise ValueError('Age cannot be negative')\n        self.name = name\n        self.age  = age"
+        },
+        {
+            "paso": 4,
+            "titulo": "Instanciamos 3 objetos",
+            "explicacion": "Creamos 3 objetos diferentes de la misma clase. Cada uno tiene sus propios valores en memoria.",
+            "codigo": "person_1 = Person('Daniel', 20)\nperson_2 = Person('Ana',    22)\nperson_3 = Person('Luis',   19)\n\n# Cada objeto es independiente\nprint(person_1.name)  # Daniel\nprint(person_2.name)  # Ana\nprint(person_3.name)  # Luis"
+        },
+        {
+            "paso": 5,
+            "titulo": "Resultado final",
+            "explicacion": "Los 3 objetos existen en memoria con sus propios datos. La clase Person fue el molde, cada objeto es una instancia única.",
+            "codigo": "print(f'Name: {person_1.name} | Age: {person_1.age}')\nprint(f'Name: {person_2.name} | Age: {person_2.age}')\nprint(f'Name: {person_3.name} | Age: {person_3.age}')\n# Name: Daniel | Age: 20\n# Name: Ana    | Age: 22\n# Name: Luis   | Age: 19"
+        }
+    ]
+  
+   
+},
+        {
+    "id": 3,
+    "titulo": "Clase vs Objeto",
+    "descripcion": "Entiende la diferencia fundamental",
+    "proceso": [
+        {
+            "paso": 1,
+            "titulo": "¿Qué es una Clase?",
+            "explicacion": "Una clase es como el plano de una casa. Define la estructura: qué atributos tendrá y qué métodos podrá ejecutar. La clase NO ocupa memoria con datos reales, solo define cómo será el objeto.",
+            "codigo": "# La CLASE es el plano\nclass Car:\n    def __init__(self, brand: str, color: str):\n        self.brand = brand\n        self.color = color\n\n# Solo definimos la estructura\n# Todavia no existe ningun auto en memoria"
+        },
+        {
+            "paso": 2,
+            "titulo": "¿Qué es un Objeto?",
+            "explicacion": "Un objeto es una instancia concreta de la clase. Cuando escribes Car('Toyota', 'Rojo') Python reserva espacio en memoria y crea el objeto con esos valores reales.",
+            "codigo": "# El OBJETO es la instancia real\ncar_1 = Car('Toyota', 'Rojo')\n\n# car_1 existe en memoria con datos reales\nprint(car_1.brand)  # Toyota\nprint(car_1.color)  # Rojo"
+        },
+        {
+            "paso": 3,
+            "titulo": "Múltiples objetos del mismo molde",
+            "explicacion": "Puedes crear infinitos objetos de la misma clase. Cada uno es independiente con sus propios valores. Modificar uno no afecta a los demás.",
+            "codigo": "car_1 = Car('Toyota', 'Rojo')\ncar_2 = Car('Honda',  'Azul')\ncar_3 = Car('Ford',   'Negro')\n\nprint(car_1.brand)  # Toyota\nprint(car_2.brand)  # Honda\nprint(car_3.brand)  # Ford"
+        },
+        {
+            "paso": 4,
+            "titulo": "¿Son el mismo objeto?",
+            "explicacion": "Aunque tengan los mismos valores, dos objetos creados por separado son objetos diferentes en memoria. El operador is verifica si son exactamente el mismo objeto.",
+            "codigo": "car_a = Car('Toyota', 'Rojo')\ncar_b = Car('Toyota', 'Rojo')\n\nprint(car_a == car_b)  # False (por defecto)\nprint(car_a is car_b)  # False — objetos distintos\n\n# Solo es True si apuntan al mismo objeto\ncar_c = car_a\nprint(car_a is car_c)  # True"
+        },
+        {
+            "paso": 5,
+            "titulo": "Resumen — Clase vs Objeto",
+            "explicacion": "Clase = molde (estructura). Objeto = instancia real con datos propios en memoria.",
+            "codigo": "# CLASE = molde\nclass Person:\n    def __init__(self, name, age):\n        self.name = name\n        self.age  = age\n\np1 = Person('Daniel', 20)\np2 = Person('Ana',    22)\np3 = Person('Luis',   19)"
+        }
+      ]
+    }
+  ],
+  "minijuegos": {
+    "quiz": [
+      {
+        "pregunta": "¿Qué es una clase en Python?",
+        "opciones": ["Una variable", "Un molde para crear objetos", "Una función", "Un archivo"],
+        "correcta": 1
+      },
+      {
+        "pregunta": "¿Qué representa 'self' en una clase?",
+        "opciones": ["La clase misma", "El objeto actual", "Un parámetro opcional", "El constructor"],
+        "correcta": 1
+      }
+    ],
+    "completar": [
+      {
+        "codigo": "class Person:\n    def ___(self, name):\n        self.___ = name",
+        "blancos": ["__init__", "name"],
+        "pista": "El constructor y el atributo nombre"
+      }
+    ],
+    "verdadero_falso": [
+      {
+        "afirmacion": "Una clase puede tener múltiples objetos instanciados.",
+        "respuesta": true
+      },
+      {
+        "afirmacion": "self es obligatorio como primer parámetro de __init__.",
+        "respuesta": true
+      },
+      {
+        "afirmacion": "Una clase y un objeto son exactamente lo mismo.",
+        "respuesta": false
+      }
+    ]
+  }
+},
+{
+  "id": 1,
+  "titulo": "El Constructor __init__",
+    "descripcion_corta": "Método especial de inicialización automática de instancias.",
+    "teoria_completa": "El constructor __init__ se ejecuta automáticamente cuando se crea un objeto. Su propósito es inicializar el objeto dejándolo preparado con sus datos iniciales.",
+    "ejercicios": [
+        {
+            "id": 1,
+            "titulo": "Clase Producto",
+            "proceso": [
+                {
+                    "paso": 1,
+                    "titulo": "¿Qué es __init__?",
+                    "explicacion": "Es un método especial que se ejecuta automáticamente cuando creas un objeto. Su trabajo es inicializar los atributos.",
+                    "codigo": "class Product:\n    def __init__(self, code, name, price):\n        self.code  = code\n        self.name  = name\n        self.price = price"
+                },
+                {
+                    "paso": 2,
+                    "titulo": "Instanciamos el objeto",
+                    "explicacion": "Al escribir Product(...) Python llama a __init__ automáticamente con los argumentos que pasamos.",
+                    "codigo": "p1 = Product('P001', 'Laptop', 900.0)\np2 = Product('P002', 'Mouse',  25.0)\nprint(p1.name)   # Laptop\nprint(p2.price)  # 25.0"
+                },
+                {
+                    "paso": 3,
+                    "titulo": "Resultado final",
+                    "explicacion": "Mostramos los atributos de cada objeto instanciado.",
+                    "codigo": "print(f'Producto 1: {p1.code} | {p1.name} | ${p1.price}')\nprint(f'Producto 2: {p2.code} | {p2.name} | ${p2.price}')"
+                }
+            ]
+        },
+        {
+            "id": 2,
+            "titulo": "Validación de Precio",
+            "proceso": [
+                {
+                    "paso": 1,
+                    "titulo": "¿Por qué validar en el constructor?",
+                    "explicacion": "Si validamos en __init__ garantizamos que el objeto nunca tenga datos incorrectos desde el momento en que se crea.",
+                    "codigo": "class ValidatedProduct:\n    def __init__(self, code, name, price):\n        if price < 0:\n            raise ValueError('El precio no puede ser negativo')\n        self.code  = code\n        self.name  = name\n        self.price = price"
+                },
+                {
+                    "paso": 2,
+                    "titulo": "Producto válido",
+                    "explicacion": "Cuando el precio es positivo el objeto se crea sin problemas.",
+                    "codigo": "prod = ValidatedProduct('P001', 'Laptop', 900.0)\nprint(f'Creado: {prod.name} - ${prod.price}')\n# Creado: Laptop - $900.0"
+                },
+                {
+                    "paso": 3,
+                    "titulo": "Producto inválido — capturamos el error",
+                    "explicacion": "Cuando el precio es negativo, ValueError se lanza y lo capturamos con try/except.",
+                    "codigo": "try:\n    ValidatedProduct('P002', 'Mouse', -10.0)\nexcept ValueError as e:\n    print(f'Error atrapado: {e}')\n# Error atrapado: El precio no puede ser negativo"
+                }
+            ]
+        },
+        {
+            "id": 3,
+            "titulo": "Estudiante con Notas",
+            "proceso": [
+                {
+                    "paso": 1,
+                    "titulo": "Parámetro opcional con None",
+                    "explicacion": "grades=None permite crear un estudiante sin notas iniciales. Dentro del constructor asignamos lista vacía si es None.",
+                    "codigo": "class Student:\n    def __init__(self, name, grades=None):\n        if not name.strip():\n            raise ValueError('El nombre no puede estar vacio')\n        self.name   = name\n        self.grades = grades if grades is not None else []"
+                },
+                {
+                    "paso": 2,
+                    "titulo": "Instanciamos con y sin notas",
+                    "explicacion": "El primer estudiante no tiene notas, el segundo sí. Ambos son válidos gracias al parámetro opcional.",
+                    "codigo": "s1 = Student('Daniel')\ns2 = Student('Ana', [10.0, 9.0])\nprint(s1.grades)  # []\nprint(s2.grades)  # [10.0, 9.0]"
+                }
+            ]
+        },
+        {
+            "id": 4,
+            "titulo": "classmethod",
+            "proceso": [
+                {
+                    "paso": 1,
+                    "titulo": "¿Qué es un classmethod?",
+                    "explicacion": "Es un método alternativo para crear objetos. En vez de self recibe cls (la clase). Se usa cuando los datos vienen en un formato diferente.",
+                    "codigo": "class Student:\n    def __init__(self, name, grades=None):\n        self.name   = name\n        self.grades = grades if grades is not None else []\n\n    @classmethod\n    def from_dictionary(cls, data):\n        return cls(name=data['name'], grades=data.get('grades'))"
+                },
+                {
+                    "paso": 2,
+                    "titulo": "Creamos desde un diccionario",
+                    "explicacion": "En vez de pasar los argumentos uno a uno, pasamos un diccionario completo. Útil cuando los datos vienen de una API o JSON.",
+                    "codigo": "data = {'name': 'Carlos', 'grades': [8.5, 9.0, 10.0]}\ns    = Student.from_dictionary(data)\nprint(s.name)    # Carlos\nprint(s.grades)  # [8.5, 9.0, 10.0]"
+                }
+            ]
+        }
+    ],
+    "minijuegos": {
+    "quiz": [
+        {
+            "pregunta": "¿Cuándo se ejecuta __init__ en Python?",
+            "opciones": ["Cuando lo llamamos manualmente", "Automáticamente al crear el objeto", "Solo en Python 3", "Nunca"],
+            "correcta": 1
+        },
+        {
+            "pregunta": "¿Para qué sirve 'self' en __init__?",
+            "opciones": ["Es el nombre de la clase", "Representa al objeto actual", "Es una variable global", "Define el tipo de dato"],
+            "correcta": 1
+        },
+        {
+            "pregunta": "¿Qué hace raise ValueError en el constructor?",
+            "opciones": ["Crea el objeto igual", "Lanza un error e impide crear el objeto", "Ignora el dato incorrecto", "Muestra un warning"],
+            "correcta": 1
+        }
+    ],
+    "completar": [
+        {
+            "codigo": "class Product:\n    def ___(self, name, price):\n        if price < ___:\n            raise ValueError('Precio invalido')\n        self.name  = name\n        self.price = price",
+            "blancos": ["__init__", "0"],
+            "pista": "El constructor y el valor mínimo del precio"
+        }
+    ],
+    "verdadero_falso": [
+        {
+            "afirmacion": "__init__ se llama automáticamente al instanciar un objeto.",
+            "respuesta": true
+        },
+        {
+            "afirmacion": "self es opcional en los métodos de una clase.",
+            "respuesta": false
+        },
+        {
+            "afirmacion": "Un @classmethod puede crear objetos desde un diccionario.",
+            "respuesta": true
+        }
+    ]
+}
+},
+        {
+    "id": 2,
+    "titulo": "Variables y Tipos de Datos",
+    "descripcion_corta": "Tipos simples, complejos y anotaciones de tipo.",
+    "teoria_completa": "Python maneja tipos simples (int, float, str, bool) y complejos (list, tuple, dict, set).",
+    "ejercicios": [
+        {
+            "id": 1,
+            "titulo": "Tipos Simples y Complejos",
+            "proceso": [
+                {
+                    "paso": 1,
+                    "titulo": "Tipos simples",
+                    "explicacion": "Los tipos simples guardan un solo valor. int para enteros, float para decimales, str para texto, bool para verdadero/falso.",
+                    "codigo": "edad   : int   = 25\naltura : float = 1.75\nnombre : str   = 'Juan'\nactivo : bool  = True"
+                },
+                {
+                    "paso": 2,
+                    "titulo": "Tipos complejos",
+                    "explicacion": "Los tipos complejos guardan colecciones de valores. list es ordenada y mutable, tuple es inmutable, dict guarda pares clave-valor, set no permite duplicados.",
+                    "codigo": "lista  = [1, 2, 3]\ntupla  = (1, 2, 3)\ndicto  = {'nombre': 'Juan'}\nconjunto = {1, 2, 3}"
+                },
+                {
+                    "paso": 3,
+                    "titulo": "Resultado final",
+                    "explicacion": "Declaramos variables de todos los tipos y las mostramos.",
+                    "codigo": "print(type(edad))    # int\nprint(type(lista))   # list\nprint(type(dicto))   # dict"
+                }
+            ]
+        },
+        {
+            "id": 2,
+            "titulo": "Lista con 5 elementos",
+            "proceso": [
+                {
+                    "paso": 1,
+                    "titulo": "Crear una lista",
+                    "explicacion": "Una lista se crea con corchetes []. Puede contener cualquier tipo de dato.",
+                    "codigo": "frutas = ['manzana', 'pera', 'uva', 'sandia', 'mango']"
+                },
+                {
+                    "paso": 2,
+                    "titulo": "Acceso por índice",
+                    "explicacion": "El índice empieza en 0. El índice -1 accede al último elemento.",
+                    "codigo": "print(frutas[0])   # manzana\nprint(frutas[-1])  # mango\nprint(frutas[1:4]) # ['pera', 'uva', 'sandia']"
+                }
+            ]
+        },
+        {
+            "id": 3,
+            "titulo": "Clase con str, list y dict",
+            "proceso": [
+                {
+                    "paso": 1,
+                    "titulo": "Combinamos tipos en una clase",
+                    "explicacion": "Una clase puede tener atributos de cualquier tipo. str para texto, list para colecciones, dict para datos estructurados.",
+                    "codigo": "class DataTypes:\n    def __init__(self):\n        self.texto = 'Hola Python'\n        self.lista = ['manzana', 'pera']\n        self.dicto = {'nombre': 'Juan'}"
+                },
+                {
+                    "paso": 2,
+                    "titulo": "Accedemos a los atributos",
+                    "explicacion": "Con self accedemos a cada atributo y podemos usar los métodos propios de cada tipo.",
+                    "codigo": "data = DataTypes()\nprint(data.texto[0])       # H\nprint(data.lista[-1])      # pera\nprint(data.dicto['nombre']) # Juan"
+                }
+            ]
+        }
+    ],
+    "minijuegos": {
+    "quiz": [
+        {
+            "pregunta": "¿Qué tipo retorna int('10')?",
+            "opciones": ["str", "float", "int", "bool"],
+            "correcta": 2
+        },
+        {
+            "pregunta": "¿Cuál tipo de dato NO permite duplicados?",
+            "opciones": ["list", "tuple", "dict", "set"],
+            "correcta": 3
+        },
+        {
+            "pregunta": "¿Qué resultado da type([1,2,3])?",
+            "opciones": ["tuple", "list", "dict", "array"],
+            "correcta": 1
+        }
+    ],
+    "completar": [
+        {
+            "codigo": "edad   : ___ = 25\nnombre : ___ = 'Juan'\nlista  : ___ = [1, 2, 3]",
+            "blancos": ["int", "str", "list"],
+            "pista": "Tipos de dato: entero, texto y lista"
+        }
+    ],
+    "verdadero_falso": [
+        {
+            "afirmacion": "Un set puede contener elementos duplicados.",
+            "respuesta": false
+        },
+        {
+            "afirmacion": "Una tupla es mutable, se puede modificar después de crearse.",
+            "respuesta": false
+        },
+        {
+            "afirmacion": "El tipo bool en Python puede ser True o False.",
+            "respuesta": true
+        }
+    ]
+}
+},
+{
+    "id": 3,
+    "titulo": "Operadores",
+    "descripcion_corta": "Aritméticos, comparación, lógicos y precedencia.",
+    "teoria_completa": "Python tiene operadores aritméticos (+,-,*,/,//,%,**), de comparación (==,!=,>,<) y lógicos (and,or,not).",
+    "ejercicios": [
+        {
+            "id": 1,
+            "titulo": "Operadores Aritméticos",
+            "proceso": [
+                {
+                    "paso": 1,
+                    "titulo": "Operadores básicos",
+                    "explicacion": "Los operadores aritméticos realizan operaciones matemáticas. // es división entera, % es el resto, ** es potencia.",
+                    "codigo": "a, b = 20, 4\nprint(a + b)   # 24\nprint(a - b)   # 16\nprint(a * b)   # 80\nprint(a / b)   # 5.0"
+                },
+                {
+                    "paso": 2,
+                    "titulo": "División entera, módulo y potencia",
+                    "explicacion": "// retorna solo la parte entera. % retorna el resto de la división. ** eleva a una potencia.",
+                    "codigo": "print(a // b)  # 5   (division entera)\nprint(a % b)   # 0   (modulo)\nprint(a ** b)  # 160000 (potencia)"
+                }
+            ]
+        },
+        {
+            "id": 2,
+            "titulo": "== vs is",
+            "proceso": [
+                {
+                    "paso": 1,
+                    "titulo": "== compara valores",
+                    "explicacion": "== verifica si dos variables tienen el mismo contenido, sin importar si son el mismo objeto en memoria.",
+                    "codigo": "a = [1, 2]\nb = [1, 2]\nprint(a == b)  # True — mismo contenido"
+                },
+                {
+                    "paso": 2,
+                    "titulo": "is compara identidad",
+                    "explicacion": "is verifica si dos variables apuntan exactamente al mismo objeto en memoria.",
+                    "codigo": "print(a is b)  # False — objetos diferentes\nc = a\nprint(a is c)  # True — mismo objeto"
+                }
+            ]
+        },
+        {
+            "id": 3,
+            "titulo": "Precedencia de Operadores",
+            "proceso": [
+                {
+                    "paso": 1,
+                    "titulo": "¿Qué es la precedencia?",
+                    "explicacion": "Python evalúa los operadores en un orden específico: primero ** (potencia), luego * // %, y por último + -.",
+                    "codigo": "# Orden: PEMDAS\n# P: Parentesis\n# E: Exponente **\n# M: Multiplicacion *\n# D: Division / // %\n# A: Adicion +\n# S: Sustraccion -"
+                },
+                {
+                    "paso": 2,
+                    "titulo": "Ejemplo paso a paso",
+                    "explicacion": "Evaluamos x = 2 + 1 * 2 % 2 + (2**1)//2 siguiendo el orden de precedencia.",
+                    "codigo": "# Paso 1: 2**1 = 2\n# Paso 2: 1*2  = 2\n# Paso 3: 2%2  = 0\n# Paso 4: 2//2 = 1\n# Paso 5: 2+0+1 = 3\nx = 2 + 1 * 2 % 2 + (2**1)//2\nprint(x)  # 3"
+                }
+            ]
+        }
+    ],
+    "minijuegos": {
+    "quiz": [
+        {
+            "pregunta": "¿Qué resultado da 10 % 3?",
+            "opciones": ["3", "1", "0", "2"],
+            "correcta": 1
+        },
+        {
+            "pregunta": "¿Qué operador eleva a una potencia?",
+            "opciones": ["^", "*", "**", "//"],
+            "correcta": 2
+        },
+        {
+            "pregunta": "¿Qué evalúa primero Python: * o +?",
+            "opciones": ["+", "*", "Son iguales", "Depende del contexto"],
+            "correcta": 1
+        }
+    ],
+    "completar": [
+        {
+            "codigo": "a, b = 10, 3\nprint(a ___ b)   # 1  (modulo)\nprint(a ___ b)   # 1000 (potencia)\nprint(a ___ b)   # 3  (division entera)",
+            "blancos": ["%", "**", "//"],
+            "pista": "Módulo, potencia y división entera"
+        }
+    ],
+    "verdadero_falso": [
+        {
+            "afirmacion": "== compara valores mientras que is compara identidad en memoria.",
+            "respuesta": true
+        },
+        {
+            "afirmacion": "10 // 3 retorna 3.33.",
+            "respuesta": false
+        },
+        {
+            "afirmacion": "Python evalúa ** antes que * en una expresión.",
+            "respuesta": true
+        }
+    ]
+}
+},
+{
+    "id": 4,
+    "titulo": "Input y Output",
+    "descripcion_corta": "Entrada de datos y formateo con f-strings.",
+    "teoria_completa": "input() siempre retorna string. Usa int() o float() para convertir. Las f-strings permiten formatear texto con variables.",
+    "ejercicios": [
+       {
+    "id": 1,
+    "titulo": "print() y f-string con datos del usuario",
+    "descripcion": "Ingresa tu nombre y edad para ver cómo funciona f-string",
+    "inputs": [
+        {"id": "nombre", "label": "Tu nombre", "tipo": "text",   "placeholder": "Ej: Ileana"},
+        {"id": "edad",   "label": "Tu edad",   "tipo": "number", "placeholder": "Ej: 21"}
+        
+    ],
+            "proceso": [
+                {
+                    "paso": 1,
+                    "titulo": "¿Qué es una f-string?",
+                    "explicacion": "Una f-string es una cadena de texto que permite insertar variables directamente usando {}. Se escribe poniendo f antes de las comillas.",
+                    "codigo": "nombre = 'Juan'\nedad   = 25\nprint(f'Hola {nombre}, tienes {edad} anos.')"
+                },
+                {
+                    "paso": 2,
+                    "titulo": "Operaciones dentro del f-string",
+                    "explicacion": "Dentro de los {} puedes hacer operaciones matemáticas directamente.",
+                    "codigo": "edad = 25\nprint(f'En 10 anos tendras {edad + 10} anos.')"
+                }
+            ]
+        },
+        {
+            "id": 2,
+            "titulo": "Suma y Promedio",
+            "inputs": [
+        {"id": "num1", "label": "Número 1", "tipo": "number", "placeholder": "Ej: 15.5"},
+    {"id": "num2", "label": "Número 2", "tipo": "number", "placeholder": "Ej: 10"}
+        
+    ],
+            "proceso": [
+                {
+                    "paso": 1,
+                    "titulo": "input() siempre retorna str",
+                    "explicacion": "Cuando el usuario escribe un número, Python lo recibe como texto. Debes convertirlo con int() o float().",
+                    "codigo": "num1 = float('15.5')  # convertimos a float\nnum2 = float('10')    # convertimos a float"
+                },
+                {
+                    "paso": 2,
+                    "titulo": "Calculamos suma y promedio",
+                    "explicacion": "Una vez convertidos podemos operar matemáticamente.",
+                    "codigo": "suma    = num1 + num2\npromedio = suma / 2\nprint(f'Suma: {suma} | Promedio: {promedio}')"
+                }
+            ]
+        },
+        {
+            "id": 3,
+            "titulo": "Concatenación sin convertir",
+            "inputs": [
+    {"id": "numero", "label": "Ingresa un número", "tipo": "number", "placeholder": "Ej: 10"}
+],
+            "proceso": [
+                {
+                    "paso": 1,
+                    "titulo": "¿Qué pasa sin convertir?",
+                    "explicacion": "Si sumas dos strings que parecen números, Python los concatena como texto en vez de sumarlos matemáticamente.",
+                    "codigo": "number = '10'\nresult = number + '5'\nprint(result)  # '105' NO 15"
+                },
+                {
+                    "paso": 2,
+                    "titulo": "La solución es convertir",
+                    "explicacion": "Usa int() o float() para convertir el string a número antes de operar.",
+                    "codigo": "number = int('10')\nresult = number + 5\nprint(result)  # 15"
+                }
+            ]
+        }
+    ],
+    "minijuegos": {
+    "quiz": [
+        {
+            "pregunta": "¿Qué tipo retorna siempre input()?",
+            "opciones": ["int", "float", "str", "bool"],
+            "correcta": 2
+        },
+        {
+            "pregunta": "¿Qué resultado da '10' + '5' en Python?",
+            "opciones": ["15", "105", "Error", "'10+5'"],
+            "correcta": 1
+        },
+        {
+            "pregunta": "¿Cómo se inserta una variable en un f-string?",
+            "opciones": ["con %s", "con .format()", "con {variable}", "con $variable"],
+            "correcta": 2
+        }
+    ],
+    "completar": [
+        {
+            "codigo": "nombre = 'Juan'\nedad   = 25\nprint(___'Hola {nombre}, tienes {edad} años.')",
+            "blancos": ["f"],
+            "pista": "La letra que convierte un string en f-string"
+        }
+    ],
+    "verdadero_falso": [
+        {
+            "afirmacion": "input() siempre retorna un string aunque el usuario escriba un número.",
+            "respuesta": true
+        },
+        {
+            "afirmacion": "f'resultado: {2+2}' muestra 'resultado: 4'.",
+            "respuesta": true
+        },
+        {
+            "afirmacion": "Para sumar dos números ingresados por input() no necesitas convertirlos.",
+            "respuesta": false
+        }
+        
+    ]
+    
+    
+}
+
+},
+
+{
+    "id": 5,
+    "titulo": "Condicionales",
+    "descripcion_corta": "if, elif, else y operador ternario.",
+    "teoria_completa": "Los condicionales permiten ejecutar código según una condición. if evalúa, elif agrega condiciones y else captura el resto.",
+    "ejercicios": [
+        {
+            "id": 1,
+            "titulo": "Par o Impar",
+            "inputs": [
+    {"id": "numero", "label": "Ingresa un número entero", "tipo": "number", "placeholder": "Ej: 15"}
+],
+            "proceso": [
+                {
+                    "paso": 1,
+                    "titulo": "El operador módulo %",
+                    "explicacion": "El operador % retorna el resto de una división. Si un número dividido entre 2 da resto 0, es par.",
+                    "codigo": "print(4 % 2)  # 0 — par\nprint(5 % 2)  # 1 — impar"
+                },
+                {
+                    "paso": 2,
+                    "titulo": "Usamos if/else",
+                    "explicacion": "Con if verificamos la condición y else captura el caso contrario.",
+                    "codigo": "number = 15\nif number % 2 == 0:\n    print('PAR')\nelse:\n    print('IMPAR')"
+                }
+            ]
+        },
+        {
+            "id": 2,
+            "titulo": "Calificación por Letra",
+            "proceso": [
+                {
+                    "paso": 1,
+                    "titulo": "if/elif/else en cadena",
+                    "explicacion": "elif permite agregar múltiples condiciones. Python evalúa de arriba hacia abajo y ejecuta el primer bloque que sea True.",
+                    "codigo": "score = 85\nif score >= 90:\n    grade = 'A'\nelif score >= 80:\n    grade = 'B'\nelif score >= 70:\n    grade = 'C'\nelse:\n    grade = 'F'"
+                },
+                {
+                    "paso": 2,
+                    "titulo": "Probamos con varios valores",
+                    "explicacion": "Probamos con una lista de notas para ver el resultado de cada una.",
+                    "codigo": "scores = [95, 85, 75, 65, 50]\nfor score in scores:\n    print(f'{score} -> {grade}')"
+                }
+            ]
+        },
+        {
+            "id": 3,
+            "titulo": "Sistema de Login",
+            "proceso": [
+                {
+                    "paso": 1,
+                    "titulo": "Verificamos usuario y contraseña",
+                    "explicacion": "Primero verificamos si el usuario existe, luego si la contraseña es correcta. Así podemos dar mensajes específicos.",
+                    "codigo": "correct_user = 'admin'\ncorrect_pass = '123'\ntest_user    = 'admin'\ntest_pass    = '123'"
+                },
+                {
+                    "paso": 2,
+                    "titulo": "Condición con and",
+                    "explicacion": "Usamos and para verificar ambas condiciones al mismo tiempo.",
+                    "codigo": "if test_user == correct_user and test_pass == correct_pass:\n    print('Bienvenido!')\nelif test_user != correct_user:\n    print('Usuario incorrecto')\nelse:\n    print('Contrasena incorrecta')"
+                }
+            ]
+        }
+    ],
+    "minijuegos": {
+    "quiz": [
+        {
+            "pregunta": "¿Qué evalúa 15 % 2 == 0?",
+            "opciones": ["True", "False", "Error", "None"],
+            "correcta": 1
+        },
+        {
+            "pregunta": "¿Cuántos elif puede tener un if en Python?",
+            "opciones": ["Solo 1", "Máximo 3", "Ilimitados", "Solo 2"],
+            "correcta": 2
+        },
+        {
+            "pregunta": "¿Qué operador verifica dos condiciones al mismo tiempo?",
+            "opciones": ["or", "not", "and", "if"],
+            "correcta": 2
+        }
+    ],
+    "completar": [
+        {
+            "codigo": "number = 15\n___ number % 2 == 0:\n    print('PAR')\n___:\n    print('IMPAR')",
+            "blancos": ["if", "else"],
+            "pista": "Las palabras clave del condicional"
+        }
+    ],
+    "verdadero_falso": [
+        {
+            "afirmacion": "else es obligatorio en un bloque if.",
+            "respuesta": false
+        },
+        {
+            "afirmacion": "elif permite agregar múltiples condiciones entre if y else.",
+            "respuesta": true
+        },
+        {
+            "afirmacion": "Un número par tiene resto 0 al dividirse entre 2.",
+            "respuesta": true
+        }
+    ]
+}
+},
+{
+    "id": 6,
+    "titulo": "Bucles",
+    "descripcion_corta": "while, for, enumerate y list comprehension.",
+    "teoria_completa": "while repite mientras la condición sea verdadera. for recorre colecciones. enumerate da índice y valor.",
+    "ejercicios": [
+        {
+            "id": 1,
+            "titulo": "While del 1 al 10",
+            "proceso": [
+                {
+                    "paso": 1,
+                    "titulo": "¿Cómo funciona while?",
+                    "explicacion": "while repite el bloque de código mientras la condición sea True. Necesita una variable que cambie en cada iteración para no ser infinito.",
+                    "codigo": "counter = 1\nwhile counter <= 10:\n    print(counter)\n    counter += 1  # incrementamos"
+                },
+                {
+                    "paso": 2,
+                    "titulo": "Sin incremento = bucle infinito",
+                    "explicacion": "Si olvidamos incrementar el contador, el bucle nunca termina. Siempre verifica que la condición pueda volverse False.",
+                    "codigo": "# MAL — bucle infinito\nwhile True:\n    print('infinito')\n\n# BIEN\ncounter = 1\nwhile counter <= 10:\n    counter += 1"
+                }
+            ]
+        },
+        {
+            "id": 2,
+            "titulo": "Frutas con enumerate",
+            "proceso": [
+                {
+                    "paso": 1,
+                    "titulo": "for recorre colecciones",
+                    "explicacion": "for itera sobre cada elemento de una lista automáticamente, sin necesidad de manejar índices.",
+                    "codigo": "frutas = ['manzana', 'pera', 'uva']\nfor fruta in frutas:\n    print(fruta)"
+                },
+                {
+                    "paso": 2,
+                    "titulo": "enumerate da índice y valor",
+                    "explicacion": "enumerate() retorna tuplas (índice, valor) en cada iteración. Útil cuando necesitas saber la posición del elemento.",
+                    "codigo": "for index, fruta in enumerate(frutas):\n    print(f'[{index}] {fruta}')\n# [0] manzana\n# [1] pera"
+                }
+            ]
+        },
+        {
+            "id": 3,
+            "titulo": "List Comprehension",
+            "proceso": [
+                {
+                    "paso": 1,
+                    "titulo": "¿Qué es list comprehension?",
+                    "explicacion": "Es una forma corta de crear listas en una sola línea. Equivale a un for con append pero más elegante.",
+                    "codigo": "# forma larga\ncuadrados = []\nfor x in range(1, 11):\n    if x % 2 == 0:\n        cuadrados.append(x**2)\n\n# forma corta\ncuadrados = [x**2 for x in range(1, 11) if x % 2 == 0]"
+                },
+                {
+                    "paso": 2,
+                    "titulo": "Resultado",
+                    "explicacion": "Obtenemos los cuadrados de los números pares del 1 al 10.",
+                    "codigo": "print(cuadrados)\n# [4, 16, 36, 64, 100]"
+                }
+            ]
+        }
+    ],
+    "minijuegos": {
+    "quiz": [
+        {
+            "pregunta": "¿Qué hace enumerate() en un for?",
+            "opciones": ["Ordena la lista", "Da índice y valor", "Filtra elementos", "Cuenta elementos"],
+            "correcta": 1
+        },
+        {
+            "pregunta": "¿Qué pasa si while no tiene incremento?",
+            "opciones": ["Da error", "Se detiene solo", "Bucle infinito", "Salta la iteración"],
+            "correcta": 2
+        },
+        {
+            "pregunta": "¿Qué produce [x**2 for x in range(3)]?",
+            "opciones": ["[1, 4, 9]", "[0, 1, 4]", "[0, 1, 2]", "[1, 2, 3]"],
+            "correcta": 1
+        }
+    ],
+    "completar": [
+        {
+            "codigo": "frutas = ['manzana', 'pera', 'uva']\nfor ___, fruta in ___(frutas):\n    print(f'[{index}] {fruta}')",
+            "blancos": ["index", "enumerate"],
+            "pista": "Variable del índice y función que da índice y valor"
+        }
+    ],
+    "verdadero_falso": [
+        {
+            "afirmacion": "for puede recorrer cualquier colección en Python.",
+            "respuesta": true
+        },
+        {
+            "afirmacion": "while siempre se ejecuta al menos una vez.",
+            "respuesta": false
+        },
+        {
+            "afirmacion": "List comprehension es una forma corta de crear listas con for.",
+            "respuesta": true
+        }
+    ]
+}
+},
+{
+    "id": 7,
+    "titulo": "Funciones",
+    "descripcion_corta": "Definición, *args, lambdas y recursividad.",
+    "teoria_completa": "Las funciones organizan el código. *args acepta múltiples argumentos. Las funciones recursivas se llaman a sí mismas.",
+    "ejercicios": [
+        {
+            "id": 1,
+            "titulo": "Función Doble",
+            "proceso": [
+                {
+                    "paso": 1,
+                    "titulo": "Definir una función",
+                    "explicacion": "Una función se define con def, recibe parámetros y retorna un valor con return.",
+                    "codigo": "def double(x):\n    return x * 2\n\nprint(double(5))   # 10\nprint(double(10))  # 20"
+                }
+            ]
+        },
+        {
+            "id": 2,
+            "titulo": "Suma con *args",
+            "proceso": [
+                {
+                    "paso": 1,
+                    "titulo": "¿Qué es *args?",
+                    "explicacion": "*args permite que una función acepte cualquier cantidad de argumentos. Los agrupa en una tupla.",
+                    "codigo": "def sum_all(*numbers):\n    return sum(numbers)\n\nprint(sum_all(1, 2, 3))        # 6\nprint(sum_all(1, 2, 3, 4, 5))  # 15"
+                },
+                {
+                    "paso": 2,
+                    "titulo": "Pasar una lista con *",
+                    "explicacion": "Si tienes una lista, usa * para desempaquetarla como argumentos.",
+                    "codigo": "numbers = [1, 2, 3, 4]\nprint(sum_all(*numbers))  # 10"
+                }
+            ]
+        },
+        {
+            "id": 3,
+            "titulo": "Factorial Recursivo",
+            "proceso": [
+                {
+                    "paso": 1,
+                    "titulo": "¿Qué es recursividad?",
+                    "explicacion": "Una función recursiva se llama a sí misma. Necesita un caso base que detenga las llamadas, de lo contrario sería infinita.",
+                    "codigo": "def factorial(n):\n    if n == 0:      # caso base\n        return 1\n    return n * factorial(n - 1)  # llamada recursiva"
+                },
+                {
+                    "paso": 2,
+                    "titulo": "Cómo se ejecuta paso a paso",
+                    "explicacion": "factorial(5) llama a factorial(4), que llama a factorial(3)... hasta llegar al caso base factorial(0) = 1.",
+                    "codigo": "# factorial(5)\n# = 5 * factorial(4)\n# = 5 * 4 * factorial(3)\n# = 5 * 4 * 3 * factorial(2)\n# = 5 * 4 * 3 * 2 * factorial(1)\n# = 5 * 4 * 3 * 2 * 1\n# = 120"
+                }
+            ]
+        }
+    ],
+    "minijuegos": {
+    "quiz": [
+        {
+            "pregunta": "¿Qué hace *args en una función?",
+            "opciones": ["Acepta solo un argumento", "Acepta cualquier cantidad de argumentos", "Es opcional", "Define el tipo"],
+            "correcta": 1
+        },
+        {
+            "pregunta": "¿Qué es el caso base en recursividad?",
+            "opciones": ["El primer argumento", "La condición que detiene las llamadas", "El return final", "El nombre de la función"],
+            "correcta": 1
+        },
+        {
+            "pregunta": "¿Qué retorna factorial(0) en una función recursiva?",
+            "opciones": ["0", "None", "1", "Error"],
+            "correcta": 2
+        }
+    ],
+    "completar": [
+        {
+            "codigo": "def sum_all(___numbers):\n    return ___(numbers)\n\nprint(sum_all(1, 2, 3))  # 6",
+            "blancos": ["*", "sum"],
+            "pista": "Operador para múltiples argumentos y función de suma"
+        }
+    ],
+    "verdadero_falso": [
+        {
+            "afirmacion": "Una función recursiva sin caso base entra en bucle infinito.",
+            "respuesta": true
+        },
+        {
+            "afirmacion": "*args agrupa los argumentos en una lista.",
+            "respuesta": false
+        },
+        {
+            "afirmacion": "Una función puede retornar múltiples valores en Python.",
+            "respuesta": true
+        }
+    ]
+}
+},
+{
+    "id": 8,
+    "titulo": "Listas",
+    "descripcion_corta": "append, sort, sum, max y referencia vs copia.",
+    "teoria_completa": "Las listas son mutables. append() agrega, sort() ordena. Cuidado con la diferencia entre referencia y copia real.",
+    "ejercicios": [
+        {
+            "id": 1,
+            "titulo": "append y sort",
+            "proceso": [
+                {
+                    "paso": 1,
+                    "titulo": "append() agrega al final",
+                    "explicacion": "append() agrega un elemento al final de la lista. Modifica la lista original.",
+                    "codigo": "lista = ['banana', 'manzana']\nlista.append('pera')\nlista.append('kiwi')\nprint(lista)  # ['banana', 'manzana', 'pera', 'kiwi']"
+                },
+                {
+                    "paso": 2,
+                    "titulo": "sort() ordena en sitio",
+                    "explicacion": "sort() ordena la lista alfabéticamente (strings) o de menor a mayor (números). Modifica la lista original.",
+                    "codigo": "lista.sort()\nprint(lista)  # ['banana', 'kiwi', 'manzana', 'pera']"
+                }
+            ]
+        },
+        {
+            "id": 2,
+            "titulo": "sum, max, min",
+            "proceso": [
+                {
+                    "paso": 1,
+                    "titulo": "Funciones integradas",
+                    "explicacion": "sum(), max() y min() son funciones integradas de Python que operan sobre listas de números.",
+                    "codigo": "numeros = [5, 3, 8, 1, 9, 3]\nprint(sum(numeros))  # 29\nprint(max(numeros))  # 9\nprint(min(numeros))  # 1"
+                }
+            ]
+        },
+        {
+            "id": 3,
+            "titulo": "Referencia vs Copia",
+            "proceso": [
+                {
+                    "paso": 1,
+                    "titulo": "Copia por referencia",
+                    "explicacion": "Cuando haces b = a, ambas variables apuntan al mismo objeto. Modificar una modifica la otra.",
+                    "codigo": "a = [1, 2, 3]\nb = a           # misma referencia\nb.append(4)\nprint(a)  # [1, 2, 3, 4] — cambió!"
+                },
+                {
+                    "paso": 2,
+                    "titulo": "Copia real con .copy()",
+                    "explicacion": ".copy() crea un objeto nuevo independiente. Modificar uno no afecta al otro.",
+                    "codigo": "a = [1, 2, 3]\nc = a.copy()    # objeto nuevo\nc.append(4)\nprint(a)  # [1, 2, 3] — no cambió\nprint(c)  # [1, 2, 3, 4]"
+                }
+            ]
+        }
+    ],
+    "minijuegos": {
+    "quiz": [
+        {
+            "pregunta": "¿Qué hace lista.append('x')?",
+            "opciones": ["Inserta al inicio", "Agrega al final", "Ordena la lista", "Elimina un elemento"],
+            "correcta": 1
+        },
+        {
+            "pregunta": "¿Qué diferencia hay entre b = a y b = a.copy()?",
+            "opciones": ["No hay diferencia", "copy() crea un objeto independiente", "b = a es más rápido", "copy() solo funciona con strings"],
+            "correcta": 1
+        },
+        {
+            "pregunta": "¿Qué retorna max([5, 3, 8, 1])?",
+            "opciones": ["5", "1", "8", "3"],
+            "correcta": 2
+        }
+    ],
+    "completar": [
+        {
+            "codigo": "lista = [3, 1, 2]\nlista.___()\nprint(lista)  # [1, 2, 3]\n\ncopia = lista.___()\ncopia.append(4)\nprint(lista)  # [1, 2, 3] — no cambio",
+            "blancos": ["sort", "copy"],
+            "pista": "Método para ordenar y método para copiar"
+        }
+    ],
+    "verdadero_falso": [
+        {
+            "afirmacion": "sort() modifica la lista original.",
+            "respuesta": true
+        },
+        {
+            "afirmacion": "b = a crea una copia independiente de la lista.",
+            "respuesta": false
+        },
+        {
+            "afirmacion": "sum([1,2,3]) retorna 6.",
+            "respuesta": true
+        }
+    ]
+}
+},
+{
+    "id": 9,
+    "titulo": "Tuplas",
+    "descripcion_corta": "Inmutables, unpacking y coordenadas.",
+    "teoria_completa": "Las tuplas son inmutables: no se pueden modificar después de crearse. El unpacking permite extraer valores.",
+    "ejercicios": [
+        {
+            "id": 1,
+            "titulo": "Tupla Inmutable",
+            "proceso": [
+                {
+                    "paso": 1,
+                    "titulo": "¿Qué significa inmutable?",
+                    "explicacion": "Una tupla no puede modificarse después de crearse. Si intentas cambiar un elemento lanza TypeError.",
+                    "codigo": "mi_tupla = (10, 20, 30)\nmi_tupla[0] = 99  # TypeError!"
+                },
+                {
+                    "paso": 2,
+                    "titulo": "¿Para qué sirven?",
+                    "explicacion": "Las tuplas son más rápidas que las listas. Se usan para datos que no deben cambiar: coordenadas, colores RGB, fechas.",
+                    "codigo": "coordenada = (40.71, -74.00)  # latitud, longitud\ncolor_rojo = (255, 0, 0)      # RGB\nfecha      = (2024, 5, 15)    # año, mes, dia"
+                }
+            ]
+        },
+        {
+            "id": 2,
+            "titulo": "Unpacking",
+            "proceso": [
+                {
+                    "paso": 1,
+                    "titulo": "Unpacking básico",
+                    "explicacion": "El unpacking extrae valores de una tupla y los asigna a variables en una sola línea.",
+                    "codigo": "tupla = (100, 200, 300, 400)\na, b, c, d = tupla\nprint(a)  # 100\nprint(d)  # 400"
+                },
+                {
+                    "paso": 2,
+                    "titulo": "Unpacking con *",
+                    "explicacion": "El operador * captura múltiples valores en una lista.",
+                    "codigo": "a, b, *resto = (100, 200, 300, 400)\nprint(a)      # 100\nprint(b)      # 200\nprint(resto)  # [300, 400]"
+                }
+            ]
+        },
+        {
+            "id": 3,
+            "titulo": "Coordenadas",
+            "proceso": [
+                {
+                    "paso": 1,
+                    "titulo": "Recorrer tuplas con for",
+                    "explicacion": "Podemos desempaquetar cada tupla directamente en el for.",
+                    "codigo": "coordenadas = [(40.71, -74.00, 'New York'), (-0.18, -78.46, 'Quito')]\n\nfor lat, lon, ciudad in coordenadas:\n    print(f'{ciudad}: {lat}, {lon}')"
+                }
+            ]
+        }
+    ],
+    "minijuegos": {
+    "quiz": [
+        {
+            "pregunta": "¿Qué pasa si intentas modificar una tupla?",
+            "opciones": ["Se modifica normalmente", "Lanza TypeError", "Lanza ValueError", "Retorna None"],
+            "correcta": 1
+        },
+        {
+            "pregunta": "¿Qué captura * en a, *b, c = (1,2,3,4)?",
+            "opciones": ["Solo el primer elemento", "Los elementos del medio", "El último elemento", "Todos"],
+            "correcta": 1
+        },
+        {
+            "pregunta": "¿Por qué usar tuplas en vez de listas?",
+            "opciones": ["Son más grandes", "Son mutables", "Son más rápidas e inmutables", "Permiten duplicados"],
+            "correcta": 2
+        }
+    ],
+    "completar": [
+        {
+            "codigo": "tupla = (100, 200, 300, 400)\na, b, ___resto = tupla\nprint(a)      # 100\nprint(resto)  # [300, 400]",
+            "blancos": ["*"],
+            "pista": "Operador que captura múltiples valores"
+        }
+    ],
+    "verdadero_falso": [
+        {
+            "afirmacion": "Las tuplas son inmutables, no se pueden modificar.",
+            "respuesta": true
+        },
+        {
+            "afirmacion": "Una tupla se crea con corchetes [].",
+            "respuesta": false
+        },
+        {
+            "afirmacion": "El unpacking permite asignar valores de una tupla a variables.",
+            "respuesta": true
+        }
+    ]
+}
+},
+  {
+    "id": 10,
+    "titulo": "Diccionarios",
+    "descripcion_corta": "Pares clave-valor, acceso con [] y get().",
+    "teoria_completa": "Los diccionarios almacenan pares clave:valor. [] lanza error si la clave no existe. get() retorna None por defecto.",
+    "ejercicios": [
+        {
+            "id": 1,
+            "titulo": "Acceso con [] y get()",
+            "proceso": [
+                {
+                    "paso": 1,
+                    "titulo": "Crear un diccionario",
+                    "explicacion": "Un diccionario se crea con llaves {}. Cada elemento es un par clave:valor separado por coma.",
+                    "codigo": "person = {\n    'name': 'Ileana',\n    'age' : 21,\n    'city': 'Baba'\n}"
+                },
+                {
+                    "paso": 2,
+                    "titulo": "Acceso con []",
+                    "explicacion": "[] accede al valor directamente. Si la clave no existe lanza KeyError y el programa se detiene.",
+                    "codigo": "print(person['name'])  # Ileana\nprint(person['age'])   # 21\n# print(person['phone'])  # KeyError!"
+                },
+                {
+                    "paso": 3,
+                    "titulo": "Acceso con get()",
+                    "explicacion": "get() es más seguro. Si la clave no existe retorna None o el valor por defecto que le indiques.",
+                    "codigo": "print(person.get('name'))           # Ileana\nprint(person.get('phone'))          # None\nprint(person.get('phone', 'N/A'))   # N/A"
+                }
+            ]
+        },
+        {
+            "id": 2,
+            "titulo": "Iterar items",
+            "proceso": [
+                {
+                    "paso": 1,
+                    "titulo": "Métodos de iteración",
+                    "explicacion": "Un diccionario tiene 3 métodos para iterar: keys() para claves, values() para valores, items() para ambos.",
+                    "codigo": "person = {'name': 'Ileana', 'age': 21}\nfor key in person.keys():\n    print(key)\nfor value in person.values():\n    print(value)"
+                },
+                {
+                    "paso": 2,
+                    "titulo": "items() da clave y valor",
+                    "explicacion": "items() retorna tuplas (clave, valor). Con unpacking las asignamos a dos variables.",
+                    "codigo": "for key, value in person.items():\n    print(f'{key} : {value}')\n# name : Ileana\n# age  : 21"
+                }
+            ]
+        },
+        {
+            "id": 3,
+            "titulo": "Referencia vs Copia",
+            "proceso": [
+                {
+                    "paso": 1,
+                    "titulo": "Referencia directa",
+                    "explicacion": "Como en las listas, asignar un diccionario crea una referencia al mismo objeto. Modificar uno modifica el otro.",
+                    "codigo": "data = {'a': 1}\nref  = data\nref['b'] = 2\nprint(data)  # {'a': 1, 'b': 2} — cambió!"
+                },
+                {
+                    "paso": 2,
+                    "titulo": "Copia real con .copy()",
+                    "explicacion": ".copy() crea un objeto independiente. Modificar uno no afecta al otro.",
+                    "codigo": "data = {'a': 1}\ncopy = data.copy()\ncopy['b'] = 2\nprint(data)  # {'a': 1} — no cambió\nprint(copy)  # {'a': 1, 'b': 2}"
+                }
+            ]
+        }
+    ],
+    "minijuegos": {
+    "quiz": [
+        {
+            "pregunta": "¿Qué retorna dict.get('clave') si la clave no existe?",
+            "opciones": ["KeyError", "0", "None", "False"],
+            "correcta": 2
+        },
+        {
+            "pregunta": "¿Qué método retorna pares clave-valor de un diccionario?",
+            "opciones": ["keys()", "values()", "items()", "pairs()"],
+            "correcta": 2
+        },
+        {
+            "pregunta": "¿Qué pasa si accedes con [] a una clave inexistente?",
+            "opciones": ["Retorna None", "Lanza KeyError", "Retorna 0", "Crea la clave"],
+            "correcta": 1
+        }
+    ],
+    "completar": [
+        {
+            "codigo": "person = {'name': 'Juan', 'age': 25}\nprint(person___'name'___)    # Juan\nprint(person.___('phone', 'N/A'))  # N/A",
+            "blancos": ["[", "]", "get"],
+            "pista": "Acceso con corchetes y método seguro"
+        }
+    ],
+    "verdadero_falso": [
+        {
+            "afirmacion": "dict.get() lanza KeyError si la clave no existe.",
+            "respuesta": false
+        },
+        {
+            "afirmacion": "items() retorna tuplas (clave, valor).",
+            "respuesta": true
+        },
+        {
+            "afirmacion": "dict.copy() crea un objeto independiente.",
+            "respuesta": true
+        }
+    ]
+}
+},
+{
+    "id": 11,
+    "titulo": "Conjuntos",
+    "descripcion_corta": "Sin duplicados, unión, intersección y diferencia.",
+    "teoria_completa": "Los sets no permiten duplicados. Soportan operaciones matemáticas: unión (|), intersección (&) y diferencia (-).",
+    "ejercicios": [
+        {
+            "id": 1,
+            "titulo": "Operaciones de Conjuntos",
+            "proceso": [
+                {
+                    "paso": 1,
+                    "titulo": "Crear conjuntos",
+                    "explicacion": "Un set se crea con llaves {} pero sin pares clave:valor. No permite duplicados y no tiene orden.",
+                    "codigo": "A = {1, 2, 3, 4}\nB = {3, 4, 5, 6}\nprint(A)  # {1, 2, 3, 4}\nprint(B)  # {3, 4, 5, 6}"
+                },
+                {
+                    "paso": 2,
+                    "titulo": "Operaciones matemáticas",
+                    "explicacion": "| es unión (todos), & es intersección (comunes), - es diferencia (exclusivos de uno).",
+                    "codigo": "print(A | B)  # {1,2,3,4,5,6} union\nprint(A & B)  # {3,4}         interseccion\nprint(A - B)  # {1,2}         solo en A\nprint(B - A)  # {5,6}         solo en B"
+                }
+            ]
+        },
+        {
+            "id": 2,
+            "titulo": "Eliminar Duplicados",
+            "proceso": [
+                {
+                    "paso": 1,
+                    "titulo": "set() elimina duplicados",
+                    "explicacion": "Convertir una lista a set elimina automáticamente los elementos repetidos.",
+                    "codigo": "lista = [1, 2, 2, 3, 3, 3, 4]\nsin_duplicados = list(set(lista))\nprint(sin_duplicados)  # [1, 2, 3, 4]"
+                }
+            ]
+        },
+        {
+            "id": 3,
+            "titulo": "Diferencia Simétrica",
+            "proceso": [
+                {
+                    "paso": 1,
+                    "titulo": "¿Qué es la diferencia simétrica?",
+                    "explicacion": "^ retorna los elementos que están en uno u otro conjunto pero NO en ambos. Es lo opuesto a la intersección.",
+                    "codigo": "A = {1, 2, 3, 4}\nB = {3, 4, 5, 6}\nprint(A ^ B)  # {1, 2, 5, 6}"
+                },
+                {
+                    "paso": 2,
+                    "titulo": "Equivalencia manual",
+                    "explicacion": "La diferencia simétrica equivale a la unión menos la intersección.",
+                    "codigo": "union        = A | B  # {1,2,3,4,5,6}\ninterseccion = A & B  # {3,4}\nresultado    = union - interseccion\nprint(resultado)  # {1,2,5,6}"
+                }
+            ]
+        }
+    ],
+    "minijuegos": {
+    "quiz": [
+        {
+            "pregunta": "¿Qué operador representa la unión de dos sets?",
+            "opciones": ["&", "|", "-", "^"],
+            "correcta": 1
+        },
+        {
+            "pregunta": "¿Qué hace list(set([1,2,2,3,3]))?",
+            "opciones": ["Ordena la lista", "Elimina duplicados", "Agrega elementos", "Da error"],
+            "correcta": 1
+        },
+        {
+            "pregunta": "¿Qué retorna {1,2,3} & {2,3,4}?",
+            "opciones": ["{1,2,3,4}", "{2,3}", "{1,4}", "{1,2,3,4,5}"],
+            "correcta": 1
+        }
+    ],
+    "completar": [
+        {
+            "codigo": "A = {1, 2, 3}\nB = {3, 4, 5}\nprint(A ___ B)  # {1,2,3,4,5} union\nprint(A ___ B)  # {3}          interseccion\nprint(A ___ B)  # {1,2}        diferencia",
+            "blancos": ["|", "&", "-"],
+            "pista": "Operadores de unión, intersección y diferencia"
+        }
+    ],
+    "verdadero_falso": [
+        {
+            "afirmacion": "Un set permite elementos duplicados.",
+            "respuesta": false
+        },
+        {
+            "afirmacion": "^ retorna la diferencia simétrica entre dos conjuntos.",
+            "respuesta": true
+        },
+        {
+            "afirmacion": "set() puede usarse para eliminar duplicados de una lista.",
+            "respuesta": true
+        }
+    ]
+}
+},
+{
+    "id": 12,
+    "titulo": "Excepciones",
+    "descripcion_corta": "try/except, ValueError, IndexError y ZeroDivisionError.",
+    "teoria_completa": "try/except captura errores sin detener el programa. Puedes manejar múltiples tipos de error con varios except.",
+    "ejercicios": [
+        {
+            "id": 1,
+            "titulo": "ValueError",
+            "inputs": [
+    {"id": "texto", "label": "Ingresa un valor para convertir a int", "tipo": "text", "placeholder": "Ej: abc  ó  42"}
+],
+            "proceso": [
+                {
+                    "paso": 1,
+                    "titulo": "¿Qué es ValueError?",
+                    "explicacion": "ValueError ocurre cuando intentas convertir un valor a un tipo incompatible. Por ejemplo int('abc') falla porque 'abc' no es un número.",
+                    "codigo": "int('abc')   # ValueError\nfloat('xyz') # ValueError\nint('10')    # OK -> 10"
+                },
+                {
+                    "paso": 2,
+                    "titulo": "Capturamos con try/except",
+                    "explicacion": "try ejecuta el código. Si ocurre un error, except lo captura y el programa continúa sin detenerse.",
+                    "codigo": "try:\n    number = int('abc')\nexcept ValueError as e:\n    print(f'Error: {e}')\n# Error: invalid literal for int()"
+                }
+            ]
+        },
+        {
+            "id": 2,
+            "titulo": "IndexError",
+            "inputs": [
+    {"id": "indice", "label": "Índice a acceder", "tipo": "number", "placeholder": "Ej: 5  ó  1"}
+],
+            "proceso": [
+                {
+                    "paso": 1,
+                    "titulo": "¿Qué es IndexError?",
+                    "explicacion": "IndexError ocurre cuando intentas acceder a un índice que no existe en la lista.",
+                    "codigo": "lista = [10, 20, 30]\nprint(lista[0])  # 10 — OK\nprint(lista[5])  # IndexError!"
+                },
+                {
+                    "paso": 2,
+                    "titulo": "Capturamos con try/except",
+                    "explicacion": "Capturamos el error y mostramos un mensaje descriptivo.",
+                    "codigo": "try:\n    valor = lista[5]\nexcept IndexError as e:\n    print(f'IndexError: {e}')\n# IndexError: list index out of range"
+                }
+            ]
+        },
+        {
+            "id": 3,
+            "titulo": "Múltiples Excepciones",
+            
+            "proceso": [
+                {
+                    "paso": 1,
+                    "titulo": "Varios except en un bloque",
+                    "explicacion": "Puedes agregar múltiples except para diferentes tipos de error. Python evalúa de arriba hacia abajo.",
+                    "codigo": "try:\n    resultado = 20 / 0\nexcept ValueError:\n    print('Error de valor')\nexcept ZeroDivisionError:\n    print('No se divide entre cero')\nexcept Exception as e:\n    print(f'Error general: {e}')"
+                }
+            ]
+        }
+    ],
+    "minijuegos": {
+    "quiz": [
+        {
+            "pregunta": "¿Qué bloque captura el error en try/except?",
+            "opciones": ["try", "finally", "except", "else"],
+            "correcta": 2
+        },
+        {
+            "pregunta": "¿Qué error lanza int('abc')?",
+            "opciones": ["TypeError", "IndexError", "ValueError", "KeyError"],
+            "correcta": 2
+        },
+        {
+            "pregunta": "¿Qué error lanza lista[99] si la lista tiene 3 elementos?",
+            "opciones": ["ValueError", "KeyError", "TypeError", "IndexError"],
+            "correcta": 3
+        }
+    ],
+    "completar": [
+        {
+            "codigo": "___:\n    result = 10 / 0\n___ ZeroDivisionError as e:\n    print(f'Error: {e}')",
+            "blancos": ["try", "except"],
+            "pista": "Las palabras clave del manejo de errores"
+        }
+    ],
+    "verdadero_falso": [
+        {
+            "afirmacion": "try/except detiene el programa cuando ocurre un error.",
+            "respuesta": false
+        },
+        {
+            "afirmacion": "Puedes tener múltiples except para diferentes tipos de error.",
+            "respuesta": true
+        },
+        {
+            "afirmacion": "ZeroDivisionError ocurre cuando divides entre cero.",
+            "respuesta": true
+        }
+    ]
+}
+},
+{
+    "id": 13,
+    "titulo": "Decoradores",
+    "descripcion_corta": "Funciones que envuelven otras funciones con @.",
+    "teoria_completa": "Un decorador envuelve una función modificando su comportamiento. Se aplica con @nombre_decorador antes de la función.",
+    "ejercicios": [
+        {
+            "id": 1,
+            "titulo": "Decorador Log",
+            "proceso": [
+                {
+                    "paso": 1,
+                    "titulo": "¿Qué es un decorador?",
+                    "explicacion": "Un decorador es una función que recibe otra función y retorna una nueva función con comportamiento adicional.",
+                    "codigo": "def log_simple(func):\n    def wrapper(*args, **kwargs):\n        print('[Iniciando...]')\n        return func(*args, **kwargs)\n    return wrapper"
+                },
+                {
+                    "paso": 2,
+                    "titulo": "Aplicamos con @",
+                    "explicacion": "El símbolo @ aplica el decorador a la función. Es equivalente a saludar = log_simple(saludar).",
+                    "codigo": "@log_simple\ndef saludar():\n    print('Hola mundo!')\n\nsaludar()\n# [Iniciando...]\n# Hola mundo!"
+                }
+            ]
+        },
+        {
+            "id": 2,
+            "titulo": "Validar Positivo",
+            "proceso": [
+                {
+                    "paso": 1,
+                    "titulo": "Decorador con validación",
+                    "explicacion": "El decorador puede verificar los argumentos antes de ejecutar la función. Si no son válidos retorna None.",
+                    "codigo": "def validate_positive(func):\n    def wrapper(x):\n        if x < 0:\n            print(f'Error: {x} no es positivo')\n            return None\n        return func(x)\n    return wrapper"
+                },
+                {
+                    "paso": 2,
+                    "titulo": "Aplicamos y probamos",
+                    "explicacion": "Probamos con un valor positivo y uno negativo para ver la validación.",
+                    "codigo": "@validate_positive\ndef square(x):\n    return x ** 2\n\nprint(square(5))   # 25\nprint(square(-3))  # Error: -3 no es positivo"
+                }
+            ]
+        },
+        {
+            "id": 3,
+            "titulo": "@log en suma",
+            "proceso": [
+                {
+                    "paso": 1,
+                    "titulo": "Decorador que inspecciona",
+                    "explicacion": "func.__name__ retorna el nombre de la función decorada. Útil para logs y debugging.",
+                    "codigo": "def log_advanced(func):\n    def wrapper(*args, **kwargs):\n        print(f'Llamando a {func.__name__}')\n        result = func(*args, **kwargs)\n        print(f'Resultado: {result}')\n        return result\n    return wrapper"
+                },
+                {
+                    "paso": 2,
+                    "titulo": "Aplicamos a suma",
+                    "explicacion": "El decorador registra el nombre de la función y el resultado automáticamente.",
+                    "codigo": "@log_advanced\ndef suma(a, b):\n    return a + b\n\nsuma(2, 3)\n# Llamando a suma\n# Resultado: 5"
+                }
+            ]
+        }
+    ],
+    "minijuegos": {
+    "quiz": [
+        {
+            "pregunta": "¿Cómo se aplica un decorador a una función?",
+            "opciones": ["decorador(funcion)", "@decorador antes de def", "funcion.decorar()", "import decorador"],
+            "correcta": 1
+        },
+        {
+            "pregunta": "¿Qué retorna un decorador?",
+            "opciones": ["Un string", "Un número", "Una nueva función", "None"],
+            "correcta": 2
+        },
+        {
+            "pregunta": "¿Para qué sirve *args en el wrapper de un decorador?",
+            "opciones": ["Para limitar argumentos", "Para que funcione con cualquier función", "Para definir el tipo", "Es obligatorio siempre"],
+            "correcta": 1
+        }
+    ],
+    "completar": [
+        {
+            "codigo": "def mi_decorador(func):\n    def ___(___args, ___kwargs):\n        print('Iniciando...')\n        return func(*args, **kwargs)\n    return wrapper\n\n___mi_decorador\ndef saludar():\n    print('Hola!')",
+            "blancos": ["wrapper", "*", "**", "@"],
+            "pista": "Nombre del wrapper, operadores y símbolo del decorador"
+        }
+    ],
+    "verdadero_falso": [
+        {
+            "afirmacion": "@decorador es equivalente a funcion = decorador(funcion).",
+            "respuesta": true
+        },
+        {
+            "afirmacion": "Un decorador modifica permanentemente el código de la función original.",
+            "respuesta": false
+        },
+        {
+            "afirmacion": "func.__name__ retorna el nombre de la función decorada.",
+            "respuesta": true
+        }
+    ]
+}
+},
+{
+    "id": 14,
+    "titulo": "Unpacking",
+    "descripcion_corta": "Desempaquetar con *, ** y en bucles.",
+    "teoria_completa": "El unpacking extrae valores de estructuras. * captura múltiples valores. ** desempaqueta diccionarios.",
+    "ejercicios": [
+        {
+            "id": 1,
+            "titulo": "Desempaquetar Tupla",
+            "proceso": [
+                {
+                    "paso": 1,
+                    "titulo": "Unpacking básico",
+                    "explicacion": "Podemos asignar los valores de una tupla a variables en una sola línea.",
+                    "codigo": "tupla = (10, 20, 30, 40)\na, b, c, d = tupla\nprint(a)  # 10\nprint(d)  # 40"
+                },
+                {
+                    "paso": 2,
+                    "titulo": "Unpacking con * para múltiples",
+                    "explicacion": "* captura todos los valores del medio en una lista.",
+                    "codigo": "primera, *mitad, ultima = (10, 20, 30, 40)\nprint(primera)  # 10\nprint(mitad)    # [20, 30]\nprint(ultima)   # 40"
+                }
+            ]
+        },
+        {
+            "id": 2,
+            "titulo": "*lista en función",
+            "proceso": [
+                {
+                    "paso": 1,
+                    "titulo": "Pasar lista como argumentos",
+                    "explicacion": "* desempaqueta una lista como argumentos posicionales de una función.",
+                    "codigo": "def multiply(a, b, c):\n    return a * b * c\n\nlista = [2, 3, 4]\nresult = multiply(*lista)\nprint(result)  # 24"
+                }
+            ]
+        },
+        {
+            "id": 3,
+            "titulo": "Combinar Dicts con **",
+            "proceso": [
+                {
+                    "paso": 1,
+                    "titulo": "** desempaqueta diccionarios",
+                    "explicacion": "** desempaqueta un diccionario como argumentos con nombre. Combinar dos dicts con ** crea uno nuevo sin modificar los originales.",
+                    "codigo": "dict1 = {'a': 1}\ndict2 = {'b': 2}\ncombinado = {**dict1, **dict2}\nprint(combinado)  # {'a': 1, 'b': 2}\nprint(dict1)      # {'a': 1} — intacto"
+                }
+            ]
+        }
+    ],
+    "minijuegos": {
+    "quiz": [
+        {
+            "pregunta": "¿Qué captura * en a, *b, c = (1,2,3,4,5)?",
+            "opciones": ["[1]", "[2,3,4]", "[5]", "[1,2,3,4,5]"],
+            "correcta": 1
+        },
+        {
+            "pregunta": "¿Qué hace {**dict1, **dict2}?",
+            "opciones": ["Multiplica los dicts", "Combina ambos en uno nuevo", "Da error", "Solo toma dict1"],
+            "correcta": 1
+        },
+        {
+            "pregunta": "¿Cómo se pasa una lista como argumentos posicionales?",
+            "opciones": ["func(lista)", "func(*lista)", "func(**lista)", "func([lista])"],
+            "correcta": 1
+        }
+    ],
+    "completar": [
+        {
+            "codigo": "tupla = (10, 20, 30, 40)\nprimera, ___mitad, ultima = tupla\nprint(primera)  # 10\nprint(mitad)    # [20, 30]\nprint(ultima)   # 40",
+            "blancos": ["*"],
+            "pista": "Operador que captura múltiples valores del medio"
+        }
+    ],
+    "verdadero_falso": [
+        {
+            "afirmacion": "* desempaqueta una lista como argumentos posicionales.",
+            "respuesta": true
+        },
+        {
+            "afirmacion": "** se usa para desempaquetar listas.",
+            "respuesta": false
+        },
+        {
+            "afirmacion": "{**d1, **d2} modifica los diccionarios originales.",
+            "respuesta": false
+        }
+    ]
+}
+},
+{
+    "id": 15,
+    "titulo": "Funciones de Orden Superior",
+    "descripcion_corta": "map(), filter() y reduce() con lambdas.",
+    "teoria_completa": "map() aplica una función a cada elemento. filter() filtra según condición. reduce() acumula un resultado.",
+    "ejercicios": [
+        {
+            "id": 1,
+            "titulo": "map()",
+            "proceso": [
+                {
+                    "paso": 1,
+                    "titulo": "¿Qué es map()?",
+                    "explicacion": "map() aplica una función a cada elemento de una lista y retorna un nuevo iterable con los resultados.",
+                    "codigo": "numeros = [2, 4, 6]\nresult  = list(map(lambda x: x + 1, numeros))\nprint(result)  # [3, 5, 7]"
+                },
+                {
+                    "paso": 2,
+                    "titulo": "¿Qué es lambda?",
+                    "explicacion": "lambda es una función anónima de una sola línea. lambda x: x + 1 equivale a def f(x): return x + 1.",
+                    "codigo": "# equivalente\ndef sumar_uno(x):\n    return x + 1\n\n# con lambda\nsumar_uno = lambda x: x + 1"
+                }
+            ]
+        },
+        {
+            "id": 2,
+            "titulo": "filter()",
+            "proceso": [
+                {
+                    "paso": 1,
+                    "titulo": "¿Qué es filter()?",
+                    "explicacion": "filter() filtra elementos de una lista según una condición. Solo mantiene los que retornan True.",
+                    "codigo": "numeros = [1, 2, 3, 4, 5]\npares   = list(filter(lambda x: x % 2 == 0, numeros))\nprint(pares)  # [2, 4]"
+                }
+            ]
+        },
+        {
+            "id": 3,
+            "titulo": "reduce()",
+            "proceso": [
+                {
+                    "paso": 1,
+                    "titulo": "¿Qué es reduce()?",
+                    "explicacion": "reduce() acumula un resultado aplicando la función de izquierda a derecha. Necesita importarse de functools.",
+                    "codigo": "from functools import reduce\nnumeros = [1, 2, 3, 4]\nresult  = reduce(lambda x, y: x * y, numeros)\nprint(result)  # 24"
+                },
+                {
+                    "paso": 2,
+                    "titulo": "Cómo funciona paso a paso",
+                    "explicacion": "reduce aplica la función acumulando: primero 1*2=2, luego 2*3=6, luego 6*4=24.",
+                    "codigo": "# Paso 1: 1 * 2 = 2\n# Paso 2: 2 * 3 = 6\n# Paso 3: 6 * 4 = 24\nprint(result)  # 24"
+                }
+            ]
+        }
+    ],
+    "minijuegos": {
+    "quiz": [
+        {
+            "pregunta": "¿Qué hace map(lambda x: x*2, [1,2,3])?",
+            "opciones": ["[1,2,3]", "[2,4,6]", "[1,4,9]", "Error"],
+            "correcta": 1
+        },
+        {
+            "pregunta": "¿Qué hace filter(lambda x: x>2, [1,2,3,4])?",
+            "opciones": ["[1,2]", "[3,4]", "[1,2,3,4]", "[2,3]"],
+            "correcta": 1
+        },
+        {
+            "pregunta": "¿De dónde se importa reduce()?",
+            "opciones": ["import math", "from functools import reduce", "import reduce", "from collections import reduce"],
+            "correcta": 1
+        }
+    ],
+    "completar": [
+        {
+            "codigo": "numeros = [1, 2, 3, 4]\ncuadrados = list(___(lambda x: x**2, numeros))\npares     = list(___(lambda x: x%2==0, numeros))",
+            "blancos": ["map", "filter"],
+            "pista": "Función que transforma y función que filtra"
+        }
+    ],
+    "verdadero_falso": [
+        {
+            "afirmacion": "map() aplica una función a cada elemento de una colección.",
+            "respuesta": true
+        },
+        {
+            "afirmacion": "filter() retorna todos los elementos sin condición.",
+            "respuesta": false
+        },
+        {
+            "afirmacion": "reduce() acumula un resultado de izquierda a derecha.",
+            "respuesta": true
+        }
+    ]
+}
+},
+{
+    "id": 16,
+    "titulo": "Archivos y JSON",
+    "descripcion_corta": "Leer, escribir y serializar con json.dump/load.",
+    "teoria_completa": "json.dump() guarda datos en archivo. json.load() los carga. with open() maneja archivos de forma segura.",
+    "ejercicios": [
+        {
+            "id": 1,
+            "titulo": "Escribir y Leer JSON",
+            "proceso": [
+                {
+                    "paso": 1,
+                    "titulo": "¿Qué es JSON?",
+                    "explicacion": "JSON es un formato de texto para guardar datos estructurados. Python lo maneja con el módulo json.",
+                    "codigo": "import json\ndata = {'lenguaje': 'Python', 'version': 3}"
+                },
+                {
+                    "paso": 2,
+                    "titulo": "Guardar con json.dump()",
+                    "explicacion": "json.dump() convierte el objeto Python a texto JSON y lo guarda en el archivo.",
+                    "codigo": "with open('datos.json', 'w') as f:\n    json.dump(data, f, indent=2)"
+                },
+                {
+                    "paso": 3,
+                    "titulo": "Cargar con json.load()",
+                    "explicacion": "json.load() lee el archivo y convierte el texto JSON de vuelta a objeto Python.",
+                    "codigo": "with open('datos.json', 'r') as f:\n    loaded = json.load(f)\nprint(loaded['lenguaje'])  # Python"
+                }
+            ]
+        },
+        {
+            "id": 2,
+            "titulo": "Guardar Diccionario",
+            "proceso": [
+                {
+                    "paso": 1,
+                    "titulo": "Guardamos y cargamos un dict",
+                    "explicacion": "Guardamos un diccionario con coordenadas y lo cargamos para acceder a sus valores.",
+                    "codigo": "datos = {'x': 10, 'y': 20}\nwith open('coords.json', 'w') as f:\n    json.dump(datos, f)\n\nwith open('coords.json', 'r') as f:\n    cargado = json.load(f)\nprint(cargado['x'])  # 10"
+                }
+            ]
+        },
+        {
+            "id": 3,
+            "titulo": "Lista de Usuarios",
+            "proceso": [
+                {
+                    "paso": 1,
+                    "titulo": "Guardar lista de objetos",
+                    "explicacion": "json.dump() puede guardar listas de diccionarios. Es la base de cualquier base de datos simple.",
+                    "codigo": "usuarios = [\n    {'name': 'Ileana', 'age': 21},\n    {'name': 'Caridad', 'age': 18}\n]\nwith open('users.json', 'w') as f:\n    json.dump(usuarios, f, indent=2)"
+                },
+                {
+                    "paso": 2,
+                    "titulo": "Cargamos y recorremos",
+                    "explicacion": "Cargamos la lista y la recorremos con for para mostrar cada usuario.",
+                    "codigo": "with open('users.json', 'r') as f:\n    loaded = json.load(f)\n\nfor user in loaded:\n    print(f'{user[\"name\"]} | {user[\"age\"]}')"
+                }
+            ]
+        }
+    ],
+    "minijuegos": {
+    "quiz": [
+        {
+            "pregunta": "¿Qué función guarda datos en un archivo JSON?",
+            "opciones": ["json.load()", "json.read()", "json.dump()", "json.write()"],
+            "correcta": 2
+        },
+        {
+            "pregunta": "¿Qué función carga datos desde un archivo JSON?",
+            "opciones": ["json.dump()", "json.load()", "json.open()", "json.get()"],
+            "correcta": 1
+        },
+        {
+            "pregunta": "¿Qué ventaja tiene 'with open()' sobre open()?",
+            "opciones": ["Es más rápido", "Cierra el archivo automáticamente", "Crea el archivo si no existe", "Permite leer y escribir"],
+            "correcta": 1
+        }
+    ],
+    "completar": [
+        {
+            "codigo": "import ___\ndata = {'nombre': 'Juan'}\n\nwith open('datos.json', '___') as f:\n    json.___(data, f, indent=2)\n\nwith open('datos.json', '___') as f:\n    loaded = json.___(f)",
+            "blancos": ["json", "w", "dump", "r", "load"],
+            "pista": "Módulo, modos de apertura y funciones de serialización"
+        }
+    ],
+    "verdadero_falso": [
+        {
+            "afirmacion": "json.dump() convierte Python a texto JSON.",
+            "respuesta": true
+        },
+        {
+            "afirmacion": "json.load() retorna siempre una lista.",
+            "respuesta": false
+        },
+        {
+            "afirmacion": "with open() cierra el archivo automáticamente al terminar.",
+            "respuesta": true
+        }
+    ]
+}
+},
+{
+    "id": 17,
+    "titulo": "Mixins",
+    "descripcion_corta": "Herencia múltiple con clases auxiliares reutilizables.",
+    "teoria_completa": "Un Mixin agrega funcionalidad a otras clases sin ser usado solo. Se combina mediante herencia múltiple.",
+    "ejercicios": [
+        {
+            "id": 1,
+            "titulo": "PromedioMixin",
+            "proceso": [
+                {
+                    "paso": 1,
+                    "titulo": "¿Qué es un Mixin?",
+                    "explicacion": "Un Mixin es una clase que agrega funcionalidad específica. No se usa sola — se combina con otras clases mediante herencia múltiple.",
+                    "codigo": "class PromedioMixin:\n    def calculate_average(self, grades):\n        if not grades:\n            return 0.0\n        return round(sum(grades) / len(grades), 2)"
+                },
+                {
+                    "paso": 2,
+                    "titulo": "Combinamos con herencia múltiple",
+                    "explicacion": "Student hereda de PromedioMixin y obtiene el método calculate_average sin reescribirlo.",
+                    "codigo": "class Student(PromedioMixin):\n    def __init__(self, name, grades):\n        self.name   = name\n        self.grades = grades\n\ns = Student('Luis', [8.5, 9.0, 7.5, 10.0])\nprint(s.calculate_average(s.grades))  # 8.75"
+                }
+            ]
+        },
+        {
+            "id": 2,
+            "titulo": "ValidacionMixin",
+            "proceso": [
+                {
+                    "paso": 1,
+                    "titulo": "Mixin de validación",
+                    "explicacion": "ValidacionMixin agrega métodos para validar datos. Cualquier clase que lo herede puede usar estas validaciones.",
+                    "codigo": "class ValidacionMixin:\n    def validate_email(self, email):\n        if '@' not in email:\n            raise ValueError('Email invalido')\n\n    def validate_age(self, age):\n        if age < 18:\n            raise ValueError('Debe ser mayor de edad')"
+                },
+                {
+                    "paso": 2,
+                    "titulo": "Aplicamos en Usuario",
+                    "explicacion": "Usuario hereda de ValidacionMixin y valida los datos en el constructor.",
+                    "codigo": "class Usuario(ValidacionMixin):\n    def __init__(self, name, email, age):\n        self.validate_email(email)\n        self.validate_age(age)\n        self.name  = name\n        self.email = email\n        self.age   = age"
+                }
+            ]
+        },
+        {
+            "id": 3,
+            "titulo": "ExportarMixin",
+            "proceso": [
+                {
+                    "paso": 1,
+                    "titulo": "Mixin de exportación",
+                    "explicacion": "ExportarMixin agrega métodos para exportar datos a diferentes formatos. Cualquier clase puede heredarlo.",
+                    "codigo": "class ExportarMixin:\n    def export_json(self, data):\n        import json\n        return json.dumps(data, indent=2)\n\n    def export_csv(self, data):\n        keys   = ','.join(data.keys())\n        values = ','.join(str(v) for v in data.values())\n        return f'{keys}\\n{values}'"
+                },
+                {
+                    "paso": 2,
+                    "titulo": "Aplicamos en Reporte",
+                    "explicacion": "Reporte hereda de ExportarMixin y puede exportar sus datos a JSON y CSV.",
+                    "codigo": "class Reporte(ExportarMixin):\n    def __init__(self, data):\n        self.data = data\n\nr = Reporte({'subject': 'POO', 'grade': 9.5})\nprint(r.export_json(r.data))\nprint(r.export_csv(r.data))"
+                }
+            ]
+        }
+    ],
+    "minijuegos": {
+    "quiz": [
+        {
+            "pregunta": "¿Para qué sirve un Mixin en Python?",
+            "opciones": ["Para crear objetos solos", "Para agregar funcionalidad mediante herencia múltiple", "Para reemplazar __init__", "Para importar módulos"],
+            "correcta": 1
+        },
+        {
+            "pregunta": "¿Cómo hereda una clase de un Mixin?",
+            "opciones": ["class A: Mixin", "class A(Mixin):", "A.mixin()", "import Mixin"],
+            "correcta": 1
+        },
+        {
+            "pregunta": "¿Cuál es la diferencia entre Mixin y herencia normal?",
+            "opciones": ["No hay diferencia", "Mixin no representa entidad real, solo agrega funcionalidad", "Mixin reemplaza __init__", "Mixin es más lento"],
+            "correcta": 1
+        }
+    ],
+    "completar": [
+        {
+            "codigo": "class PromedioMixin:\n    def calculate_average(self, grades):\n        return round(___(grades) / ___(grades), 2)\n\nclass Student(___):  \n    def __init__(self, name, grades):\n        self.name   = name\n        self.grades = grades",
+            "blancos": ["sum", "len", "PromedioMixin"],
+            "pista": "Funciones de suma y longitud, y el nombre del Mixin"
+        }
+    ],
+    "verdadero_falso": [
+        {
+            "afirmacion": "Un Mixin puede usarse solo sin heredarlo en otra clase.",
+            "respuesta": false
+        },
+        {
+            "afirmacion": "Python permite herencia múltiple con class A(B, C).",
+            "respuesta": true
+        },
+        {
+            "afirmacion": "ExportarMixin puede agregar métodos JSON y CSV a cualquier clase.",
+            "respuesta": true
+        }
+    ]
+}
+},
+{
+    "id": 18,
+    "titulo": "POO Avanzada",
+    "descripcion_corta": "Clases abstractas, @property con setter y jerarquías de herencia.",
+    "teoria_completa": "Las clases abstractas definen contratos que las subclases deben cumplir. @property permite controlar el acceso a atributos con validaciones. La herencia con polimorfismo permite que objetos distintos respondan de forma diferente al mismo método.",
+    "ejercicios": [
+        {
+            "id": 1,
+            "titulo": "Clase Abstracta Figura — Triángulo",
+            "descripcion": "Implementa area() de una clase abstracta",
+            "proceso": [
+                {
+                    "paso": 1,
+                    "titulo": "¿Qué es una clase abstracta?",
+                    "explicacion": "Una clase abstracta no se puede instanciar directamente. Define métodos que las subclases DEBEN implementar obligatoriamente. Se importa desde el módulo abc.",
+                    "codigo": "from abc import ABC, abstractmethod\n\nclass Figura(ABC):\n    @abstractmethod\n    def area(self) -> float:\n        pass\n\n    @abstractmethod\n    def perimetro(self) -> float:\n        pass"
+                },
+                {
+                    "paso": 2,
+                    "titulo": "Implementamos Triangulo",
+                    "explicacion": "Triangulo hereda de Figura y DEBE implementar area() y perimetro(). Si no lo hace, Python lanza TypeError al instanciarla.",
+                    "codigo": "class Triangulo(Figura):\n    def __init__(self, base, altura, lado_a, lado_b, lado_c):\n        self.base   = base\n        self.altura = altura\n        self.lado_a = lado_a\n        self.lado_b = lado_b\n        self.lado_c = lado_c\n\n    def area(self):\n        return (self.base * self.altura) / 2\n\n    def perimetro(self):\n        return self.lado_a + self.lado_b + self.lado_c"
+                },
+                {
+                    "paso": 3,
+                    "titulo": "Resultado final",
+                    "explicacion": "Creamos dos triángulos y verificamos que Figura no se puede instanciar directamente.",
+                    "codigo": "t = Triangulo(10, 5, 10, 7, 8)\nprint(t.area())       # 25.0\nprint(t.perimetro())  # 25\n\nFigura()  # TypeError!"
+                }
+            ]
+        },
+        {
+            "id": 2,
+            "titulo": "@property con setter — Producto",
+            "descripcion": "Controla el acceso al atributo precio con validación",
+            "proceso": [
+                {
+                    "paso": 1,
+                    "titulo": "¿Qué es @property?",
+                    "explicacion": "@property convierte un método en un atributo de solo lectura. El setter agrega validación al momento de asignar un valor.",
+                    "codigo": "class Producto:\n    @property\n    def precio(self):\n        return self._precio\n\n    @precio.setter\n    def precio(self, valor):\n        if valor < 0:\n            raise ValueError('Precio negativo')\n        self._precio = valor"
+                },
+                {
+                    "paso": 2,
+                    "titulo": "Usamos el property",
+                    "explicacion": "Se accede como atributo normal pero internamente pasa por el setter con validación.",
+                    "codigo": "p = Producto('Laptop', 900)\nprint(p.precio)   # 900\n\np.precio = 850    # llama al setter\nprint(p.precio)   # 850\n\np.precio = -10    # ValueError!"
+                }
+            ]
+        },
+        {
+            "id": 3,
+            "titulo": "Jerarquía Animal → Perro, Gato, Vaca",
+            "descripcion": "Herencia y polimorfismo con sonido()",
+            "proceso": [
+                {
+                    "paso": 1,
+                    "titulo": "Clase base Animal",
+                    "explicacion": "Animal define los atributos comunes y un método sonido() genérico que las subclases sobreescriben.",
+                    "codigo": "class Animal:\n    def __init__(self, nombre, edad):\n        self.nombre = nombre\n        self.edad   = edad\n\n    def sonido(self):\n        return '...'"
+                },
+                {
+                    "paso": 2,
+                    "titulo": "Subclases con polimorfismo",
+                    "explicacion": "Cada subclase sobreescribe sonido(). Esto es polimorfismo — el mismo método produce resultados diferentes según el tipo de objeto.",
+                    "codigo": "class Perro(Animal):\n    def sonido(self): return 'Guau!'\n\nclass Gato(Animal):\n    def sonido(self): return 'Miau!'\n\nclass Vaca(Animal):\n    def sonido(self): return 'Muuu!'"
+                },
+                {
+                    "paso": 3,
+                    "titulo": "Polimorfismo en acción",
+                    "explicacion": "Todos son Animal pero responden diferente a sonido(). isinstance() verifica la jerarquía.",
+                    "codigo": "animales = [Perro('Bobby',3), Gato('Luna',5), Vaca('Lola',4)]\n\nfor a in animales:\n    print(f'{a.nombre}: {a.sonido()}')\n\nprint(isinstance(animales[0], Animal))  # True\nprint(isinstance(animales[0], Gato))    # False"
+                }
+            ]
+        }
+    ],
+    "minijuegos": {
+        "quiz": [
+            {
+                "pregunta": "¿Para qué sirve una clase abstracta?",
+                "opciones": ["Para crear objetos directamente", "Para definir métodos que las subclases deben implementar", "Para ocultar atributos", "Para importar módulos"],
+                "correcta": 1,
+                "explicacion": "Una clase abstracta es un contrato — define qué métodos deben existir en las subclases sin implementarlos. No se puede instanciar directamente."
+            },
+            {
+                "pregunta": "¿Qué hace @property.setter?",
+                "opciones": ["Crea un atributo público", "Permite agregar validación al asignar un valor", "Convierte el método en estático", "Hereda de otra clase"],
+                "correcta": 1,
+                "explicacion": "@property.setter intercepta la asignación (p.precio = 100) y permite ejecutar código de validación antes de guardar el valor."
+            },
+            {
+                "pregunta": "¿Qué es polimorfismo?",
+                "opciones": ["Crear múltiples clases iguales", "El mismo método produce resultados diferentes según el objeto", "Heredar de dos clases", "Importar módulos"],
+                "correcta": 1,
+                "explicacion": "Polimorfismo significa que objetos de diferentes clases pueden responder al mismo mensaje (método) de formas distintas. Perro.sonido() y Gato.sonido() hacen cosas diferentes."
+            }
+        ],
+        "completar": [
+            {
+                "codigo": "from abc import ___, abstractmethod\n\nclass Figura(___):\n    @___\n    def area(self):\n        pass",
+                "blancos": ["ABC", "ABC", "abstractmethod"],
+                "pista": "La clase base y el decorador del módulo abc"
+            }
+        ],
+        "verdadero_falso": [
+            {
+                "afirmacion": "Una clase abstracta se puede instanciar directamente.",
+                "respuesta": false
+            },
+            {
+                "afirmacion": "@property permite validar datos al asignar un valor con el setter.",
+                "respuesta": true
+            },
+            {
+                "afirmacion": "El polimorfismo permite que subclases sobreescriban métodos de la clase base.",
+                "respuesta": true
+            }
+        ]
+    }
+},
+{
+    "id": 19,
+    "titulo": "Relaciones UML",
+    "descripcion_corta": "Asociación, agregación, composición, herencia, dependencia y realización.",
+    "teoria_completa": "UML define 6 tipos de relaciones entre clases. Cada una expresa un nivel diferente de dependencia y ciclo de vida entre los objetos. Comprenderlas es fundamental para diseñar sistemas orientados a objetos correctamente.",
+    "ejercicios": [
+        {
+            "id": 1,
+            "titulo": "Identificar relaciones UML",
+            "descripcion": "Analiza el ejemplo integrado e identifica las 6 relaciones UML",
+            "proceso": [
+                {
+                    "paso": 1,
+                    "titulo": "¿Qué son las relaciones UML?",
+                    "explicacion": "UML (Unified Modeling Language) es el lenguaje estándar para modelar sistemas orientados a objetos. Las relaciones entre clases describen cómo interactúan los objetos. Hay 6 tipos principales y cada una tiene un símbolo diferente en los diagramas.",
+                    "codigo": "# Las 6 relaciones UML:\n# 1. Asociación   ──→    'usa / conoce'\n# 2. Agregación   ◇──→   'tiene (partes independientes)'\n# 3. Composición  ◆──→   'contiene (partes dependientes)'\n# 4. Herencia     ──▷    'es un'\n# 5. Dependencia  - - →  'usa temporalmente'\n# 6. Realización  ──▷▷   'implementa una interfaz'"
+                },
+                {
+                    "paso": 2,
+                    "titulo": "Relación 1 — ASOCIACIÓN (──→)",
+                    "explicacion": "La asociación es la relación más básica. Una clase conoce o usa a otra pero no la crea ni la destruye. Los objetos tienen ciclos de vida independientes. Ejemplo: Persona conoce su Dirección.",
+                    "codigo": "class Direccion:\n    def __init__(self, calle, ciudad):\n        self.calle  = calle\n        self.ciudad = ciudad\n\nclass Persona:\n    def __init__(self, nombre, direccion):\n        self.nombre    = nombre\n        self.direccion = direccion  # Asociación\n\n# La Dirección existe antes que la Persona\ndir1 = Direccion('Av. Principal', 'Milagro')\np1   = Persona('Ileana', dir1)\n# Si se elimina p1, dir1 sigue existiendo"
+                },
+                {
+                    "paso": 3,
+                    "titulo": "Relación 2 — AGREGACIÓN (◇──→)",
+                    "explicacion": "La agregación es una asociación especial que representa 'todo-parte'. El todo contiene partes, pero las partes pueden existir sin el todo. El diamante vacío ◇ indica que las partes son independientes. Ejemplo: Departamento tiene Empleados.",
+                    "codigo": "class Empleado:\n    def __init__(self, nombre):\n        self.nombre = nombre\n\nclass Departamento:\n    def __init__(self, nombre):\n        self.nombre    = nombre\n        self.empleados = []  # Agregación ◇──→\n\n    def agregar(self, empleado):\n        self.empleados.append(empleado)\n\nemp1  = Empleado('Carlos')  # existe independiente\ndepto = Departamento('Sistemas')\ndepto.agregar(emp1)\n# Si se elimina depto, Carlos sigue existiendo"
+                },
+                {
+                    "paso": 4,
+                    "titulo": "Relación 3 — COMPOSICIÓN (◆──→)",
+                    "explicacion": "La composición es la relación más fuerte entre clases. Las partes NO pueden existir sin el todo. El diamante relleno ◆ indica que las partes pertenecen exclusivamente al todo. Ejemplo: Pedido contiene DetallesPedido.",
+                    "codigo": "class DetallePedido:\n    def __init__(self, producto, cantidad):\n        self.producto = producto\n        self.cantidad = cantidad\n\nclass Pedido:\n    def __init__(self, numero):\n        self.numero   = numero\n        self.detalles = []  # Composición ◆──→\n\n    def agregar(self, producto, cantidad):\n        # El detalle se crea DENTRO del pedido\n        self.detalles.append(DetallePedido(producto, cantidad))\n\npedido = Pedido('P-001')\npedido.agregar('Laptop', 2)\n# Si se elimina pedido, los detalles desaparecen"
+                },
+                {
+                    "paso": 5,
+                    "titulo": "Relación 4 — HERENCIA (──▷)",
+                    "explicacion": "La herencia expresa una relación 'ES UN'. La subclase hereda todos los atributos y métodos de la superclase y puede sobreescribirlos. Es la relación más conocida de la POO.",
+                    "codigo": "class Animal:\n    def __init__(self, nombre):\n        self.nombre = nombre\n    def sonido(self): return '...'\n\nclass Perro(Animal):  # Herencia ──▷\n    def sonido(self): return 'Guau!'\n\nclass Gato(Animal):   # Herencia ──▷\n    def sonido(self): return 'Miau!'\n\np = Perro('Bobby')\nprint(isinstance(p, Perro))   # True\nprint(isinstance(p, Animal))  # True — ES UN Animal"
+                },
+                {
+                    "paso": 6,
+                    "titulo": "Relación 5 — DEPENDENCIA (- - →)",
+                    "explicacion": "La dependencia es la relación más débil. Una clase usa a otra temporalmente, generalmente como parámetro de un método. No existe un vínculo permanente. Si la clase usada cambia, puede afectar a la que la usa.",
+                    "codigo": "class Impresora:\n    def imprimir(self, texto):\n        return f'[IMP] {texto}'\n\nclass Reporte:\n    # Impresora llega como parámetro — dependencia\n    def generar(self, impresora: Impresora):\n        return impresora.imprimir('Reporte generado')\n\nr = Reporte()\nresult = r.generar(Impresora())  # uso temporal\n# Reporte NO guarda una referencia a Impresora"
+                },
+                {
+                    "paso": 7,
+                    "titulo": "Relación 6 — REALIZACIÓN (──▷▷)",
+                    "explicacion": "La realización ocurre cuando una clase implementa una interfaz o clase abstracta. La interfaz define QUÉ hacer, la clase define CÓMO hacerlo. En Python se usa ABC o simplemente herencia con métodos que lanzan NotImplementedError.",
+                    "codigo": "class Pagable:\n    def pagar(self): raise NotImplementedError\n    def cancelar(self): raise NotImplementedError\n\nclass Factura(Pagable):    # Realización ──▷▷\n    def pagar(self):\n        return 'Factura pagada correctamente'\n    def cancelar(self):\n        return 'Factura cancelada'\n\nf = Factura()\nprint(f.pagar())    # Factura pagada correctamente\nprint(f.cancelar()) # Factura cancelada"
+                },
+                {
+                    "paso": 8,
+                    "titulo": "Resumen — Las 6 relaciones",
+                    "explicacion": "La clave para identificar cada relación es preguntarse: ¿qué pasa con los objetos cuando el principal desaparece? ¿Es temporal o permanente? ¿Las partes son independientes o no?",
+                    "codigo": "# GUÍA RÁPIDA:\n# Asociación  ──→   'Persona CONOCE Dirección'\n# Agregación  ◇──→  'Departamento TIENE Empleados (independientes)'\n# Composición ◆──→  'Pedido CONTIENE Detalles (dependientes)'\n# Herencia    ──▷   'Perro ES UN Animal'\n# Dependencia - →   'Reporte USA Impresora (temporal)'\n# Realización ──▷▷  'Factura IMPLEMENTA Pagable'\n\n# Pregunta clave para composición vs agregación:\n# ¿Puede existir la PARTE sin el TODO?\n# Sí → Agregación\n# No → Composición"
+                }
+            ]
+        },
+        {
+            "id": 2,
+            "titulo": "Clase Empleado(Persona) — Herencia",
+            "descripcion": "Agrega Empleado que hereda de Persona con salario y super()",
+            "proceso": [
+                {
+                    "paso": 1,
+                    "titulo": "Diseñamos la clase base Persona",
+                    "explicacion": "Persona es la clase base con los atributos comunes a cualquier persona. Agregamos validaciones en __init__ para garantizar datos correctos desde el inicio.",
+                    "codigo": "class Persona:\n    def __init__(self, nombre: str, edad: int, correo: str):\n        if not nombre.strip():\n            raise ValueError('Nombre vacío')\n        if edad < 0:\n            raise ValueError('Edad negativa')\n        if '@' not in correo:\n            raise ValueError('Correo inválido')\n        self.nombre = nombre\n        self.edad   = edad\n        self.correo = correo\n\n    def presentarse(self) -> str:\n        return f'Hola, soy {self.nombre}, tengo {self.edad} años.'"
+                },
+                {
+                    "paso": 2,
+                    "titulo": "¿Por qué usar super()?",
+                    "explicacion": "super().__init__() llama al constructor de la clase padre. Esto evita duplicar el código de validación. Sin super(), tendríamos que volver a escribir todas las validaciones de Persona dentro de Empleado.",
+                    "codigo": "class Empleado(Persona):\n    def __init__(self, nombre, edad, correo, cargo, salario):\n        # Llama a Persona.__init__ con los 3 primeros parámetros\n        super().__init__(nombre, edad, correo)\n        # Agrega los atributos propios de Empleado\n        if salario < 0:\n            raise ValueError('Salario negativo')\n        self.cargo   = cargo\n        self.salario = salario\n\n# Sin super() tendríamos que repetir:\n# self.nombre = nombre  ← duplicado\n# self.edad   = edad    ← duplicado\n# self.correo = correo  ← duplicado"
+                },
+                {
+                    "paso": 3,
+                    "titulo": "Sobreescribir métodos con super()",
+                    "explicacion": "Empleado puede sobreescribir presentarse() y llamar a la versión de Persona con super() para no perder la funcionalidad original. Esto es polimorfismo + reutilización.",
+                    "codigo": "class Empleado(Persona):\n    ...\n    def presentarse(self) -> str:\n        base = super().presentarse()  # reutiliza Persona\n        return f'{base} Trabajo como {self.cargo}.'\n\n    def info_laboral(self) -> str:\n        return f'Cargo: {self.cargo} | Salario: ${self.salario:,.2f}'\n\n    def aplicar_aumento(self, porcentaje: float):\n        if porcentaje <= 0:\n            raise ValueError('Porcentaje debe ser positivo')\n        self.salario = round(self.salario * (1 + porcentaje/100), 2)"
+                },
+                {
+                    "paso": 4,
+                    "titulo": "Diagrama UML de la herencia",
+                    "explicacion": "En UML la herencia se representa con una flecha de punta triangular vacía apuntando hacia la clase padre. Empleado ES UNA Persona — comparte todos sus atributos y métodos y agrega los propios.",
+                    "codigo": "# Diagrama UML:\n#\n#   ┌─────────────┐\n#   │   Persona   │\n#   │─────────────│\n#   │ nombre      │\n#   │ edad        │\n#   │ correo      │\n#   │─────────────│\n#   │ presentarse()│\n#   └──────┬──────┘\n#          │  ──▷ (herencia)\n#   ┌──────┴──────┐\n#   │  Empleado   │\n#   │─────────────│\n#   │ cargo       │\n#   │ salario     │\n#   │─────────────│\n#   │ info_laboral│\n#   │ aplicar_aum │\n#   └─────────────┘"
+                },
+                {
+                    "paso": 5,
+                    "titulo": "Verificar con isinstance()",
+                    "explicacion": "isinstance() verifica la jerarquía de herencia. Un Empleado ES UNA Persona, pero una Persona NO ES un Empleado. Esto demuestra que la herencia es una relación unidireccional.",
+                    "codigo": "p1 = Persona('Daniel', 22, 'daniel@correo.com')\ne1 = Empleado('Ileana', 21, 'ileana@unemi.edu.ec',\n              'Desarrolladora', 1200.0)\n\nprint(isinstance(e1, Empleado))  # True\nprint(isinstance(e1, Persona))   # True  — ES UNA Persona\nprint(isinstance(p1, Empleado))  # False — NO es Empleado\n\ne1.aplicar_aumento(10)\nprint(e1.info_laboral())  # Salario: $1,320.00"
+                }
+            ]
+        },
+        {
+            "id": 3,
+            "titulo": "Factura con Composición — DetalleFactura",
+            "descripcion": "Implementa la relación de composición más fuerte entre clases",
+            "proceso": [
+                {
+                    "paso": 1,
+                    "titulo": "Composición vs Agregación — diferencia clave",
+                    "explicacion": "Esta es la distinción más importante en UML. En COMPOSICIÓN las partes NO existen sin el todo. Si destruyes la Factura, los DetallesFactura desaparecen con ella. En AGREGACIÓN las partes sobreviven. El símbolo ◆ (relleno) indica composición.",
+                    "codigo": "# COMPOSICIÓN — Factura ◆──→ DetalleFactura\n# Los detalles se crean DENTRO de la factura\n# No tienen sentido sin ella\n\n# AGREGACIÓN  — Departamento ◇──→ Empleado\n# Los empleados existen FUERA del departamento\n# Pueden pertenecer a otro departamento\n\n# Pregunta diagnóstica:\n# '¿Puede existir DetalleFactura sin Factura?'\n# No → COMPOSICIÓN ◆\n# Sí → AGREGACIÓN  ◇"
+                },
+                {
+                    "paso": 2,
+                    "titulo": "Diseñamos DetalleFactura",
+                    "explicacion": "DetalleFactura representa cada línea de una factura. Tiene descripción, cantidad y precio unitario. Calcula su propio subtotal con @property. Solo existe cuando hay una Factura que lo contiene.",
+                    "codigo": "class DetalleFactura:\n    def __init__(self, descripcion: str,\n                 cantidad: int, precio_unitario: float):\n        if cantidad <= 0:\n            raise ValueError('Cantidad debe ser > 0')\n        if precio_unitario < 0:\n            raise ValueError('Precio no puede ser negativo')\n        self.descripcion     = descripcion\n        self.cantidad        = cantidad\n        self.precio_unitario = precio_unitario\n\n    @property\n    def subtotal(self) -> float:\n        return round(self.cantidad * self.precio_unitario, 2)"
+                },
+                {
+                    "paso": 3,
+                    "titulo": "Diseñamos Factura con composición",
+                    "explicacion": "Factura crea los DetalleFactura internamente — nunca los recibe de afuera. Esto garantiza la composición: los detalles nacen y mueren con la factura. La lista _detalles es privada para evitar modificaciones externas.",
+                    "codigo": "import datetime\n\nclass Factura:\n    def __init__(self, numero: str, cliente: str):\n        self.numero    = numero\n        self.cliente   = cliente\n        self.fecha     = datetime.date.today()\n        self._detalles = []  # privada — composición\n\n    def agregar_item(self, descripcion, cantidad, precio):\n        # Crea el detalle DENTRO de la factura\n        detalle = DetalleFactura(descripcion, cantidad, precio)\n        self._detalles.append(detalle)\n        # El detalle no existe fuera de este método"
+                },
+                {
+                    "paso": 4,
+                    "titulo": "Calculamos totales con @property",
+                    "explicacion": "Usamos @property para calcular subtotal, IVA y total dinámicamente. Cada vez que se accede a estos valores se recalculan automáticamente basándose en los detalles actuales. Esto evita tener valores desactualizados.",
+                    "codigo": "class Factura:\n    ...\n    @property\n    def subtotal(self) -> float:\n        return round(sum(d.subtotal for d in self._detalles), 2)\n\n    @property\n    def iva(self) -> float:\n        return round(self.subtotal * 0.15, 2)\n\n    @property\n    def total(self) -> float:\n        return round(self.subtotal + self.iva, 2)\n\n    @property\n    def num_items(self) -> int:\n        return len(self._detalles)"
+                },
+                {
+                    "paso": 5,
+                    "titulo": "Diagrama UML de la composición",
+                    "explicacion": "En UML la composición se representa con un diamante relleno ◆ en el lado del todo. La multiplicidad 1..* indica que una Factura tiene uno o más DetalleFactura.",
+                    "codigo": "# Diagrama UML:\n#\n#   ┌──────────────┐        ┌──────────────────┐\n#   │   Factura    │◆──1..*─│  DetalleFactura  │\n#   │──────────────│        │──────────────────│\n#   │ numero       │        │ descripcion      │\n#   │ cliente      │        │ cantidad         │\n#   │ fecha        │        │ precio_unitario  │\n#   │──────────────│        │──────────────────│\n#   │ subtotal     │        │ subtotal         │\n#   │ iva          │        └──────────────────┘\n#   │ total        │\n#   │ agregar_item │\n#   └──────────────┘\n#\n# ◆ = los DetalleFactura pertenecen exclusivamente a Factura"
+                },
+                {
+                    "paso": 6,
+                    "titulo": "Resultado — Factura completa",
+                    "explicacion": "Creamos una factura real con 4 items. El sistema calcula automáticamente el subtotal, IVA y total usando los @property definidos.",
+                    "codigo": "f = Factura('F-2026-001', 'Ileana Alcaide')\nf.agregar_item('Laptop ASUS',    1, 850.00)\nf.agregar_item('Mouse inalamb.', 2,  25.00)\nf.agregar_item('Teclado USB',    1,  35.00)\nf.agregar_item('Memoria USB',    3,  12.00)\n\nprint(f'Items    : {f.num_items}')\nprint(f'Subtotal : ${f.subtotal}')\nprint(f'IVA 15%  : ${f.iva}')\nprint(f'TOTAL    : ${f.total}')"
+                }
+            ]
+        }
+    ],
+    "minijuegos": {
+        "quiz": [
+            {
+                "pregunta": "¿Cuál es la diferencia entre Composición y Agregación?",
+                "opciones": [
+                    "No hay diferencia, son lo mismo",
+                    "En Composición las partes NO existen sin el todo",
+                    "En Agregación las partes NO existen sin el todo",
+                    "Composición solo se usa con herencia"
+                ],
+                "correcta": 1,
+                "explicacion": "En Composición (◆) las partes pertenecen exclusivamente al todo y no pueden existir sin él. En Agregación (◇) las partes son independientes y pueden existir aunque el todo desaparezca."
+            },
+            {
+                "pregunta": "¿Qué relación UML representa 'Empleado ES UNA Persona'?",
+                "opciones": ["Asociación", "Composición", "Herencia", "Dependencia"],
+                "correcta": 2,
+                "explicacion": "La herencia (──▷) representa la relación 'ES UN'. Empleado hereda todos los atributos y métodos de Persona y puede agregar los propios. Se usa super().__init__() para llamar al constructor padre."
+            },
+            {
+                "pregunta": "¿Qué símbolo UML representa la Composición?",
+                "opciones": ["◇ (diamante vacío)", "──▷ (flecha vacía)", "◆ (diamante relleno)", "- - → (flecha punteada)"],
+                "correcta": 2,
+                "explicacion": "◆ (diamante relleno) indica Composición — las partes pertenecen exclusivamente al todo. ◇ (diamante vacío) indica Agregación — las partes son independientes."
+            }
+        ],
+        "completar": [
+            {
+                "codigo": "class Empleado(___):\n    def __init__(self, nombre, edad, cargo, salario):\n        ___().__init__(nombre, edad)\n        self.cargo   = cargo\n        self.salario = salario",
+                "blancos": ["Persona", "super"],
+                "pista": "La clase padre y la función para llamar al constructor padre"
+            }
+        ],
+        "verdadero_falso": [
+            {
+                "afirmacion": "En Composición, las partes pueden existir sin el objeto que las contiene.",
+                "respuesta": false
+            },
+            {
+                "afirmacion": "super().__init__() permite llamar al constructor de la clase padre.",
+                "respuesta": true
+            },
+            {
+                "afirmacion": "La Dependencia es la relación más fuerte entre clases en UML.",
+                "respuesta": false
+            }
+        ]
+    }
+},
+{
+    "id": 20,
+    "titulo": "Ejercicio en clase ",
+    "descripcion_corta": "Asociación, agregación, composición, herencia, dependencia y realización.",
+    "teoria_completa": "Identifica y nombra todas las relaciones UML presentes en el ejemplo integrado.  ",
+    "ejercicios": [
+        {
+            "id": 1,
+            "titulo": "Identificar relaciones UML",
+            "descripcion": "Analiza el ejemplo integrado e identifica las 6 relaciones UML"
+        }   
+            
+]
+    
+    }
+
+
+    ]
+
+    
+  
+  
+
+
+

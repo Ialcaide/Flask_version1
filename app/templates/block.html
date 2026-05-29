@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ bloque.titulo }}</title>
+</head>
+<body>
+    <a href="/blocks">← Volver</a>
+    <h1>{{ bloque.icono }} {{ bloque.titulo }}</h1>
+    <p>{{ bloque.descripcion }}</p>
+    <h2>Ejercicios</h2>
+    {% for ejercicio in bloque.ejercicios %}
+    <div>
+        <h3>{{ ejercicio.id }}. {{ ejercicio.titulo }}</h3>
+    </div>
+    {% endfor %}
+</body>
+</html>

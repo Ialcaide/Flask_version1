@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Learning Platform</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+</head>
+<!-- canvas para particulas -->
+<canvas id="particles-canvas" style="position:fixed; top:0; left:0;
+    width:100%; height:100%; pointer-events:none; z-index:0;"></canvas>
+
+<script>
+const canvas  = document.getElementById('particles-canvas');
+const ctx     = canvas.getContext('2d');
+
+canvas.width  = window.innerWidth;
+canvas.height = window.innerHeight;
+
+window.addEventListener('resize', () => {
+    canvas.width  = window.innerWidth;
+    canvas.height = window.innerHeight;
+});
+
+// caracteres de codigo
+const chars = ['def', 'class', 'self', 'if', 'for', 'while',
+                'return', '{}', '[]', '()', '__init__', 'print',
+                'True', 'False', 'None', '=>', '==', '!=',
+                'try', 'except', 'import', '0', '1'];
+
+class Particle {
+    constructor() {
+        this.reset();
+    }
+
+    reset() {
+        this.x       = Math.random() * canvas.width;
+        this.y       = Math.random() * canvas.height;
+        this.text    = chars[Math.floor(Math.random() * chars.length)];
+        this.size    = Math.random() * 18 + 14;
+        this.speedY  = Math.random() * 0.4 + 0.1;
+        this.speedX  = (Math.random() - 0.5) * 0.3;
+        this.opacity = Math.random() * 0.30 + 0.10;
+        const modoClaro = document.body.classList.contains('modo-claro');
+        this.color = Math.random() > 0.5
+            ? modoClaro 
+                ? `rgba(180, 0, 255, ${this.opacity + 0.15})`
+                : `rgba(255, 0, 127, ${this.opacity})`
+            : modoClaro
+                    ? `rgba(255, 0, 127, ${this.opacity + 0.15})`
+                    : `rgba(148, 0, 211, ${this.opacity})`;
+    }
+
+    update() {
+        this.y += this.speedY;
+        this.x += this.speedX;
+
+        if (this.y > canvas.height + 20) {
+            this.y = -20;
+            this.x = Math.random() * canvas.width;
+        }
+        if (this.x < -50 || this.x > canvas.width + 50) {
+            this.reset();
+        }
+    }
+
+    draw() {
+        ctx.font         = `${this.size}px monospace`;
+        ctx.fillStyle    = this.color;
+        ctx.fillText(this.text, this.x, this.y);
+    }
+}
+
+// crear particulas
+const particles = Array.from({length: 150}, () => new Particle());
+
+function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach(p => {
+        p.update();
+        p.draw();
+    });
+    requestAnimationFrame(animate);
+}
+
+animate();
+</script>
+<body>
+
+    <header class="hero-section">
+        <div class="hero-content">
+            <h1 class="logo-title">Aprende <span class="text-fucsia">Python</span></h1>
+            <p class="project-description">
+                Una plataforma web interactiva y gamificada diseñada para dominar los 19 bloques temáticos del compendio universitario, desde los fundamentos básicos hasta la Programación Orientada a Objetos avanzada.
+            </p>
+            <div class="project-objective">
+                <strong>Objetivo:</strong> Validar tus conocimientos en tiempo real mediante desafíos lógicos, ejecución de scripts puros y mini-juegos interactivos con recompensas automatizadas.
+            </div>
+            <a href="#registro" class="btn-comenzar">¡Empezar a Aprender!</a>
+        </div>
+    </header>
+
+    <section class="team-section">
+        <h2>Equipo de <span class="text-morado">Desarrollo</span></h2>
+        <p class="subtitle">Estudiantes de Ingeniería a cargo del proyecto</p>
+        
+        <div class="team-grid">
+            <div class="member-card">
+                <div class="member-avatar">IA</div>
+                <h3>Ileana Alcaide López</h3>
+                <p class="role">Frontend & UX Designer</p>
+            </div>
+            <div class="member-card">
+                <div class="member-avatar">AY</div>
+                <h3>Anthony Yépez Zambrano</h3>
+                <p class="role">Backend Engineer</p>
+            </div>
+            <div class="member-card">
+                <div class="member-avatar">EG</div>
+                <h3>Erick Gómez Burgos</h3>
+                <p class="role">Logic & Core Developer</p>
+            </div>
+            <div class="member-card">
+                <div class="member-avatar">AA</div>
+                <h3>Axel Acosta Barzola</h3>
+                <p class="role">Database & Files Expert</p>
+            </div>
+            <div class="member-card">
+                <div class="member-avatar">HF</div>
+                <h3>Héctor Figueroa </h3>
+                <p class="role">QA & Git Master</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="registro" class="register-section">
+        <div class="register-card">
+            <h3>Antes de comenzar...</h3>
+            <p>Ingresa tus datos para registrar tu progreso y recibir tus certificados automatizados al ganar los mini-juegos.</p>
+
+                    <form action="{{ url_for('blocks.procesar_ingreso') }}" method="POST" id="form-registro" novalidate>
+
+                        <div class="input-group">
+                            <label for="nombres">Nombres y Apellidos:</label>
+                            <input type="text" id="nombres" name="nombres" required minlength="7" autocomplete="off" placeholder="Ej. Juan Pérez">
+                            <span class="error-message" id="error-nombres"></span>
+                         </div>
+
+                        <div class="input-group">
+                            <label for="correo">Correo Electrónico:</label>
+                            <input type="email" id="correo" name="correo" required placeholder="Ej. usuario@correo.com">
+                            <span class="error-message" id="error-correo"></span>
+                        </div>
+
+                <button type="submit" class="btn-submit">Comenzar</button>
+
+                    </form>
+    </div>
+        
+            </form>
+        </div>
+    </section>
+
+    <script src="{{ url_for('static', filename='js/validaciones.js') }}"></script>
+</body>
+</html>

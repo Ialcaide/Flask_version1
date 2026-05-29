@@ -1,0 +1,455 @@
+# 🐍 Plataforma de Aprendizaje — Programación Orientada a Objetos en Python
+
+> **Proyecto de Guía Práctica Experimental 1**  
+> Ingeniería en Software — 4to Semestre  
+> Universidad Estatal de Milagro (UNEMI)
+
+---
+
+## 📋 Descripción General
+
+Plataforma web interactiva desarrollada con **Python + Flask** para el aprendizaje de la Programación Orientada a Objetos (POO). El sistema cuenta con 18 bloques temáticos, cada uno con ejercicios guiados paso a paso, tres tipos de minijuegos interactivos, un simulador de código Python en vivo, una sección de tips y un sistema de progreso por estudiante con generación de certificado PDF.
+
+---
+
+## 🏗️ Estructura Completa del Proyecto
+
+```
+FLASK VERSION1/
+│
+├── run.py                          ← Punto de entrada del servidor Flask
+├── requirements.txt                ← Dependencias del proyecto
+├── ent_t/                          ← Entorno virtual (NO subir a Git)
+│
+└── app/
+    ├── __init__.py                 ← Fábrica de la aplicación Flask (create_app)
+    ├── routes.py                   ← Rutas principales: /, /menu, /simulador, /tips
+    │
+    ├── data/
+    │   ├── blocks.json             ← Contenido de los 18 bloques (teoría, ejercicios, minijuegos)
+    │   └── progress.json           ← Progreso de estudiantes por correo
+    │
+    ├── static/
+    │   ├── css/
+    │   │   ├── index.css           ← Estilos globales, modo claro/oscuro, cards, modales
+    │   │   └── certificado.css     ← Estilos del certificado PDF
+    │   └── js/
+    │       ├── menu_interactivo.js ← Lógica principal: modal, ejercicios, minijuegos, progreso
+    │       └── validaciones.js     ← Validación del formulario de registro
+    │
+    ├── templates/
+    │   ├── index.html              ← Página de inicio con formulario de registro
+    │   ├── menu.html               ← Menú principal con 3 módulos
+    │   ├── blocks.html             ← Panel de aprendizaje con los 18 bloques
+    │   ├── block.html              ← Vista individual de un bloque (no usada actualmente)
+    │   ├── simulador_menu.html     ← Selector de nivel del simulador
+    │   ├── simulador.html          ← Editor de código Python en vivo
+    │   └── tips.html               ← Guía de referencia y tips de Python
+    │
+    └── blueprints/
+        ├── blocks/
+        │   ├── __init__.py
+        │   ├── routes.py           ← Rutas de bloques, API, progreso y certificado PDF
+        │   │
+        │   ├── block_00_intro/
+        │   │   ├── __init__.py
+        │   │   ├── exercise_1.py   ← Sistema de Biblioteca (5 clases)
+        │   │   ├── exercise_2.py   ← Clase Persona (3 instancias)
+        │   │   ├── exercise_3.py   ← Clase vs Objeto
+        │   │   └── menu.py         ← (consola — no usado en Flask)
+        │   │
+        │   ├── block_01_constructor/
+        │   │   ├── exercise_1.py   ← Clase Producto
+        │   │   ├── exercise_2.py   ← Validación de Precio
+        │   │   ├── exercise_3.py   ← Estudiante con Notas
+        │   │   └── exercise_4.py   ← classmethod
+        │   │
+        │   ├── block_02_variables/   → Tipos simples y complejos
+        │   ├── block_03_operators/   → Aritméticos, comparación, precedencia
+        │   ├── block_04_input_output/ → f-strings, conversión de tipos
+        │   ├── block_05_conditionals/ → if/elif/else, login
+        │   ├── block_06_loops/       → while, for, enumerate, comprehension
+        │   ├── block_07_functions/   → *args, lambda, recursividad
+        │   ├── block_08_lists/       → append, sort, copy, sum, max
+        │   ├── block_09_tuples/      → inmutabilidad, unpacking, coordenadas
+        │   ├── block_10_dictionaries/ → acceso, iteración, copia
+        │   ├── block_11_sets/        → unión, intersección, diferencia
+        │   ├── block_12_exceptions/  → ValueError, IndexError, ZeroDivision
+        │   ├── block_13_decorators/  → @wraps, validación, logging
+        │   ├── block_14_unpacking/   → *, **, combinación de dicts
+        │   ├── block_15_higher_order/ → map(), filter(), reduce()
+        │   ├── block_16_files_json/  → json.dump, json.load, CSV
+        │   └── block_17_mixins/      → PromedioMixin, ValidacionMixin, ExportarMixin
+        │
+        └── exercises/
+            ├── __init__.py
+            └── routers.py          ← Todas las rutas /blocks/N/ejercicio/N (18 bloques)
+```
+
+---
+
+## ⚙️ Requisitos del Sistema
+
+| Requisito | Versión mínima |
+|---|---|
+| Python | 3.10+ |
+| pip | 23+ |
+| Sistema operativo | Windows 10/11, macOS, Linux |
+| Navegador | Chrome, Firefox, Edge (moderno) |
+
+---
+
+## 🚀 Instalación y Configuración
+
+### 1. Clonar o descomprimir el proyecto
+
+```bash
+# Si tienes Git:
+git clone <url-del-repositorio>
+cd "FLASK VERSION1"
+
+# Si descargaste el ZIP:
+# Descomprime y abre la carpeta en VS Code
+```
+
+### 2. Crear el entorno virtual
+
+```bash
+# Windows
+python -m venv ent_t
+
+# Mac / Linux
+python3 -m venv ent_t
+```
+
+### 3. Activar el entorno virtual
+
+```bash
+# Windows — CMD
+ent_t\Scripts\activate.bat
+
+# Windows — PowerShell (si da error de permisos)
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+ent_t\Scripts\activate
+
+# Mac / Linux
+source ent_t/bin/activate
+```
+
+Sabrás que está activo cuando veas `(ent_t)` al inicio de la terminal.
+
+### 4. Instalar dependencias
+
+```bash
+pip install flask
+pip install reportlab
+```
+
+O si tienes el archivo `requirements.txt`:
+
+```bash
+pip install -r requirements.txt
+```
+
+### 5. Ejecutar el servidor
+
+```bash
+python run.py
+```
+
+### 6. Abrir en el navegador
+
+```
+http://127.0.0.1:5000
+```
+
+---
+
+## 📦 Dependencias
+
+```
+flask==3.1.3
+reportlab==4.x
+```
+
+Para generar el `requirements.txt`:
+
+```bash
+pip freeze > requirements.txt
+```
+
+---
+
+## 🗺️ Flujo de Navegación
+
+```
+http://127.0.0.1:5000/
+        │
+        ▼
+    index.html          ← Registro de estudiante (nombre + correo)
+        │
+        ▼
+    /menu               ← Menú principal con 3 módulos
+   ┌────┼────────────────┐
+   ▼    ▼                ▼
+/blocks /simulador     /tips
+   │         │
+   │    /simulador_menu  ← Selector de nivel
+   │    ┌────┼──────────────────┐
+   │    ▼    ▼                  ▼
+   │  basico intermedio avanzado libre
+   │
+   ▼
+Panel de 18 bloques
+   │
+   ├── Modal "Ver ejercicios"
+   │       └── Proceso paso a paso → Ejecutar Python → Resultado
+   │
+   └── Modal "Minijuego"
+           ├── 🧠 Quiz (opción múltiple)
+           ├── 💻 Completar código (blancos)
+           └── ✅ Verdadero / Falso
+                   └── Resultado → Guarda progreso → Actualiza barra global
+                           └── 18/18 completados → Botón certificado PDF
+```
+
+---
+
+## 🧩 Módulos del Sistema
+
+### Módulo 1 — Aprendizaje (`/blocks`)
+
+Panel principal con los **18 bloques temáticos** de POO. Cada bloque contiene:
+
+- **Teoría** — explicación del concepto
+- **Ejercicios guiados** — proceso paso a paso con código explicado
+- **Botón Ejecutar** — ejecuta el código Python real en el servidor
+- **Minijuegos** — 3 tipos por bloque:
+  - **Quiz** — preguntas de opción múltiple
+  - **Completar código** — llena los espacios en blanco
+  - **Verdadero/Falso** — afirmaciones del tema
+
+| Bloque | Tema |
+|---|---|
+| 0 | Introducción a la POO |
+| 1 | El Constructor `__init__` |
+| 2 | Variables y Tipos de Datos |
+| 3 | Operadores |
+| 4 | Input y Output |
+| 5 | Condicionales |
+| 6 | Bucles |
+| 7 | Funciones |
+| 8 | Listas |
+| 9 | Tuplas |
+| 10 | Diccionarios |
+| 11 | Conjuntos |
+| 12 | Excepciones |
+| 13 | Decoradores |
+| 14 | Unpacking |
+| 15 | Funciones de Orden Superior |
+| 16 | Archivos y JSON |
+| 17 | Mixins |
+
+### Módulo 2 — Simulador de Código (`/simulador`)
+
+Editor de Python en vivo con:
+
+- **4 niveles**: Básico, Intermedio, Avanzado, Práctica Libre
+- **20 ejercicios propuestos** sin respuestas (uno por bloque)
+- **19 ejemplos precargados** (uno por bloque)
+- Ejecución segura con `exec()` — módulos peligrosos bloqueados
+- Atajo de teclado: `Ctrl + Enter` para ejecutar
+
+### Módulo 3 — Tips de Python (`/tips`)
+
+Guía de referencia con 7 secciones:
+
+1. 🔴 Cómo leer errores de la consola
+2. ✅ Buenas prácticas de código
+3. ⚖️ Comparativas (cuándo usar qué)
+4. 📚 Tips por cada bloque temático
+5. 📁 Crear y leer archivos JSON, TXT y CSV
+6. 🔗 Vincular JSON y archivos en Flask
+7. 🐍 Cómo funciona el entorno virtual
+
+---
+
+## 🔌 API de Rutas Flask
+
+### Rutas principales
+
+| Método | Ruta | Descripción |
+|---|---|---|
+| GET | `/` | Página de inicio |
+| GET | `/menu` | Menú principal |
+| GET | `/blocks` | Panel de aprendizaje |
+| GET | `/simulador` | Selector de nivel del simulador |
+| GET | `/simulador?nivel=basico` | Simulador filtrado por nivel |
+| GET | `/tips` | Guía de tips |
+
+### API de bloques
+
+| Método | Ruta | Descripción |
+|---|---|---|
+| POST | `/procesar-ingreso` | Registra estudiante en sesión |
+| GET | `/api/blocks/<id>` | Retorna datos JSON de un bloque |
+| GET | `/blocks/<id>/ejercicio/<ej_id>` | Ejecuta un ejercicio Python |
+| POST | `/api/ejecutar-codigo` | Ejecuta código libre del simulador |
+
+### API de progreso y certificado
+
+| Método | Ruta | Descripción |
+|---|---|---|
+| GET | `/api/progreso/<correo>` | Obtiene progreso del estudiante |
+| POST | `/api/progreso/guardar` | Guarda resultado de minijuego |
+| GET | `/api/progreso/global/<correo>` | Calcula bloques completados |
+| GET | `/api/certificado/<correo>` | Genera y descarga PDF del certificado |
+
+---
+
+## 💾 Estructura de Datos
+
+### `blocks.json` — Estructura de un bloque
+
+```json
+{
+  "id": 0,
+  "titulo": "Introducción a la POO",
+  "descripcion_corta": "...",
+  "teoria_completa": "...",
+  "ejercicios": [
+    {
+      "id": 1,
+      "titulo": "Sistema de Biblioteca",
+      "descripcion": "...",
+      "proceso": [
+        {
+          "paso": 1,
+          "titulo": "¿Qué es una clase?",
+          "explicacion": "...",
+          "codigo": "class Book:\n    pass"
+        }
+      ]
+    }
+  ],
+  "minijuegos": {
+    "quiz": [
+      {
+        "pregunta": "¿Qué es una clase?",
+        "opciones": ["A", "B", "C", "D"],
+        "correcta": 1
+      }
+    ],
+    "completar": [
+      {
+        "codigo": "class Person:\n    def ___(self):",
+        "blancos": ["__init__"],
+        "pista": "El constructor"
+      }
+    ],
+    "verdadero_falso": [
+      {
+        "afirmacion": "Una clase puede tener múltiples objetos.",
+        "respuesta": true
+      }
+    ]
+  }
+}
+```
+
+### `progress.json` — Progreso por estudiante
+
+```json
+{
+  "estudiante@correo.com": {
+    "0": {
+      "quiz":           {"puntaje": 3, "total": 3, "fecha": "2026-05-27 10:00"},
+      "verdadero_falso": {"puntaje": 3, "total": 3, "fecha": "2026-05-27 10:00"},
+      "completar":      {"puntaje": 1, "total": 1, "fecha": "2026-05-27 10:00"}
+    }
+  }
+}
+```
+
+Un bloque se considera **completado** cuando tiene los 3 tipos de minijuego registrados.
+
+---
+
+## 🎨 Características de la Interfaz
+
+- **Diseño glassmorphism** — cards semitransparentes con blur de fondo
+- **Partículas animadas** — palabras clave de Python cayendo en el fondo
+- **Modo claro / oscuro** — toggle en el menú principal, persiste en localStorage
+- **Modal interactivo** — proceso paso a paso con indicadores de progreso
+- **Barra de progreso global** — muestra bloques completados en tiempo real
+- **Confetti** — animación al completar un minijuego con 100%
+- **Certificado PDF** — generado con ReportLab al completar todos los bloques
+
+---
+
+## 🔐 Seguridad del Simulador
+
+El simulador de código bloquea los siguientes módulos por seguridad:
+
+```python
+prohibidas = ['import os', 'import sys', 'open(',
+              '__import__', 'subprocess', 'eval(']
+```
+
+---
+
+## 👤 Usuario de Demostración
+
+Para visualizar el certificado PDF sin completar todos los bloques:
+
+| Campo | Valor |
+|---|---|
+| Nombre | Demo Completo |
+| Correo | `demo@unemi.edu.ec` |
+
+Este usuario tiene todos los 18 bloques completados en `progress.json`.
+
+---
+
+## 🐛 Solución de Problemas Comunes
+
+| Error | Causa | Solución |
+|---|---|---|
+| `python` no reconocido | Python no está en el PATH | Usar `py` o `python3` |
+| `No module named 'flask'` | Entorno virtual no activo | Activar con `activate.bat` |
+| `ModuleNotFoundError: reportlab` | ReportLab no instalado | `pip install reportlab` |
+| `UnauthorizedAccess` en PowerShell | Política de ejecución | `Set-ExecutionPolicy RemoteSigned` |
+| Puerto 5000 ocupado | Otro proceso usa el puerto | `app.run(port=5001)` en `run.py` |
+| Modal no abre | CSS del modal faltante | Verificar clase `.modal-overlay.activo` |
+
+---
+
+## 📁 Archivos Importantes a NO modificar
+
+```
+app/data/blocks.json     ← Contenido de los 18 bloques
+app/data/progress.json   ← Progreso de estudiantes
+ent_t/                   ← Entorno virtual
+```
+
+---
+
+## 🎓 Información del Proyecto
+
+| Campo | Detalle |
+|---|---|
+| Materia | Programación Orientada a Objetos |
+| Entregable | Guía Práctica Experimental 1 |
+| Semestre | 4to Semestre |
+| Universidad | UNEMI — Universidad Estatal de Milagro |
+| Carrera | Ingeniería en Software |
+| Tecnologías | Python, Flask, HTML, CSS, JavaScript, ReportLab |
+
+---
+
+## 📝 Notas de Desarrollo
+
+- Los archivos `menu.py` dentro de cada bloque son del proyecto de consola original y no son usados por Flask.
+- El entorno virtual `ent_t/` nunca debe subirse al repositorio — agregar al `.gitignore`.
+- Todos los ejercicios Python retornan listas de strings en vez de imprimir — Flask los muestra en el navegador.
+- La sesión de Flask guarda `estudiante_nombre` y `estudiante_correo` tras el registro.
